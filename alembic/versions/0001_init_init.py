@@ -9,6 +9,7 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
+from sqlalchemy.dialects import postgresql as pg
 
 
 # revision identifiers, used by Alembic.
@@ -26,7 +27,7 @@ def upgrade() -> None:
         sa.Column('last_channel', sa.Text(), nullable=False),
         sa.Column('current_intent', sa.Text(), nullable=False),
         sa.Column('emotional_score', sa.SmallInteger(), sa.CheckConstraint('emotional_score BETWEEN 0 AND 100')),
-        sa.Column('context_metadata', sa.JSON(), nullable=False, server_default=sa.text("'{}'")),
+        sa.Column('context_metadata', pg.JSONB(), nullable=False, server_default=sa.text("'{}'::jsonb")),
         sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('NOW()')),
     )
     op.create_index('idx_customer_journey_state', 'customer_journey_shadow', ['current_intent'])
