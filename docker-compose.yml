@@ -9,19 +9,19 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-oneclaro}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oneclaro_secret}
-      POSTGRES_DB: ${POSTGRES_DB:-oneclaro_shadow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-oneclaro_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-oneclaro}
       TZ: America/Sao_Paulo
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init-scripts:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-oneclaro} -d ${POSTGRES_DB:-oneclaro_shadow}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-oneclaro} -d ${POSTGRES_DB:-oneclaro}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - oneclaro-network
+      - pceu-mesh
 
   redis:
     image: redis/redis-stack:latest
@@ -40,7 +40,42 @@ services:
       timeout: 5s
       retries: 5
     networks:
-      - oneclaro-network
+      - pceu-mesh
+
+  mock-support-api:
+    image: stoplight/prism:5
+    container_name: pceu-mock-support
+    command: >
+      mock -p 4010
+      --spec /specs/shadow-layer-openapi.yml
+      --host 0.0.0.0
+      --errors
+    ports:
+      - "4010:4010"
+    volumes:
+      - ./specs:/specs:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - pceu-mesh
+
+  mock-identity-api:
+    image: stoplight/prism:5
+    container_name: pceu-mock-identity
+    command: >
+      mock -p 4011
+      --spec /specs/identity-api-openapi.yml
+      --host 0.0.0.0
+      --errors
+    ports:
+      - "4011:4011"
+    volumes:
+      - ./specs:/specs:ro
+    depends_on:
+      - mock-support-api
+    networks:
+      - pceu-mesh
 
 volumes:
   postgres_data:
@@ -49,5 +84,5 @@ volumes:
     driver: local
 
 networks:
-  oneclaro-network:
+  pceu-mesh:
     driver: bridge
