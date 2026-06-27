@@ -1,0 +1,20 @@
+[
+  {
+    "id": "prod-1",
+    "nome": "Claro TV+ App",
+    "descricao": "Mais de 100 canais ao vivo e milhares de filmes e séries inclusos.",
+    "preco": "R$ 59,90/mês"
+  },
+  {
+    "id": "prod-2",
+    "nome": "Claro Pós 50GB",
+    "descricao": "Plano celular pós-pago com WhatsApp, Instagram e TikTok ilimitados.",
+    "preco": "R$ 69,90/mês"
+  },
+  {
+    "id": "prod-3",
+    "nome": "Claro Fibra 1GB (Upgrade)",
+    "descricao": "Dobre a velocidade da sua internet com wi-fi premium grátis.",
+    "preco": "R$ 169,90/mês (apenas +R$ 20,00/mês sobre o valor de R$ 149,90)"
+  }
+]

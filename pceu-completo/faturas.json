@@ -1,0 +1,16 @@
+[
+  {
+    "session_id": "session-default",
+    "valor": "R$ 149,90",
+    "vencimento": "25/05/2026",
+    "status": "Aberto",
+    "historico": "Assinatura Claro Fibra 500MB. O valor promocional de R$ 119,90 expirou no mês passado."
+  },
+  {
+    "session_id": "session-handoff",
+    "valor": "R$ 149,90",
+    "vencimento": "25/05/2026",
+    "status": "Aberto",
+    "historico": "Assinatura Claro Fibra 500MB via canal WhatsApp."
+  }
+]

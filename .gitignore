@@ -1,0 +1,5 @@
+# PCEU Completo - logs and cache
+pceu-completo/__pycache__/
+pceu-completo/server_err.txt
+pceu-completo/server_out.txt
+*.pyc

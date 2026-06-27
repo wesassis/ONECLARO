@@ -1,0 +1,16 @@
+[
+  {
+    "id": "tec-1",
+    "nome": "Marcos Oliveira",
+    "foto": "https://api.dicebear.com/7.x/avataaars/svg?seed=Marcos",
+    "telefone": "(11) 98888-7777",
+    "avaliacao": "4.9"
+  },
+  {
+    "id": "tec-2",
+    "nome": "Ana Paula Souza",
+    "foto": "https://api.dicebear.com/7.x/avataaars/svg?seed=Ana",
+    "telefone": "(11) 97777-6666",
+    "avaliacao": "4.8"
+  }
+]

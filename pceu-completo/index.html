@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Claro — Central de Relacionamento</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <!-- CSS Styling -->
+  <link rel="stylesheet" href="style.css">
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+  <!-- Login Modal -->
+  <div class="login-overlay" id="login-overlay">
+    <div class="login-modal">
+      <div class="login-logo">CLARO</div>
+      <p class="login-subtitle">Central de Relacionamento PCEU</p>
+
+      <!-- Step 1: Document Input -->
+      <div id="login-step-1">
+        <div class="login-step-title">Acesse sua conta</div>
+        <p class="login-step-desc">Digite seu CPF ou telefone cadastrado para receber um token de autenticação.</p>
+        <input type="text" id="login-document" class="login-input" placeholder="CPF ou telefone" maxlength="14" inputmode="numeric">
+        <button id="login-btn-step1" class="login-btn">Solicitar Token</button>
+        <div class="login-error" id="login-error-1">Documento não encontrado. Tente novamente.</div>
+      </div>
+
+      <!-- Step 2: Token Verification -->
+      <div id="login-step-2" class="hidden">
+        <div class="login-step-title">Token de Autenticação</div>
+        <p class="login-step-desc">Enviamos um código de 4 dígitos via SMS para o seu celular cadastrado.</p>
+        <input type="text" id="login-token" class="login-input" placeholder="0000" maxlength="4" inputmode="numeric">
+        <button id="login-btn-step2" class="login-btn">Verificar Código</button>
+        <div class="login-error" id="login-error-2">Código inválido. Tente novamente.</div>
+        <p class="login-footer">Token simulado: <strong>1234</strong></p>
+      </div>
+
+      <p class="login-footer">Teste com CPF <strong>38419240545</strong> ou telefone <strong>11999999999</strong></p>
+    </div>
+  </div>
+
+  <!-- Main Content Wrapper (hidden until login) -->
+  <div id="app-wrapper" class="hidden">
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        CLARO <span class="nav-separator">|</span> <span class="nav-subbrand">Minha Conta</span>
+      </div>
+      <div class="nav-controls">
+        <button id="btn-reset-demo" class="btn btn-secondary">🔄 Resetar Demo</button>
+        <span class="session-label">Sessão Ativa:</span>
+        <select id="session-select" class="session-dropdown">
+          <option value="session-default">session-default (Geral Web)</option>
+          <option value="session-support">session-support (Suporte Web)</option>
+          <option value="session-billing">session-billing (Fatura Web)</option>
+          <option value="session-handoff">session-handoff (WhatsApp Escalada)</option>
+        </select>
+        <a href="admin.html" class="admin-link">Ir para Painel Atendente ➔</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Body Grid Container -->
+  <main class="dashboard-grid">
+
+    <!-- Active Channel Shift Context Continuity Banner -->
+    <div id="continuity-banner" class="banner hidden">
+      <span class="banner-icon">🔄</span>
+      <div class="banner-content">
+        <strong>Troca de canal detectada!</strong> <span id="banner-text">Continuando seu atendimento anterior do WhatsApp. Contexto restaurado com sucesso.</span>
+      </div>
+    </div>
+
+    <!-- Left Column: Customer Profile & Subscriptions -->
+    <section class="card profile-card">
+      <h3 class="card-title">Perfil do Cliente</h3>
+      <div class="profile-details">
+        <div class="avatar" id="profile-initials">CM</div>
+        <div class="profile-meta">
+          <h4 id="profile-name">Carlos Mendes</h4>
+          <p>CPF: <span id="profile-cpf">384.***.***-**</span></p>
+          <p>Cadastro: <span id="profile-tenure">38 meses de fidelidade</span></p>
+        </div>
+      </div>
+      <hr class="divider">
+      <h3 class="card-title">Plano Atual</h3>
+      <div class="plan-badge">
+        <span class="plan-icon">🌐</span>
+        <div>
+          <strong id="current-plan-name">Claro Fibra 500MB</strong>
+          <p id="current-plan-status">Contrato Ativo</p>
+        </div>
+      </div>
+      
+      <!-- Remote Actions Panel -->
+      <div class="remote-actions-box">
+        <h4 class="box-subtitle">Ações Rápidas de Diagnóstico</h4>
+        <div class="actions-grid">
+          <button id="btn-diagnostic" class="btn btn-action">⚡ Rodar Diagnóstico</button>
+          <button id="btn-reboot-modem" class="btn btn-action">🔌 Reiniciar Modem</button>
+        </div>
+        <div id="diagnostic-status" class="action-log hidden"></div>
+      </div>
+    </section>
+
+    <!-- Center Column: Conversational Assistant (Clara) -->
+    <section class="card assistant-card">
+      <div class="assistant-header">
+        <div class="assistant-avatar">C</div>
+        <div>
+          <h3>Clara · Assistente Virtual</h3>
+          <p>Online agora · Autoatendimento Inteligente</p>
+        </div>
+      </div>
+      
+      <!-- Conversational Transcript Area -->
+      <div class="chat-area scrollbar-thin" id="web-chat-logs">
+        <div class="chat-placeholder">
+          Carregando mensagens da conversa...
+        </div>
+      </div>
+      
+      <!-- Technical Visit Scheduling Container (Initially Hidden) -->
+      <div id="scheduling-box" class="scheduling-card hidden">
+        <h4>🗓️ Agendar Visita Técnica Presencial</h4>
+        <p>Como o reinício do sinal remoto não resolveu o problema, escolha o melhor horário para receber um profissional Claro:</p>
+        <div class="scheduling-controls">
+          <input type="datetime-local" id="schedule-input" class="date-input">
+          <button id="btn-confirm-schedule" class="btn btn-primary">Confirmar Agendamento</button>
+        </div>
+      </div>
+
+      <!-- User Chat Input Form -->
+      <div class="chat-input-box">
+        <input type="text" id="web-chat-input" placeholder="Pergunte algo (ex: 'qual meu plano?', 'minha internet caiu')..." class="chat-input">
+        <button id="btn-send-web-msg" class="btn btn-primary">Enviar</button>
+      </div>
+
+      <!-- Upsell Offer Banner -->
+      <div id="upsell-banner" class="upsell-banner hidden">
+        <div class="upsell-banner-content">
+          <span class="upsell-banner-icon">🎉</span>
+          <div class="upsell-banner-text">
+            <strong id="upsell-banner-title">Oferta Especial para Você!</strong>
+            <p id="upsell-banner-message"></p>
+          </div>
+          <button id="btn-view-offer" class="btn btn-primary btn-sm">Ver Oferta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Special Upsell Offers & Products -->
+    <section class="card offers-card">
+      <h3 class="card-title">Ofertas Disponíveis para Você</h3>
+      <p class="offers-intro">Com base no seu perfil residencial, selecionamos estas ofertas exclusivas:</p>
+      
+      <div class="offers-list" id="products-container">
+        <!-- Products will load dynamically from products.json -->
+        <p class="loading-text">Carregando ofertas...</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: LGPD scrubbing panel -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="lgpd-shield">🛡️ Conformidade LGPD</div>
+      <p>O PCEU mascara seus documentos pessoais e criptografa suas conversas. Para deletar seu histórico de atendimento e tornar suas informações anônimas no nosso banco local, clique ao lado.</p>
+      <button id="btn-lgpd-scrub" class="btn btn-danger-outline">Excluir Minhas Conversas (LGPD)</button>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Simulator Toggle Button -->
+  <button id="btn-toggle-wa" class="btn-wa-float">
+    <span class="wa-icon">💬</span>
+    <span>Simulador WhatsApp</span>
+  </button>
+
+  <!-- Floating Smartphone Simulator Device (WhatsApp Interface) -->
+  <div id="wa-phone-simulator" class="wa-smartphone hidden animate-slide-in">
+    <!-- Smartphone Top Speaker Notch -->
+    <div class="phone-notch">
+      <div class="notch-speaker"></div>
+    </div>
+    
+    <!-- WhatsApp Header -->
+    <div class="wa-header">
+      <div class="wa-profile">
+        <div class="wa-avatar">C</div>
+        <div>
+          <h4>Clara · Claro Assistente</h4>
+          <span class="wa-status">online</span>
+        </div>
+      </div>
+      <button id="btn-close-wa" class="wa-close">✕</button>
+    </div>
+    
+    <!-- WhatsApp Messages Stream -->
+    <div class="wa-messages scrollbar-thin" id="wa-message-logs">
+      <div class="wa-system-message">
+        As mensagens e ligações são protegidas de ponta a ponta.
+      </div>
+      <div class="chat-placeholder">
+        Nenhuma conversa iniciada no WhatsApp...
+      </div>
+    </div>
+    
+    <!-- WhatsApp Text Input Form -->
+    <div class="wa-footer">
+      <input type="text" id="wa-chat-input" placeholder="Digite uma mensagem..." class="wa-input">
+      <button id="btn-send-wa-msg" class="wa-send-btn">➔</button>
+    </div>
+  </div>
+
+  </div><!-- end app-wrapper -->
+
+  <!-- Custom Core Logic Script -->
+  <script>
+    const API_BASE = "http://localhost:8080/api";
+    let activeSession = "session-default";
+    let isWebLoading = false;
+    let isWaLoading = false;
+    let waHistoryInterval = null;
+
+    function maskCPF(val) {
+      if (!val || val === "***.***.***-**") return "***.***.***-**";
+      var d = val.replace(/\D/g, "");
+      if (d.length === 11) return d.substr(0, 3) + ".***.***-**";
+      return "***.***.***-**";
+    }
+
+    function maskPhone(val) {
+      if (!val) return "(**) *****-****";
+      var d = val.replace(/\D/g, "");
+      if (d.length >= 2) return d.substr(0, 2) + "*****-****";
+      return "(**) *****-****";
+    }
+
+    function maskEmail(val) {
+      if (!val) return "****@****";
+      var parts = val.split("@");
+      if (parts.length === 2) return parts[0][0] + "****@" + parts[1];
+      return "****@****";
+    }
+
+    function maskName(val) {
+      if (!val || val === "Cliente Mascarado (LGPD)") return val || "Cliente Mascarado (LGPD)";
+      var parts = val.split(" ");
+      if (parts.length >= 2) return parts[0] + " " + parts[parts.length - 1][0] + ".";
+      return parts[0][0] + ".";
+    }
+
+    function maskCard(val) {
+      if (!val) return "****.****.****.0000";
+      var d = val.replace(/\D/g, "");
+      if (d.length >= 4) return "****.****.****." + d.substr(-4);
+      return "****.****.****.0000";
+    }
+
+    function maskText(str) {
+      if (!str) return str;
+      str = str.replace(/\b(\d{3})[.\s]?(\d{3})[.\s]?(\d{3})[-\s]?(\d{2})\b/g, "$1.***.***-**");
+      str = str.replace(/\b(\d{2})(\d{4,5})(\d{4})\b/g, "$1*****$3");
+      return str;
+    }
+
+    // Login Flow
+    var currentDocument = "";
+
+    function showLoginStep(step) {
+      $("#login-step-1").toggleClass("hidden", step !== 1);
+      $("#login-step-2").toggleClass("hidden", step !== 2);
+    }
+
+    $(document).ready(function() {
+      // Login Step 1: Request Token
+      $("#login-btn-step1").on("click", function() {
+        var doc = $("#login-document").val().trim();
+        if (!doc) return;
+        $.ajax({
+          url: API_BASE + "/auth/request-token",
+          type: "POST",
+          contentType: "application/json",
+          data: JSON.stringify({ document_id: doc }),
+          success: function(res) {
+            currentDocument = doc;
+            alert("Token enviado via SMS!\n\nSeu token é: " + res.token);
+            $("#login-error-1").removeClass("show");
+            showLoginStep(2);
+            $("#login-token").val("").focus();
+          },
+          error: function() {
+            $("#login-error-1").addClass("show");
+          }
+        });
+      });
+
+      $("#login-document").on("keydown", function(e) {
+        if (e.key === "Enter") $("#login-btn-step1").click();
+      });
+
+      // Login Step 2: Verify Token
+      $("#login-btn-step2").on("click", function() {
+        var token = $("#login-token").val().trim();
+        if (!token) return;
+        $.ajax({
+          url: API_BASE + "/auth/verify-token",
+          type: "POST",
+          contentType: "application/json",
+          data: JSON.stringify({ document_id: currentDocument, token: token }),
+          success: function(res) {
+            $("#login-error-2").removeClass("show");
+            $("#login-overlay").remove();
+            $("#app-wrapper").removeClass("hidden");
+            loadSessionDetails();
+            loadProductsCatalog();
+          },
+          error: function() {
+            $("#login-error-2").addClass("show");
+          }
+        });
+      });
+
+      $("#login-token").on("keydown", function(e) {
+        if (e.key === "Enter") $("#login-btn-step2").click();
+      });
+      // 2. Session Switcher Change Handler
+      $("#session-select").on("change", function() {
+        activeSession = $(this).val();
+        loadSessionDetails();
+        $("#upsell-banner").addClass("hidden");
+      });
+
+      // 3. Reset Demo Button Click Handler
+      $("#btn-reset-demo").on("click", function() {
+        if(confirm("Deseja realmente resetar o banco de dados para o estado inicial?")) {
+          $.post(API_BASE + "/reset-demo", function(res) {
+            alert("Banco de dados SQLite resetado e re-semeado com sucesso!");
+            window.location.reload();
+          });
+        }
+      });
+
+      // 4. Send Web Message Handlers
+      $("#btn-send-web-msg").on("click", function() {
+        sendWebMessage();
+      });
+      $("#web-chat-input").on("keydown", function(e) {
+        if(e.key === "Enter") sendWebMessage();
+      });
+
+      // 5. Send WhatsApp Message Handlers
+      $("#btn-send-wa-msg").on("click", function() {
+        sendWaMessage();
+      });
+      $("#wa-chat-input").on("keydown", function(e) {
+        if(e.key === "Enter") sendWaMessage();
+      });
+
+      // 6. WhatsApp Simulator Modal Toggle
+      $("#btn-toggle-wa").on("click", function() {
+        $("#wa-phone-simulator").toggleClass("hidden");
+        const isOpen = !$("#wa-phone-simulator").hasClass("hidden");
+        if(isOpen) {
+          loadWaSessionDetails();
+          // Start polling WA history
+          waHistoryInterval = setInterval(loadWaSessionDetails, 3000);
+        } else {
+          clearInterval(waHistoryInterval);
+        }
+      });
+      $("#btn-close-wa").on("click", function() {
+        $("#wa-phone-simulator").addClass("hidden");
+        clearInterval(waHistoryInterval);
+      });
+
+      // 7. Reboot Router Action Click Handler
+      $("#btn-reboot-modem").on("click", function() {
+        const diagnosticBox = $("#diagnostic-status");
+        diagnosticBox.removeClass("hidden").html("🔌 Enviando sinal de reinício para o modem Claro Fibra...");
+        
+        $.post(API_BASE + "/reset-signal", JSON.stringify({ session_id: activeSession }), function(res) {
+          diagnosticBox.html("✅ <strong>Sinal enviado!</strong> Protocolo " + res.protocol + " aberto. Seu modem está reiniciando e deve normalizar em até 2 minutos.");
+          loadSessionDetails();
+        });
+      });
+
+      // 8. Run Diagnostic Action Click Handler
+      $("#btn-diagnostic").on("click", function() {
+        const diagnosticBox = $("#diagnostic-status");
+        diagnosticBox.removeClass("hidden").html("⚡ Rodando varredura física remota...");
+        
+        setTimeout(function() {
+          diagnosticBox.html("⚠️ <strong>Falha detectada:</strong> Instabilidade física observada no cabo de fibra ótica externo. (Caso persista, efetue o agendamento técnico abaixo ou no chat).");
+          // Display the scheduling box
+          $("#scheduling-box").removeClass("hidden");
+        }, 1500);
+      });
+
+      // 9. Confirm Technical Appointment Handler
+      $("#btn-confirm-schedule").on("click", function() {
+        const val = $("#schedule-input").val();
+        if(!val) {
+          alert("Por favor, selecione uma data e horário.");
+          return;
+        }
+        const formattedDate = new Date(val).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+        
+        $.post(API_BASE + "/schedule-technical", JSON.stringify({
+          session_id: activeSession,
+          date_time: formattedDate
+        }), function(res) {
+          alert("Agendamento de visita técnica realizado com sucesso!");
+          $("#scheduling-box").addClass("hidden");
+          loadSessionDetails();
+        });
+      });
+
+      // 10. GDPR scrub click handler
+      $("#btn-lgpd-scrub").on("click", function() {
+        if(confirm("Aviso LGPD: Isso irá mascarar definitivamente seu CPF/nome e excluir todos os históricos de chat do banco SQLite local. Continuar?")) {
+          $.post(API_BASE + "/gdpr-scrub", JSON.stringify({ session_id: activeSession }), function(res) {
+            alert(res.message);
+            window.location.reload();
+          });
+        }
+      });
+
+      // 11. Ver Oferta button - scroll to products panel
+      $("#btn-view-offer").on("click", function() {
+        $("html, body").animate({
+          scrollTop: $(".offers-card").offset().top - 80
+        }, 600);
+      });
+
+    });
+
+    // Helper functions
+    function loadSessionDetails() {
+      $.get(API_BASE + "/session/" + activeSession, function(data) {
+        // Render profile card fields
+        $("#profile-name").text(maskName(data.customer_name));
+        $("#profile-cpf").text(maskCPF(data.customer_document));
+        $("#profile-tenure").text(data.customer_tenure);
+
+        if (data.customer_name) {
+          var maskedForInitials = data.customer_name;
+          if (maskedForInitials === "Cliente Mascarado (LGPD)") {
+            $("#profile-initials").text("CM");
+          } else {
+            var initParts = maskedForInitials.split(" ");
+            var initials = initParts.length >= 2 ? initParts[0][0] + initParts[initParts.length - 1][0] : initParts[0][0];
+            $("#profile-initials").text(initials.toUpperCase());
+          }
+          }
+        
+        // Show active plan name from context
+        const planName = data.context.plan || "Claro Fibra 500MB";
+        $("#current-plan-name").text(planName);
+
+        // Dynamic Context Restored Banner via API
+        $.get(API_BASE + "/context-check/" + activeSession, function(ctxData) {
+          if(ctxData.context_restored) {
+            $("#continuity-banner").removeClass("hidden");
+            $("#banner-text").html(ctxData.message);
+          } else {
+            $("#continuity-banner").addClass("hidden");
+          }
+        });
+
+        // Render conversation history
+        const history = data.context.history || [];
+        const chatLogs = $("#web-chat-logs");
+        chatLogs.empty();
+
+        if(history.length === 0) {
+          chatLogs.append('<div class="chat-placeholder">Inicie a conversa digitando algo abaixo...</div>');
+        } else {
+          history.forEach(function(msg) {
+            const isUser = msg.role === "user";
+            const time = msg.created_at ? new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "";
+            const maskedContent = maskText(msg.content);
+            
+            const msgHtml = `
+              <div class="message-wrapper ${isUser ? 'user-wrapper' : 'assistant-wrapper'}">
+                <div class="message-bubble ${isUser ? 'user-bubble' : 'assistant-bubble'}">
+                  <p>${maskedContent}</p>
+                  <span class="message-time">${time}</span>
+                </div>
+              </div>
+            `;
+            chatLogs.append(msgHtml);
+          });
+          
+          // Auto scroll to bottom
+          chatLogs.scrollTop(chatLogs[0].scrollHeight);
+        }
+      });
+    }
+
+    function loadWaSessionDetails() {
+      // WA simulator always displays "session-handoff" to demonstrate WhatsApp support
+      $.get(API_BASE + "/session/session-handoff", function(data) {
+        const history = data.context.history || [];
+        const waLogs = $("#wa-message-logs");
+        waLogs.empty();
+
+        waLogs.append('<div class="wa-system-message">🔒 As mensagens e ligações são criptografadas. Ninguém de fora da Claro pode lê-las.</div>');
+
+        if(history.length === 0) {
+          waLogs.append('<div class="chat-placeholder">Envie uma mensagem para iniciar o atendimento simulado no WhatsApp.</div>');
+        } else {
+          history.forEach(function(msg) {
+            const isUser = msg.role === "user";
+            const time = msg.created_at ? new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "";
+            const maskedContent = maskText(msg.content);
+            
+            const msgHtml = `
+              <div class="wa-bubble-wrapper ${isUser ? 'wa-user-wrapper' : 'wa-assistant-wrapper'}">
+                <div class="wa-bubble ${isUser ? 'wa-user-bubble' : 'wa-assistant-bubble'}">
+                  <p>${maskedContent}</p>
+                  <span class="wa-time">${time}</span>
+                </div>
+              </div>
+            `;
+            waLogs.append(msgHtml);
+          });
+          
+          // Auto scroll
+          waLogs.scrollTop(waLogs[0].scrollHeight);
+        }
+      });
+    }
+
+    function sendWebMessage() {
+      const input = $("#web-chat-input");
+      const text = input.val().trim();
+      if(!text || isWebLoading) return;
+
+      isWebLoading = true;
+      input.prop("disabled", true);
+      
+      // Clear placeholder and append user message instantly
+      const chatLogs = $("#web-chat-logs");
+      $(".chat-placeholder").remove();
+      
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      chatLogs.append(`
+        <div class="message-wrapper user-wrapper">
+          <div class="message-bubble user-bubble">
+            <p>${text}</p>
+            <span class="message-time">${time}</span>
+          </div>
+        </div>
+      `);
+      chatLogs.scrollTop(chatLogs[0].scrollHeight);
+      input.val("");
+
+      $.ajax({
+        url: API_BASE + "/message",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({
+          session_id: activeSession,
+          channel: "web",
+          content: text
+        }),
+        success: function(res) {
+          // Append assistant response
+          chatLogs.append(`
+            <div class="message-wrapper assistant-wrapper">
+              <div class="message-bubble assistant-bubble">
+                <p>${res.reply}</p>
+                <span class="message-time">${time}</span>
+              </div>
+            </div>
+          `);
+          chatLogs.scrollTop(chatLogs[0].scrollHeight);
+
+          // Show upsell offer banner if present
+          if (res.upsell_offer) {
+            $("#upsell-banner-title").text(res.upsell_offer.title);
+            $("#upsell-banner-message").text(res.upsell_offer.message);
+            $("#upsell-banner").removeClass("hidden");
+          } else {
+            $("#upsell-banner").addClass("hidden");
+          }
+        },
+        error: function() {
+          chatLogs.append(`
+            <div class="message-wrapper assistant-wrapper">
+              <div class="message-bubble assistant-bubble error-bubble">
+                <p>Falha ao conectar à central. Por favor, cheque se o servidor local está de pé.</p>
+                <span class="message-time">${time}</span>
+              </div>
+            </div>
+          `);
+        },
+        complete: function() {
+          isWebLoading = false;
+          input.prop("disabled", false);
+          input.focus();
+          loadSessionDetails();
+        }
+      });
+    }
+
+    function sendWaMessage() {
+      const input = $("#wa-chat-input");
+      const text = input.val().trim();
+      if(!text || isWaLoading) return;
+
+      isWaLoading = true;
+      input.prop("disabled", true);
+
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const waLogs = $("#wa-message-logs");
+      $(".chat-placeholder").remove();
+      
+      waLogs.append(`
+        <div class="wa-bubble-wrapper wa-user-wrapper">
+          <div class="wa-bubble wa-user-bubble">
+            <p>${text}</p>
+            <span class="wa-time">${time}</span>
+          </div>
+        </div>
+      `);
+      waLogs.scrollTop(waLogs[0].scrollHeight);
+      input.val("");
+
+      $.ajax({
+        url: API_BASE + "/message",
+        type: "POST",
+        contentType: "application/json",
+        data: JSON.stringify({
+          // WhatsApp simulator coordinates on session-handoff to trigger escalation banner
+          session_id: "session-handoff",
+          channel: "whatsapp",
+          content: text
+        }),
+        success: function(res) {
+          waLogs.append(`
+            <div class="wa-bubble-wrapper wa-assistant-wrapper">
+              <div class="wa-bubble wa-assistant-bubble">
+                <p>${res.reply}</p>
+                <span class="wa-time">${time}</span>
+              </div>
+            </div>
+          `);
+          waLogs.scrollTop(waLogs[0].scrollHeight);
+        },
+        complete: function() {
+          isWaLoading = false;
+          input.prop("disabled", false);
+          input.focus();
+          loadWaSessionDetails();
+        }
+      });
+    }
+
+    function loadProductsCatalog() {
+      $.getJSON("produtos.json", function(data) {
+        const container = $("#products-container");
+        container.empty();
+
+        data.forEach(function(p) {
+          const cardHtml = `
+            <div class="product-item">
+              <div class="product-info">
+                <h4>${p.nome}</h4>
+                <p class="product-desc">${p.descricao}</p>
+                <strong class="product-price">${p.preco}</strong>
+              </div>
+              <button class="btn btn-primary btn-sm btn-buy" data-id="${p.id}" data-name="${p.nome}">Contratar</button>
+            </div>
+          `;
+          container.append(cardHtml);
+        });
+
+        // Register Upsell Buy Click Handlers
+        $(".btn-buy").on("click", function() {
+          const pid = $(this).data("id");
+          const pname = $(this).data("name");
+
+          if(confirm("Deseja realmente assinar/adicionar o plano " + pname + " à sua conta?")) {
+            $.post(API_BASE + "/buy-product", JSON.stringify({
+              session_id: activeSession,
+              product_id: pid,
+              product_name: pname
+            }), function(res) {
+              alert("Plano contratado com sucesso! " + res.message);
+              loadSessionDetails();
+            });
+          }
+        });
+
+      });
+    }
+  </script>
+
+</body>
+</html>
