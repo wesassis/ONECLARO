@@ -1,1129 +1,1094 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 
-interface ServiceNode {
+interface NodeDetail {
   id: string
-  name: string
-  layer: 'touchpoint' | 'gateway' | 'core' | 'storage' | 'legacy'
-  layerLabel: string
-  tech: string
-  port?: string
+  label: string
+  sublabel: string
+  category: 'ingress' | 'edge' | 'runtime' | 'storage' | 'upstream'
+  dockerService: string
+  image: string
+  ports: string[]
+  network: string
   protocol: string
-  latencyTarget: string
-  status: 'healthy' | 'degraded' | 'standby'
-  engineeringRole: string
-  businessImpact: string
-  kpiMetric: string
-  resiliencePattern: string
-  color: string
+  envVars: Record<string, string>
+  routesOrEndpoints: string[]
+  dataContracts: string[]
+  concurrencyModel: string
+  memoryLimit: string
 }
 
-const ARCHITECTURE_NODES: ServiceNode[] = [
-  // Camada 1 - Touchpoints
-  {
-    id: 'whatsapp',
-    name: 'WhatsApp Business API',
-    layer: 'touchpoint',
-    layerLabel: 'Canal de Entrada',
-    tech: 'Meta Cloud API / Webhooks',
-    protocol: 'HTTPS Webhook / REST',
-    latencyTarget: '< 300ms',
-    status: 'healthy',
-    engineeringRole: 'Ingestão de eventos de mensagens assíncronas com validação de payload e assinatura HMAC SHA-256.',
-    businessImpact: 'Canal mais acessível e preferido pelos clientes Claro para resolução rápida sem filas de espera.',
-    kpiMetric: 'Taxa de abertura 98% · Canal de menor custo por contato',
-    resiliencePattern: 'Retry com backoff exponencial e fila de dead-letter para rajadas de tráfego.',
-    color: 'emerald'
+const NODES_REGISTRY: Record<string, NodeDetail> = {
+  'client-ingress': {
+    id: 'client-ingress',
+    label: 'Client Ingress Gate',
+    sublabel: 'Meta Webhook & Web SPA',
+    category: 'ingress',
+    dockerService: 'external-ingress',
+    image: 'nginx:1.25-alpine (Edge Ingress)',
+    ports: ['80:80', '443:443'],
+    network: 'public-wan',
+    protocol: 'HTTPS / TLS 1.3 / HTTP/2',
+    concurrencyModel: 'Event-driven epoll non-blocking',
+    memoryLimit: '128 MB',
+    envVars: {
+      SSL_PROTOCOLS: 'TLSv1.2 TLSv1.3',
+      WEBHOOK_SIGNATURE_HEADER: 'X-Hub-Signature-256',
+      UPSTREAM_GATEWAY: 'http://api-gateway:5000'
+    },
+    routesOrEndpoints: [
+      'POST /webhook/whatsapp',
+      'GET /app/dashboard',
+      'GET /app/portal-atendimento'
+    ],
+    dataContracts: [
+      'Meta Cloud API Webhook Event Payload v21.0',
+      'Minha Claro Web Session Token (UUIDv4)'
+    ]
   },
-  {
-    id: 'web_portal',
-    name: 'Portal Web Minha Claro',
-    layer: 'touchpoint',
-    layerLabel: 'Canal de Entrada',
-    tech: 'React 18 + Vite SPA',
-    port: ':5173',
-    protocol: 'HTTPS / SSE',
-    latencyTarget: '< 100ms',
-    status: 'healthy',
-    engineeringRole: 'Interface responsiva cliente com renderização Just-In-Time de cards adaptativos baseados no contexto da sessão.',
-    businessImpact: 'Autoatendimento visual rico, permitindo aprovação de upgrades e faturas com 1 clique.',
-    kpiMetric: 'Conversão de NBO +34% em autosserviço guiado',
-    resiliencePattern: 'Fallback gracioso para modo offline e persistência local de sessão no navegador.',
-    color: 'red'
+  'api-gateway': {
+    id: 'api-gateway',
+    label: 'Express API Gateway',
+    sublabel: 'Reverse Proxy & PRISM Normalizer',
+    category: 'edge',
+    dockerService: 'api-gateway',
+    image: 'node:20-alpine (custom build)',
+    ports: ['5000:5000'],
+    network: 'pceu-mesh',
+    protocol: 'HTTP/1.1 REST, JWT HS256',
+    concurrencyModel: 'Node.js Single Thread Libuv Event Loop',
+    memoryLimit: '512 MB',
+    envVars: {
+      PORT: '5000',
+      JWT_SECRET: '${JWT_SECRET:-pceu-jwt-secret-change-in-production}',
+      JWT_EXPIRES_IN: '24h',
+      FASTAPI_URL: 'http://oneclaro-backend:8000',
+      DATABASE_URL: 'postgresql://oneclaro:***@db:5432/oneclaro',
+      MOCK_SUPPORT_API_URL: 'http://mock-support-api:4010',
+      MOCK_IDENTITY_API_URL: 'http://mock-identity-api:4011'
+    },
+    routesOrEndpoints: [
+      'GET /health',
+      'POST /api/v1/auth/login',
+      'POST /api/v1/chat/message',
+      'GET /api/v1/journey/session/:id',
+      'POST /api/v1/admin/handoff/resolve',
+      'GET /api/v1/analytics/kpis'
+    ],
+    dataContracts: [
+      'Identity PRISM Schema (OpenAPI 3.0)',
+      'Gateway Bearer Auth Header (Authorization: Bearer <jwt>)',
+      'Context Normalization Envelope { session_id, payload, origin }'
+    ]
   },
-
-  // Camada 2 - Edge & Gateway
-  {
-    id: 'gateway',
-    name: 'API Gateway & Security',
-    layer: 'gateway',
-    layerLabel: 'Edge & Segurança',
-    tech: 'Node.js Express + TypeScript',
-    port: ':5000',
-    protocol: 'REST / JWT Bearer',
-    latencyTarget: '< 25ms',
-    status: 'healthy',
-    engineeringRole: 'Ponto único de entrada com validação JWT, rate limiting, mascaramento de PII (LGPD) e roteamento reverso.',
-    businessImpact: 'Proteção perimetral blindada contra sobrecargas, garantindo conformidade regulatória sem degradar a experiência.',
-    kpiMetric: 'Taxa de bloqueio de requisições maliciosas 100% · Overhead < 25ms',
-    resiliencePattern: 'Cluster de réplicas sem estado com healthcheck ativo e graceful shutdown.',
-    color: 'amber'
+  'oneclaro-backend': {
+    id: 'oneclaro-backend',
+    label: 'ONECLARO Core API',
+    sublabel: 'FastAPI Python 3.13 Engine',
+    category: 'runtime',
+    dockerService: 'oneclaro-backend',
+    image: 'python:3.13-slim (uvicorn worker)',
+    ports: ['8000:8000'],
+    network: 'pceu-mesh',
+    protocol: 'ASGI HTTP/2, AsyncPG Wire, RESP3',
+    concurrencyModel: 'Asyncio Event Loop + uvloop (Coroutines)',
+    memoryLimit: '1024 MB',
+    envVars: {
+      DATABASE_URL: 'postgresql+asyncpg://oneclaro:***@db:5432/oneclaro',
+      REDIS_URL: 'redis://redis:6379/0',
+      LM_STUDIO_URL: 'https://openrouter.ai/api or http://host.docker.internal:1234/v1',
+      LM_STUDIO_MODEL: 'google/gemma-3-4b-it or qwen2.5-7b-instruct',
+      MOCK_SUPPORT_API_URL: 'http://mock-support-api:4010',
+      MOCK_IDENTITY_API_URL: 'http://mock-identity-api:4011',
+      DUCKDB_ENABLED: 'true'
+    },
+    routesOrEndpoints: [
+      'GET /health -> { status, engine, cache, db }',
+      'POST /chat/message -> UserMessage -> AIResponse',
+      'POST /ingest -> IngestRequest -> IngestResponse',
+      'POST /session/history -> ChatHistoryRequest -> ChatHistoryResponse',
+      'POST /session/reset -> DemoResetResponse',
+      'GET /analytics/kpis -> KPIMetricsResponse'
+    ],
+    dataContracts: [
+      'schemas.UserMessage { session_id: str, channel: str, message: str }',
+      'schemas.AIResponse { reply: str, confidence: float, intent_used: str, context_updated: dict }',
+      'schemas.SessionDetailResponse { session_id, history, context, current_intent }'
+    ]
   },
-  {
-    id: 'prism_normalizer',
-    name: 'Normalizador PRISM',
-    layer: 'gateway',
-    layerLabel: 'Edge & Segurança',
-    tech: 'Stoplight Prism Mock / Spec Contract',
-    port: ':4010 / :4011',
-    protocol: 'OpenAPI 3.0 / REST',
-    latencyTarget: '< 15ms',
-    status: 'healthy',
-    engineeringRole: 'Validação e conformidade rigorosa dos contratos de dados entre a nova malha e sistemas satélites.',
-    businessImpact: 'Elimina quebras de contrato de APIs e bugs de incompatibilidade de versão em produção.',
-    kpiMetric: 'Zero quebra de contrato em homologação e produção',
-    resiliencePattern: 'Schema validation em tempo de execução com respostas sintéticas parametrizadas.',
-    color: 'indigo'
+  'intent-engine': {
+    id: 'intent-engine',
+    label: 'Intent & Zero-Repetition Subsystem',
+    sublabel: 'PCEU Intent Engine + Fact Hasher',
+    category: 'runtime',
+    dockerService: 'internal (oneclaro-backend)',
+    image: 'in-process module (src.oneclaro.intent_engine)',
+    ports: ['Internal IPC'],
+    network: 'in-memory',
+    protocol: 'Direct Python C-API Memory Call',
+    concurrencyModel: 'Native synchronous / threadpool execution',
+    memoryLimit: 'Embedded in Core',
+    envVars: {
+      INTENT_CONFIDENCE_THRESHOLD: '0.65',
+      FACT_HASH_ALGORITHM: 'SHA-256 tripla (subject, predicate, object)',
+      WINDOW_DEDUPLICATION_HOURS: '48'
+    },
+    routesOrEndpoints: [
+      'IntentEngine.classify_intent(text: str) -> (intent: str, confidence: float)',
+      'RepetitionEngine.extract_facts(history: list) -> Set[FactTuple]',
+      'RepetitionEngine.filter_redundant_queries(prompt: str, known_facts: Set) -> str'
+    ],
+    dataContracts: [
+      'PCEU_INTENTS: [plan_change, support_technical, billing_inquiry, retention_risk, general]',
+      'FactTuple: (entity_id: str, field: str, value: str, verified_at: timestamp)'
+    ]
   },
-
-  // Camada 3 - Core & AI
-  {
-    id: 'fastapi_core',
-    name: 'ONECLARO Core Engine',
-    layer: 'core',
-    layerLabel: 'Cognição & Orquestração',
-    tech: 'FastAPI / Python 3.13 Async',
-    port: ':8000',
-    protocol: 'HTTP/2 REST / AsyncPG',
-    latencyTarget: '< 120ms',
-    status: 'healthy',
-    engineeringRole: 'Orquestrador assíncrono de alto throughput responsável pelo ciclo de vida da jornada, inferência e unificação de contexto.',
-    businessImpact: 'O "Cérebro Claro": decide a próxima melhor ação (NBO/NBA) e orquestra o atendimento sem fricção.',
-    kpiMetric: 'FCR (Resolução no 1º Contato) 89.2% · Capacidade 2.5k req/s',
-    resiliencePattern: 'Circuit Breaker com degradação suave para respostas estruturadas baseadas em regras.',
-    color: 'red'
+  'lm-studio': {
+    id: 'lm-studio',
+    label: 'Inference Engine (SLM / LLM)',
+    sublabel: 'Qwen 2.5 7B / Gemma 3 Local Server',
+    category: 'upstream',
+    dockerService: 'lm-studio / host runner',
+    image: 'llama.cpp runtime / vLLM server',
+    ports: ['1234:1234'],
+    network: 'host-gateway (host.docker.internal)',
+    protocol: 'HTTP/1.1 OpenAI-compatible completions API',
+    concurrencyModel: 'Continuous batching with PagedAttention',
+    memoryLimit: '6144 MB VRAM',
+    envVars: {
+      MODEL_PATH: 'qwen2.5-7b-instruct-q4_k_m.gguf',
+      N_GPU_LAYERS: '33',
+      CONTEXT_LENGTH: '4096',
+      TEMPERATURE: '0.2',
+      TIMEOUT_MS: '2500'
+    },
+    routesOrEndpoints: [
+      'POST /v1/chat/completions',
+      'GET /v1/models',
+      'GET /health'
+    ],
+    dataContracts: [
+      'OpenAI ChatCompletionRequest { model, messages, temperature, max_tokens }',
+      'OpenAI ChatCompletionResponse { id, choices: [{ message: { content, role } }] }'
+    ]
   },
-  {
-    id: 'intent_engine',
-    name: 'PCEU Intent Classifier',
-    layer: 'core',
-    layerLabel: 'Cognição & Orquestração',
-    tech: 'Engine Heurística + Embeddings',
-    protocol: 'Internal Python API',
-    latencyTarget: '< 15ms',
-    status: 'healthy',
-    engineeringRole: 'Classificador determinístico e probabilístico de intenções do cliente (suporte, fatura, upgrade, retenção).',
-    businessImpact: 'Identifica em milissegundos a dor real do cliente, direcionando-o para a solução exata sem transbordo desnecessário.',
-    kpiMetric: 'Acurácia de intenção 94.6% · Tempo de roteamento < 15ms',
-    resiliencePattern: 'Matriz hierárquica de fallback (Classificador semântico -> Regex pattern -> Regra padrão).',
-    color: 'purple'
+  'redis-stack': {
+    id: 'redis-stack',
+    label: 'Redis State Synapse',
+    sublabel: 'In-Memory Context & Lock Manager',
+    category: 'storage',
+    dockerService: 'oneclaro-redis',
+    image: 'redis/redis-stack:latest',
+    ports: ['6379:6379', '8001:8001 (RedisInsight)'],
+    network: 'pceu-mesh',
+    protocol: 'RESP3 (Redis Serialization Protocol)',
+    concurrencyModel: 'Single-threaded I/O Multiplexing (Reactor pattern)',
+    memoryLimit: '512 MB (allkeys-lru eviction)',
+    envVars: {
+      REDIS_ARGS: '--maxmemory 512mb --maxmemory-policy allkeys-lru',
+      DATA_VOLUME: '/data'
+    },
+    routesOrEndpoints: [
+      'HGETALL session:<session_id>:context',
+      'SETEX handoff:<token> 86400 <session_json>',
+      'LPUSH session:<session_id>:events <event_blob>',
+      'EXPIRE session:<session_id>:cache 3600'
+    ],
+    dataContracts: [
+      'Key: session:{id}:context -> Hash { plan, tenure, facts, intent, stage }',
+      'Key: handoff:tok_{hash} -> String JSON with full cross-channel snapshot',
+      'Key: lock:{session_id} -> Redlock distributed mutex (TTL 5000ms)'
+    ]
   },
-  {
-    id: 'repetition_engine',
-    name: 'Motor Zero-Repetição',
-    layer: 'core',
-    layerLabel: 'Cognição & Orquestração',
-    tech: 'Algoritmo de Fatos Hash Ledger',
-    protocol: 'In-Memory Graph',
-    latencyTarget: '< 8ms',
-    status: 'healthy',
-    engineeringRole: 'Extração e deduplicação contínua de fatos declarados pelo cliente (ex: protocolo, problema com upload, horário de disponibilidade).',
-    businessImpact: 'O fim definitivo do "Senhor, pode confirmar seu nome e CPF novamente?". O cliente nunca se repete.',
-    kpiMetric: 'Redução de esforço do cliente (CES) para 1.2 · Redução de TMO em 42%',
-    resiliencePattern: 'Deduplicação de hashing idempotente com janela deslizante de 48h.',
-    color: 'emerald'
+  'postgres-db': {
+    id: 'postgres-db',
+    label: 'PostgreSQL 16 / TimescaleDB',
+    sublabel: 'Persistent Ledger & Event Log',
+    category: 'storage',
+    dockerService: 'oneclaro-postgres',
+    image: 'timescale/timescaledb:latest-pg16',
+    ports: ['5432:5432'],
+    network: 'pceu-mesh',
+    protocol: 'PostgreSQL Wire Protocol 3.0',
+    concurrencyModel: 'Process-per-connection with AsyncPG Pool (min: 5, max: 20)',
+    memoryLimit: '1024 MB',
+    envVars: {
+      POSTGRES_USER: 'oneclaro',
+      POSTGRES_PASSWORD: 'oneclaro_dev',
+      POSTGRES_DB: 'oneclaro',
+      TZ: 'America/Sao_Paulo',
+      ALEMBIC_VERSION: '0004_cross_channel_retention_trigger'
+    },
+    routesOrEndpoints: [
+      'SELECT * FROM customer_profiles WHERE cpf = $1',
+      'INSERT INTO session_ledger (session_id, channel, payload, created_at) VALUES (...)',
+      'UPDATE journey_state SET status = $1, updated_at = NOW() WHERE id = $2',
+      'SELECT hypertable_summary FROM timescale_events'
+    ],
+    dataContracts: [
+      'Table: customer_profiles (id UUID PK, cpf VARCHAR(14) UNIQUE, plan VARCHAR, created_at TIMESTAMPTZ)',
+      'Table: session_ledger (id BIGSERIAL PK, session_id VARCHAR, event_type VARCHAR, data JSONB)',
+      'Table: alembic_version (version_num VARCHAR(32) PRIMARY KEY)'
+    ]
   },
-  {
-    id: 'lm_studio',
-    name: 'SLM Qwen 2.5 / Edge AI',
-    layer: 'core',
-    layerLabel: 'Cognição & Orquestração',
-    tech: 'Qwen 2.5 7B Instruct / LM Studio',
-    port: ':1234',
-    protocol: 'OpenAI API Compatible / REST',
-    latencyTarget: '< 800ms',
-    status: 'healthy',
-    engineeringRole: 'Modelo de Linguagem Especializado executado on-premise ou em nuvem privada, garantindo que dados confidenciais nunca saiam da Claro.',
-    businessImpact: 'Atendimento humanizado de alta qualidade com custo operacional de tokens drasticamente menor e privacidade total.',
-    kpiMetric: 'Custo de token reduzido em 85% vs APIs de terceiros · Zero vazamento de dados',
-    resiliencePattern: 'Timeout estrito de 2.5s com fallback automático para respostas pré-computadas de alta confiança.',
-    color: 'blue'
+  'duckdb-analytics': {
+    id: 'duckdb-analytics',
+    label: 'DuckDB OLAP Analytics',
+    sublabel: 'Columnar Vectorized Engine',
+    category: 'storage',
+    dockerService: 'in-process (FastAPI state)',
+    image: 'duckdb C++ lib binding via python duckdb>=1.0.0',
+    ports: ['In-Process Memory Pointer'],
+    network: 'host memory bus',
+    protocol: 'Apache Arrow IPC / Direct C Data Interface',
+    concurrencyModel: 'Multi-threaded vectorized chunk scanner',
+    memoryLimit: '256 MB RAM',
+    envVars: {
+      DUCKDB_MEMORY_LIMIT: '256MB',
+      DUCKDB_THREADS: '4'
+    },
+    routesOrEndpoints: [
+      'AnalyticsEngine.initialize() -> Attach Postgres connection',
+      'AnalyticsEngine.compute_fcr(window_days: int = 7) -> float',
+      'AnalyticsEngine.compute_ces(sample_size: int = 500) -> float',
+      'AnalyticsEngine.get_kpi_matrix() -> KPIMetricsResponse'
+    ],
+    dataContracts: [
+      'Arrow Table: session_aggregates (session_id STRING, duration_sec INT, channel_hops INT, resolved_first BOOL)',
+      'Output Struct: { fcr: float, ces: float, tmo_sec: float, timestamp: str }'
+    ]
   },
-
-  // Camada 4 - Storage & Memory
-  {
-    id: 'redis_synapse',
-    name: 'Redis State Synapse',
-    layer: 'storage',
-    layerLabel: 'Estado & Memória Viva',
-    tech: 'Redis Stack 7.2 (LRU Cache)',
-    port: ':6379 / :8001',
-    protocol: 'RESP3 / Redis Protocol',
-    latencyTarget: '< 3ms',
-    status: 'healthy',
-    engineeringRole: 'Memória volátil ultrarrápida para contexto em tempo real, tokens de handoff (`tok_pceu_*`) e trava de concorrência distribuída.',
-    businessImpact: 'Permite que o cliente mude de canal (do WhatsApp para a Web ou ligação) instantaneamente sem perder o fio da meada.',
-    kpiMetric: 'Cache Hit Ratio 98.4% · Latência de leitura < 2.8ms',
-    resiliencePattern: 'Persistência AOF combinada com política allkeys-lru para nunca estourar o limite de memória.',
-    color: 'red'
+  'prism-support': {
+    id: 'prism-support',
+    label: 'Stoplight Prism (Support & Telemetry)',
+    sublabel: 'Shadow Layer Mock Server',
+    category: 'upstream',
+    dockerService: 'pceu-mock-support',
+    image: 'stoplight/prism:5',
+    ports: ['4010:4010'],
+    network: 'pceu-mesh',
+    protocol: 'HTTP/1.1 REST (Contract Mock)',
+    concurrencyModel: 'Node.js event loop',
+    memoryLimit: '256 MB',
+    envVars: {
+      PORT: '4010',
+      SPEC_FILE: '/specs/shadow-layer-openapi.yml',
+      OPTIONS: '--host 0.0.0.0 --errors --no-multiprocess'
+    },
+    routesOrEndpoints: [
+      'GET /api/v1/network/gpon/diagnostico-ont?mac={mac}',
+      'GET /api/v1/billing/faturas?contrato={id}',
+      'GET /health'
+    ],
+    dataContracts: [
+      'Spec: /specs/shadow-layer-openapi.yml',
+      'DiagnosticONT { mac: string, attenuation_dbm: float, saturated_upload: bool }'
+    ]
   },
-  {
-    id: 'postgres_db',
-    name: 'PostgreSQL Shadow DB',
-    layer: 'storage',
-    layerLabel: 'Estado & Memória Viva',
-    tech: 'TimescaleDB / Postgres 16',
-    port: ':5432',
-    protocol: 'PostgreSQL Wire / AsyncPG',
-    latencyTarget: '< 18ms',
-    status: 'healthy',
-    engineeringRole: 'Repositório relacional e de séries temporais para auditoria, histórico imutável de jornadas e ledger de sessões do cliente.',
-    businessImpact: 'Rastreabilidade jurídica total de cada contato e transparência para auditoria e governança.',
-    kpiMetric: 'Integridade de dados 100% · Capacidade de retenção de 5 anos',
-    resiliencePattern: 'Conexões gerenciadas por connection pool assíncrono com réplicas de leitura.',
-    color: 'blue'
-  },
-  {
-    id: 'duckdb_analytics',
-    name: 'DuckDB OLAP Analytics',
-    layer: 'storage',
-    layerLabel: 'Estado & Memória Viva',
-    tech: 'DuckDB In-Process Vector Engine',
-    protocol: 'Embedded Vectorized C++',
-    latencyTarget: '< 12ms',
-    status: 'healthy',
-    engineeringRole: 'Motor OLAP colunar embarcado para agregação de métricas em tempo real (CES, FCR, TMO) sem sobrecarregar o banco transacional.',
-    businessImpact: 'Dashboards executivos instantâneos para a liderança operacional tomar decisões sem defasagem de dados.',
-    kpiMetric: 'Execução de queries analíticas sobre 1M linhas em < 50ms',
-    resiliencePattern: 'Processamento em memória isolado do banco de escrita transacional.',
-    color: 'amber'
-  },
-
-  // Camada 5 - Sistemas Legados & Shadow Layer
-  {
-    id: 'amdocs_crm',
-    name: 'Amdocs CRM Legacy',
-    layer: 'legacy',
-    layerLabel: 'Sistemas Corporativos Legados',
-    tech: 'SOAP / REST Adapter Legado',
-    protocol: 'XML / JSON Adapter',
-    latencyTarget: '< 450ms',
-    status: 'healthy',
-    engineeringRole: 'Cadastro mestre de assinantes, contratos de fidelidade, planos contratados e histórico corporativo de 20 anos.',
-    businessImpact: 'Preserva investimentos bilionários já realizados pela Claro em sistemas centrais, sem necessidade de reescrita traumática.',
-    kpiMetric: 'Economia estimada de +R$ 80M em evitar substituição de CRM legado',
-    resiliencePattern: 'Camada de proteção Anti-Corruption Layer com cache antecipado para absorver lentidão do legado.',
-    color: 'slate'
-  },
-  {
-    id: 'net_billing',
-    name: 'Net Billing & Faturas',
-    layer: 'legacy',
-    layerLabel: 'Sistemas Corporativos Legados',
-    tech: 'BSS Financeiro / Mainframe',
-    protocol: 'Batch / REST Shadow',
-    latencyTarget: '< 380ms',
-    status: 'healthy',
-    engineeringRole: 'Consulta de faturas detalhadas, código de barras PIX, cálculo de descontos e débitos automáticos.',
-    businessImpact: 'Garante que propostas de upgrade ou retenção reflitam com exatidão os valores reais na fatura do cliente.',
-    kpiMetric: 'Redução de contestações de fatura em 67%',
-    resiliencePattern: 'Fila transacional com garantia de entrega Once-And-Only-Once.',
-    color: 'slate'
-  },
-  {
-    id: 'telemetry_gpon',
-    name: 'Telemetria GPON & ONT',
-    layer: 'legacy',
-    layerLabel: 'Sistemas Corporativos Legados',
-    tech: 'OSS Network Management',
-    protocol: 'SNMP / TR-069 Adapter',
-    latencyTarget: '< 200ms',
-    status: 'healthy',
-    engineeringRole: 'Diagnóstico telemétrico de atenuação de fibra óptica, saturação de upload/download e estado do modem cliente.',
-    businessImpact: 'Permite que a Clara identifique um problema técnico antes mesmo do cliente descrevê-lo por completo.',
-    kpiMetric: 'Diagnóstico automático proativo em 92% das queixas de lentidão',
-    resiliencePattern: 'Polling sob demanda com cache de telemetria de 5 minutos.',
-    color: 'slate'
+  'prism-identity': {
+    id: 'prism-identity',
+    label: 'Stoplight Prism (Identity & CRM)',
+    sublabel: 'Shadow Layer Mock Server',
+    category: 'upstream',
+    dockerService: 'pceu-mock-identity',
+    image: 'stoplight/prism:5',
+    ports: ['4011:4011'],
+    network: 'pceu-mesh',
+    protocol: 'HTTP/1.1 REST (Contract Mock)',
+    concurrencyModel: 'Node.js event loop',
+    memoryLimit: '256 MB',
+    envVars: {
+      PORT: '4011',
+      SPEC_FILE: '/specs/identity-api-openapi.yml',
+      OPTIONS: '--host 0.0.0.0 --errors --no-multiprocess'
+    },
+    routesOrEndpoints: [
+      'GET /api/v2/crm/assinante?cpf={cpf}',
+      'GET /api/v3/offers/recomendacao?contrato={id}',
+      'GET /health'
+    ],
+    dataContracts: [
+      'Spec: /specs/identity-api-openapi.yml',
+      'SubscriberRecord { cpf: string, contrato_id: string, plano_ativo: string, fidelidade_meses: int }'
+    ]
   }
-]
+}
+
+type TabType = 'topology' | 'trace' | 'contracts' | 'network'
 
 export default function ArchitectureView() {
-  const [selectedNode, setSelectedNode] = useState<ServiceNode>(ARCHITECTURE_NODES[4]) // Default to FastAPI Core
-  const [activeTab, setActiveTab] = useState<'topology' | 'flow' | 'matrix' | 'security' | 'health'>('topology')
-  const [simulatingFlow, setSimulatingFlow] = useState(false)
-  const [activeStep, setActiveStep] = useState<number | null>(null)
-  const [filterLayer, setFilterLayer] = useState<string>('all')
+  const [selectedNodeId, setSelectedNodeId] = useState<string>('oneclaro-backend')
+  const [activeTab, setActiveTab] = useState<TabType>('topology')
+  const [selectedTraceStep, setSelectedTraceStep] = useState<number>(0)
 
-  const flowSteps = [
+  const activeNode = NODES_REGISTRY[selectedNodeId] || NODES_REGISTRY['oneclaro-backend']
+
+  const traceSteps = [
     {
-      step: 1,
-      title: 'Ingestão de Canal (WhatsApp)',
-      desc: 'Cliente reclama de lentidão no WhatsApp. Meta Webhook envia o evento com assinatura HMAC.',
-      nodeId: 'whatsapp',
-      latency: '34ms',
-      badge: 'Touchpoint'
+      seq: 0,
+      timestamp: '00.000 ms',
+      source: 'client-ingress',
+      target: 'api-gateway',
+      protocol: 'HTTPS POST /webhook/whatsapp',
+      payload: '{"from": "5511999998888", "text": "minha internet esta lenta no upload"}',
+      action: 'Ingresso do webhook da Meta Cloud API com assinatura HMAC-SHA256 validada no gateway edge.'
     },
     {
-      step: 2,
-      title: 'Segurança & Mascaramento (Edge Gateway)',
-      desc: 'Express Gateway valida token JWT, anonimiza dados sensíveis (LGPD) e aciona o normalizador PRISM.',
-      nodeId: 'gateway',
-      latency: '18ms',
-      badge: 'Edge Gateway'
+      seq: 1,
+      timestamp: '+14.200 ms',
+      source: 'api-gateway',
+      target: 'oneclaro-backend',
+      protocol: 'HTTP/1.1 POST /chat/message',
+      payload: '{"session_id": "session-live", "channel": "whatsapp", "message": "minha internet esta lenta..."}',
+      action: 'Gateway injeta JWT e cabeçalhos de rastreio X-Request-ID, normalizando a chamada para o runtime Python.'
     },
     {
-      step: 3,
-      title: 'Resolução de Identidade & Telemetria (Core Engine)',
-      desc: 'FastAPI consulta histórico no Redis (<3ms) e busca diagnóstico GPON na Shadow Layer em paralelo.',
-      nodeId: 'fastapi_core',
-      latency: '82ms',
-      badge: 'Orquestração'
+      seq: 2,
+      timestamp: '+21.450 ms',
+      source: 'oneclaro-backend',
+      target: 'redis-stack',
+      protocol: 'RESP3 HGETALL session:session-live:context',
+      payload: 'HGETALL session:session-live:context -> { plan: "Claro Fibra 500MB", tenure: "38 meses" }',
+      action: 'Busca do estado de contexto em memória Redis com tempo de resposta de 1.8ms (Cache Hit).'
     },
     {
-      step: 4,
-      title: 'Análise de Intenção & Inferência SLM',
-      desc: 'Motor de Intenção detecta saturação de upload; SLM Qwen formula recomendação de upgrade sem repetição.',
-      nodeId: 'lm_studio',
-      latency: '310ms',
-      badge: 'Cognição'
+      seq: 3,
+      timestamp: '+28.100 ms',
+      source: 'oneclaro-backend',
+      target: 'prism-support',
+      protocol: 'REST GET /api/v1/network/gpon/diagnostico-ont',
+      payload: '{"mac": "48:EE:0C:8A:2B:10", "power_dbm": -19.4, "upload_saturation_pct": 94}',
+      action: 'Consulta assíncrona ao contrato de telemetria de rede GPON para extração de métricas de atenuação.'
     },
     {
-      step: 5,
-      title: 'Geração de Token de Handoff & Ledger',
-      desc: 'Contexto unificado é gravado no Redis e Postgres com hash de fatos. Token tok_pceu_live gerado.',
-      nodeId: 'redis_synapse',
-      latency: '12ms',
-      badge: 'Persistência'
+      seq: 4,
+      timestamp: '+39.500 ms',
+      source: 'oneclaro-backend',
+      target: 'intent-engine',
+      protocol: 'In-Process IPC: classify_intent()',
+      payload: 'PCEU_INTENTS.classify -> intent: "support_technical", confidence: 0.94, saturated: true',
+      action: 'Classificação de intenção e extração de fatos via grafo de deduplicação (Zero-Repetition).'
     },
     {
-      step: 6,
-      title: 'Renderização JIT no Portal Web Minha Claro',
-      desc: 'Cliente abre o portal: card Claro Fibra 1GB e botão de 1 clique aparecem instantaneamente.',
-      nodeId: 'web_portal',
-      latency: '45ms',
-      badge: 'JIT UI'
+      seq: 5,
+      timestamp: '+52.200 ms',
+      source: 'oneclaro-backend',
+      target: 'lm-studio',
+      protocol: 'HTTP/1.1 POST /v1/chat/completions',
+      payload: '{"model": "qwen2.5-7b-instruct", "temperature": 0.2, "timeout_ms": 2500, "messages": [...]}',
+      action: 'Invocação do modelo local quantizado Qwen 2.5 via socket local sem expor PII a nuvens públicas.'
+    },
+    {
+      seq: 6,
+      timestamp: '+362.400 ms',
+      source: 'oneclaro-backend',
+      target: 'postgres-db',
+      protocol: 'AsyncPG INSERT INTO session_ledger',
+      payload: 'INSERT INTO session_ledger (session_id, channel, facts, event_type) VALUES (...) RETURNING id',
+      action: 'Gravação imutável do evento de jornada no PostgreSQL com esquema relacional versão 0004.'
+    },
+    {
+      seq: 7,
+      timestamp: '+378.100 ms',
+      source: 'api-gateway',
+      target: 'client-ingress',
+      protocol: 'HTTP/1.1 200 OK Response Envelope',
+      payload: '{"reply": "Entendi, Carlos. Já analisei sua conexão...", "intent": "support_technical", "handoff_token": "tok_pceu_894102"}',
+      action: 'Retorno serializado ao cliente em 378ms com token de handoff pronto para transição web sem repetição.'
     }
   ]
 
-  const handleStartSimulation = () => {
-    if (simulatingFlow) return
-    setSimulatingFlow(true)
-    setActiveStep(1)
-
-    let current = 1
-    const interval = setInterval(() => {
-      current += 1
-      if (current > 6) {
-        clearInterval(interval)
-        setTimeout(() => {
-          setSimulatingFlow(false)
-          setActiveStep(null)
-        }, 1200)
-      } else {
-        setActiveStep(current)
-        const targetNode = ARCHITECTURE_NODES.find((n) => n.id === flowSteps[current - 1]?.nodeId)
-        if (targetNode) setSelectedNode(targetNode)
-      }
-    }, 1400)
-  }
-
   return (
-    <div className="space-y-6 animate-fade-in pb-12">
-      {/* Header Executivo de Arquitetura */}
-      <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
+    <div className="min-h-screen bg-[#090D16] text-[#E6EDF3] font-mono p-4 sm:p-6 lg:p-8 -mt-5 -mx-4 sm:-mx-6 selection:bg-[#E30613] selection:text-white">
+      {/* Top Engineering Command Header */}
+      <header className="border-b border-[#21262D] pb-5 mb-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
             <div className="flex items-center gap-3">
-              <span className="w-3 h-3 rounded-full bg-[#E30613] animate-pulse"></span>
-              <span className="text-xs font-bold tracking-widest text-[#E30613] uppercase">
-                Arquitetura de Software & Engenharia de Sistemas
+              <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#E30613]"></span>
+              <span className="text-[11px] font-bold text-[#8B949E] tracking-wider uppercase">
+                SYSTEM TOPOLOGY & ARCHITECTURAL SCHEMATIC
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 text-gray-700 border border-gray-200">
-                PCEU · v0.2.0-STABLE
+              <span className="text-[10px] bg-[#161B22] text-[#58A6FF] border border-[#30363D] px-2 py-0.5 rounded">
+                DOCKER NETWORK: pceu-mesh
+              </span>
+              <span className="text-[10px] bg-[#161B22] text-[#3FB950] border border-[#30363D] px-2 py-0.5 rounded">
+                STATUS: 9/9 DAEMONS OPERATIONAL
               </span>
             </div>
-            <h1 className="text-2xl lg:text-3xl font-black tracking-tight text-gray-900">
-              ONECLARO · Plataforma de Memória Contínua do Cliente
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F0F6FC]">
+              ONECLARO Engine Architecture Specification
             </h1>
-            <p className="text-sm text-gray-500 max-w-4xl">
-              Visão técnica integrada para a gestão executiva: desacoplamento de canais via Shadow Layer, 
-              orquestração cognitiva de baixa latência e persistência de estado zero-repetição.
+            <p className="text-xs text-[#8B949E] max-w-4xl font-sans">
+              Diagrama técnico de blocos, protocolos de barramento, topologia de rede isolada e especificações de runtime para os serviços do ecossistema PCEU.
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-start lg:self-center">
-            <button
-              onClick={handleStartSimulation}
-              disabled={simulatingFlow}
-              className={`px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 transition-all shadow-sm ${
-                simulatingFlow
-                  ? 'bg-amber-100 text-amber-800 border border-amber-300'
-                  : 'bg-[#E30613] text-white hover:bg-red-700 shadow-red-200'
-              }`}
-            >
-              <span className={simulatingFlow ? 'animate-spin' : ''}>⚡</span>
-              <span>{simulatingFlow ? `Simulando Passo ${activeStep}/6...` : 'Simular Fluxo E2E'}</span>
-            </button>
-            <Link
-              to="/admin"
-              className="px-4 py-2.5 rounded-xl text-xs font-bold bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors border border-gray-200"
-            >
-              Painel Operacional ➔
-            </Link>
+          <div className="flex items-center gap-3">
+            <div className="flex border border-[#30363D] rounded bg-[#161B22] p-0.5 text-xs">
+              <button
+                onClick={() => setActiveTab('topology')}
+                className={`px-3 py-1.5 rounded transition-all ${
+                  activeTab === 'topology'
+                    ? 'bg-[#E30613] text-white font-bold'
+                    : 'text-[#8B949E] hover:text-[#F0F6FC]'
+                }`}
+              >
+                Topologia de Nós
+              </button>
+              <button
+                onClick={() => setActiveTab('trace')}
+                className={`px-3 py-1.5 rounded transition-all ${
+                  activeTab === 'trace'
+                    ? 'bg-[#E30613] text-white font-bold'
+                    : 'text-[#8B949E] hover:text-[#F0F6FC]'
+                }`}
+              >
+                E2E Packet Trace
+              </button>
+              <button
+                onClick={() => setActiveTab('contracts')}
+                className={`px-3 py-1.5 rounded transition-all ${
+                  activeTab === 'contracts'
+                    ? 'bg-[#E30613] text-white font-bold'
+                    : 'text-[#8B949E] hover:text-[#F0F6FC]'
+                }`}
+              >
+                Schemas & Contratos
+              </button>
+              <button
+                onClick={() => setActiveTab('network')}
+                className={`px-3 py-1.5 rounded transition-all ${
+                  activeTab === 'network'
+                    ? 'bg-[#E30613] text-white font-bold'
+                    : 'text-[#8B949E] hover:text-[#F0F6FC]'
+                }`}
+              >
+                Port Bindings & Sockets
+              </button>
+            </div>
           </div>
         </div>
+      </header>
 
-        {/* Métricas Híbridas (Engenharia 🤝 Negócio) */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6 pt-6 border-t border-gray-100">
-          <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <div className="flex justify-between items-center text-xs text-gray-500 mb-1">
-              <span className="font-semibold">Latência Ponta-a-Ponta</span>
-              <span className="text-[10px] font-mono text-emerald-600 font-bold">SLO: &lt;250ms</span>
-            </div>
-            <div className="text-xl font-black text-gray-900">142ms <span className="text-xs font-normal text-gray-500">P95</span></div>
-            <div className="text-[11px] text-gray-500 mt-1">Impacto: Resposta percebida como instantânea pelo cliente</div>
-          </div>
-
-          <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <div className="flex justify-between items-center text-xs text-gray-500 mb-1">
-              <span className="font-semibold">Zero-Repetition Score</span>
-              <span className="text-[10px] font-mono text-emerald-600 font-bold">ALVO: 100%</span>
-            </div>
-            <div className="text-xl font-black text-emerald-600">99.8% <span className="text-xs font-normal text-gray-500">fatos retidos</span></div>
-            <div className="text-[11px] text-gray-500 mt-1">Impacto: -42% no tempo de atendimento (TMO)</div>
-          </div>
-
-          <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <div className="flex justify-between items-center text-xs text-gray-500 mb-1">
-              <span className="font-semibold">Disponibilidade da Malha</span>
-              <span className="text-[10px] font-mono text-emerald-600 font-bold">SLO: 99.9%</span>
-            </div>
-            <div className="text-xl font-black text-gray-900">99.98% <span className="text-xs font-normal text-emerald-600">Alta Resiliência</span></div>
-            <div className="text-[11px] text-gray-500 mt-1">Impacto: Shadow Layer isola quedas dos sistemas legados</div>
-          </div>
-
-          <div className="p-3.5 bg-gray-50 rounded-xl border border-gray-200">
-            <div className="flex justify-between items-center text-xs text-gray-500 mb-1">
-              <span className="font-semibold">Economia de Migração</span>
-              <span className="text-[10px] font-mono text-indigo-600 font-bold">ROI COMPROVADO</span>
-            </div>
-            <div className="text-xl font-black text-indigo-600">R$ 80M+ <span className="text-xs font-normal text-gray-500">preservados</span></div>
-            <div className="text-[11px] text-gray-500 mt-1">Impacto: Sem reescrever os CRMs e faturadores legados</div>
-          </div>
-        </div>
-
-        {/* Tab Navigation */}
-        <div className="flex flex-wrap gap-2 mt-6 pt-4 border-t border-gray-100 text-xs font-bold">
-          <button
-            onClick={() => setActiveTab('topology')}
-            className={`px-4 py-2 rounded-xl transition-all ${
-              activeTab === 'topology'
-                ? 'bg-[#111111] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            🗺️ Topologia dos Componentes (Blueprint)
-          </button>
-          <button
-            onClick={() => setActiveTab('flow')}
-            className={`px-4 py-2 rounded-xl transition-all ${
-              activeTab === 'flow'
-                ? 'bg-[#111111] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            ⚡ Fluxo de Dados E2E (Zero Fricção)
-          </button>
-          <button
-            onClick={() => setActiveTab('matrix')}
-            className={`px-4 py-2 rounded-xl transition-all ${
-              activeTab === 'matrix'
-                ? 'bg-[#111111] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            ⚖️ Matriz Engenharia 🤝 Negócio (50/50)
-          </button>
-          <button
-            onClick={() => setActiveTab('security')}
-            className={`px-4 py-2 rounded-xl transition-all ${
-              activeTab === 'security'
-                ? 'bg-[#111111] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            🛡️ Segurança, LGPD & Resiliência
-          </button>
-          <button
-            onClick={() => setActiveTab('health')}
-            className={`px-4 py-2 rounded-xl transition-all ${
-              activeTab === 'health'
-                ? 'bg-[#111111] text-white shadow-sm'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-            }`}
-          >
-            🟢 Monitor de Nós & Microsserviços
-          </button>
-        </div>
-      </div>
-
-      {/* ABA 1: TOPOLOGIA DO SISTEMA (BLUEPRINT) */}
+      {/* Main Technical View */}
       {activeTab === 'topology' && (
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          {/* Coluna Principal: Camadas da Arquitetura */}
-          <div className="xl:col-span-8 space-y-6">
-            {/* Filtros de Camada */}
-            <div className="flex items-center justify-between bg-white p-3.5 rounded-xl border border-gray-200">
-              <span className="text-xs font-bold text-gray-700">Filtrar Visualização:</span>
-              <div className="flex flex-wrap gap-1.5 text-xs font-medium">
-                {[
-                  { key: 'all', label: 'Todos os Nós' },
-                  { key: 'touchpoint', label: '1. Touchpoints' },
-                  { key: 'gateway', label: '2. Edge Gateway' },
-                  { key: 'core', label: '3. Core Cognitivo' },
-                  { key: 'storage', label: '4. Memória & Estado' },
-                  { key: 'legacy', label: '5. Shadow Legado' }
-                ].map((flt) => (
-                  <button
-                    key={flt.key}
-                    onClick={() => setFilterLayer(flt.key)}
-                    className={`px-3 py-1 rounded-lg transition-all ${
-                      filterLayer === flt.key
-                        ? 'bg-[#E30613] text-white font-bold'
-                        : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-                    }`}
-                  >
-                    {flt.label}
-                  </button>
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          {/* Schematic SVG Topology Canvas (7 Cols) */}
+          <div className="xl:col-span-7 bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#21262D] pb-3 text-xs">
+              <div className="flex items-center gap-2">
+                <span className="text-[#8B949E]">DIAGRAM VIEW:</span>
+                <span className="text-[#F0F6FC] font-bold">Inter-Container Wire Bus (Docker Compose Mesh)</span>
+              </div>
+              <span className="text-[#8B949E] text-[11px]">Clique em qualquer nó para inspecionar</span>
+            </div>
+
+            {/* SVG Engineering Diagram */}
+            <div className="relative overflow-x-auto">
+              <svg
+                viewBox="0 0 740 520"
+                className="w-full h-auto min-w-[700px] select-none"
+                style={{ background: 'radial-gradient(#161B22 1px, transparent 1px)', backgroundSize: '16px 16px' }}
+              >
+                <defs>
+                  <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#58A6FF" />
+                  </marker>
+                  <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#E30613" />
+                  </marker>
+                  <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#3FB950" />
+                  </marker>
+                </defs>
+
+                {/* Layer Boundary Labels */}
+                <rect x="15" y="15" width="710" height="75" rx="4" fill="#161B22" fillOpacity="0.4" stroke="#30363D" strokeDasharray="3 3" />
+                <text x="25" y="32" fill="#8B949E" fontSize="9" fontWeight="bold" letterSpacing="1">ZONE A: INGRESS & EDGE (REVERSE PROXY / NORMALIZER)</text>
+
+                <rect x="15" y="115" width="710" height="155" rx="4" fill="#161B22" fillOpacity="0.4" stroke="#30363D" strokeDasharray="3 3" />
+                <text x="25" y="132" fill="#8B949E" fontSize="9" fontWeight="bold" letterSpacing="1">ZONE B: ASYNCHRONOUS COGNITIVE RUNTIME (FASTAPI + SLM INFERENCE)</text>
+
+                <rect x="15" y="295" width="710" height="210" rx="4" fill="#161B22" fillOpacity="0.4" stroke="#30363D" strokeDasharray="3 3" />
+                <text x="25" y="312" fill="#8B949E" fontSize="9" fontWeight="bold" letterSpacing="1">ZONE C: PERSISTENCE, MEMORY SYNAPSE & SHADOW LAYER ADAPTERS</text>
+
+                {/* Wires & Data Buses */}
+                {/* Ingress -> Gateway */}
+                <path d="M 180 60 L 320 60" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
+                <text x="215" y="52" fill="#58A6FF" fontSize="9">HTTP/2 TLS</text>
+
+                {/* Gateway -> FastAPI Core */}
+                <path d="M 420 60 L 520 60 L 520 150 L 370 150" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
+                <text x="440" y="80" fill="#58A6FF" fontSize="9">REST :8000</text>
+
+                {/* Core -> Intent Engine */}
+                <path d="M 230 180 L 150 180" stroke="#E30613" strokeWidth="2" fill="none" markerEnd="url(#arrow-red)" />
+                <text x="160" y="172" fill="#E30613" fontSize="9">IPC Direct</text>
+
+                {/* Core -> LM Studio */}
+                <path d="M 370 190 L 550 190" stroke="#3FB950" strokeWidth="2" fill="none" markerEnd="url(#arrow-green)" />
+                <text x="430" y="182" fill="#3FB950" fontSize="9">OpenAI API :1234</text>
+
+                {/* Core -> Redis */}
+                <path d="M 270 215 L 270 340 L 120 340 L 120 360" stroke="#E30613" strokeWidth="2" fill="none" markerEnd="url(#arrow-red)" />
+                <text x="130" y="330" fill="#E30613" fontSize="9">RESP3 :6379</text>
+
+                {/* Core -> Postgres */}
+                <path d="M 300 215 L 300 360" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
+                <text x="308" y="330" fill="#58A6FF" fontSize="9">AsyncPG :5432</text>
+
+                {/* Core -> DuckDB */}
+                <path d="M 330 215 L 330 340 L 460 340 L 460 360" stroke="#F1E05A" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
+                <text x="360" y="330" fill="#F1E05A" fontSize="9">Arrow C-API</text>
+
+                {/* Core -> Shadow APIs (Prism) */}
+                <path d="M 370 205 L 630 205 L 630 360" stroke="#8B949E" strokeWidth="1.5" strokeDasharray="4 3" fill="none" markerEnd="url(#arrow)" />
+                <text x="560" y="270" fill="#8B949E" fontSize="9">OpenAPI Mocks :4010/:4011</text>
+
+                {/* NODE 1: Client Ingress */}
+                <g
+                  onClick={() => setSelectedNodeId('client-ingress')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="40"
+                    y="40"
+                    width="140"
+                    height="42"
+                    rx="3"
+                    fill={selectedNodeId === 'client-ingress' ? '#1C2128' : '#161B22'}
+                    stroke={selectedNodeId === 'client-ingress' ? '#58A6FF' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'client-ingress' ? '2' : '1'}
+                  />
+                  <text x="50" y="56" fill="#F0F6FC" fontSize="11" fontWeight="bold">Client Ingress</text>
+                  <text x="50" y="72" fill="#8B949E" fontSize="9">WA / Web :443</text>
+                </g>
+
+                {/* NODE 2: Express API Gateway */}
+                <g
+                  onClick={() => setSelectedNodeId('api-gateway')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="320"
+                    y="40"
+                    width="150"
+                    height="42"
+                    rx="3"
+                    fill={selectedNodeId === 'api-gateway' ? '#1C2128' : '#161B22'}
+                    stroke={selectedNodeId === 'api-gateway' ? '#58A6FF' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'api-gateway' ? '2' : '1'}
+                  />
+                  <text x="330" y="56" fill="#F0F6FC" fontSize="11" fontWeight="bold">api-gateway (Node)</text>
+                  <text x="330" y="72" fill="#8B949E" fontSize="9">Port :5000 | JWT / PRISM</text>
+                </g>
+
+                {/* NODE 3: ONECLARO Backend Core */}
+                <g
+                  onClick={() => setSelectedNodeId('oneclaro-backend')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="230"
+                    y="145"
+                    width="140"
+                    height="70"
+                    rx="3"
+                    fill={selectedNodeId === 'oneclaro-backend' ? '#2A1215' : '#161B22'}
+                    stroke={selectedNodeId === 'oneclaro-backend' ? '#E30613' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'oneclaro-backend' ? '2' : '1'}
+                  />
+                  <text x="242" y="166" fill="#F0F6FC" fontSize="12" fontWeight="bold">oneclaro-backend</text>
+                  <text x="242" y="182" fill="#E30613" fontSize="10" fontWeight="bold">FastAPI Python 3.13</text>
+                  <text x="242" y="198" fill="#8B949E" fontSize="9">Port :8000 (AsyncIO)</text>
+                </g>
+
+                {/* NODE 4: Intent Engine */}
+                <g
+                  onClick={() => setSelectedNodeId('intent-engine')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="30"
+                    y="155"
+                    width="120"
+                    height="50"
+                    rx="3"
+                    fill={selectedNodeId === 'intent-engine' ? '#1C2128' : '#161B22'}
+                    stroke={selectedNodeId === 'intent-engine' ? '#E30613' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'intent-engine' ? '2' : '1'}
+                  />
+                  <text x="40" y="174" fill="#F0F6FC" fontSize="10" fontWeight="bold">Intent Engine</text>
+                  <text x="40" y="190" fill="#8B949E" fontSize="9">PCEU Zero-Repeat</text>
+                </g>
+
+                {/* NODE 5: LM Studio Local Inference */}
+                <g
+                  onClick={() => setSelectedNodeId('lm-studio')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="550"
+                    y="160"
+                    width="150"
+                    height="55"
+                    rx="3"
+                    fill={selectedNodeId === 'lm-studio' ? '#13231B' : '#161B22'}
+                    stroke={selectedNodeId === 'lm-studio' ? '#3FB950' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'lm-studio' ? '2' : '1'}
+                  />
+                  <text x="562" y="180" fill="#F0F6FC" fontSize="11" fontWeight="bold">LM Studio / Qwen 2.5</text>
+                  <text x="562" y="196" fill="#3FB950" fontSize="9">Port :1234 (Local SLM)</text>
+                </g>
+
+                {/* NODE 6: Redis Stack */}
+                <g
+                  onClick={() => setSelectedNodeId('redis-stack')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="40"
+                    y="360"
+                    width="150"
+                    height="60"
+                    rx="3"
+                    fill={selectedNodeId === 'redis-stack' ? '#2A1215' : '#161B22'}
+                    stroke={selectedNodeId === 'redis-stack' ? '#E30613' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'redis-stack' ? '2' : '1'}
+                  />
+                  <text x="50" y="382" fill="#F0F6FC" fontSize="11" fontWeight="bold">oneclaro-redis</text>
+                  <text x="50" y="398" fill="#E30613" fontSize="9">Port :6379 (LRU Cache)</text>
+                  <text x="50" y="412" fill="#8B949E" fontSize="8">Session Handoff Tokens</text>
+                </g>
+
+                {/* NODE 7: Postgres / TimescaleDB */}
+                <g
+                  onClick={() => setSelectedNodeId('postgres-db')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="220"
+                    y="360"
+                    width="160"
+                    height="60"
+                    rx="3"
+                    fill={selectedNodeId === 'postgres-db' ? '#1C2128' : '#161B22'}
+                    stroke={selectedNodeId === 'postgres-db' ? '#58A6FF' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'postgres-db' ? '2' : '1'}
+                  />
+                  <text x="230" y="382" fill="#F0F6FC" fontSize="11" fontWeight="bold">oneclaro-postgres</text>
+                  <text x="230" y="398" fill="#58A6FF" fontSize="9">Port :5432 (TimescaleDB)</text>
+                  <text x="230" y="412" fill="#8B949E" fontSize="8">Alembic 0001-0004 Ledger</text>
+                </g>
+
+                {/* NODE 8: DuckDB Analytics */}
+                <g
+                  onClick={() => setSelectedNodeId('duckdb-analytics')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="410"
+                    y="360"
+                    width="140"
+                    height="60"
+                    rx="3"
+                    fill={selectedNodeId === 'duckdb-analytics' ? '#272314' : '#161B22'}
+                    stroke={selectedNodeId === 'duckdb-analytics' ? '#F1E05A' : '#30363D'}
+                    strokeWidth={selectedNodeId === 'duckdb-analytics' ? '2' : '1'}
+                  />
+                  <text x="420" y="382" fill="#F0F6FC" fontSize="11" fontWeight="bold">DuckDB Engine</text>
+                  <text x="420" y="398" fill="#F1E05A" fontSize="9">Embedded Columnar</text>
+                  <text x="420" y="412" fill="#8B949E" fontSize="8">Vectorized Analytics</text>
+                </g>
+
+                {/* NODE 9: Prism Shadow Layer */}
+                <g
+                  onClick={() => setSelectedNodeId('prism-support')}
+                  className="cursor-pointer group"
+                >
+                  <rect
+                    x="580"
+                    y="360"
+                    width="135"
+                    height="60"
+                    rx="3"
+                    fill={selectedNodeId === 'prism-support' || selectedNodeId === 'prism-identity' ? '#1C2128' : '#161B22'}
+                    stroke={selectedNodeId === 'prism-support' || selectedNodeId === 'prism-identity' ? '#A371F7' : '#30363D'}
+                    strokeWidth="1"
+                  />
+                  <text x="590" y="380" fill="#F0F6FC" fontSize="10" fontWeight="bold">Shadow Layer Mocks</text>
+                  <text x="590" y="396" fill="#A371F7" fontSize="9">Prism :4010 & :4011</text>
+                  <text x="590" y="410" fill="#8B949E" fontSize="8">Amdocs CRM / Net BSS</text>
+                </g>
+
+                {/* Legend bar */}
+                <g transform="translate(30, 485)">
+                  <circle cx="0" cy="5" r="4" fill="#58A6FF" />
+                  <text x="8" y="8" fill="#8B949E" fontSize="9">REST / HTTP/2</text>
+
+                  <circle cx="100" cy="5" r="4" fill="#E30613" />
+                  <text x="108" y="8" fill="#8B949E" fontSize="9">Fast-Path Core & Redis</text>
+
+                  <circle cx="240" cy="5" r="4" fill="#3FB950" />
+                  <text x="248" y="8" fill="#8B949E" fontSize="9">Inference Socket</text>
+
+                  <circle cx="360" cy="5" r="4" fill="#F1E05A" />
+                  <text x="368" y="8" fill="#8B949E" fontSize="9">Arrow Vector Bus</text>
+
+                  <circle cx="490" cy="5" r="4" fill="#A371F7" />
+                  <text x="498" y="8" fill="#8B949E" fontSize="9">OpenAPI Shadow Layer</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          {/* Detailed Node Inspector (5 Cols) */}
+          <div className="xl:col-span-5 bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-5">
+            <div className="flex items-start justify-between border-b border-[#21262D] pb-3">
+              <div>
+                <span className="text-[10px] text-[#8B949E] uppercase tracking-wider block font-bold">NODE TELEMETRY & SPECIFICATION</span>
+                <h3 className="text-base font-bold text-[#F0F6FC]">{activeNode.label}</h3>
+                <span className="text-xs text-[#58A6FF]">{activeNode.sublabel}</span>
+              </div>
+              <span className="px-2 py-0.5 rounded text-[10px] bg-[#161B22] text-[#3FB950] border border-[#30363D] font-mono">
+                UP (healthy)
+              </span>
+            </div>
+
+            {/* Container Details */}
+            <div className="space-y-1.5 text-xs">
+              <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <span className="text-[#8B949E]">Service Name:</span>
+                <span className="text-[#F0F6FC] font-mono">{activeNode.dockerService}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <span className="text-[#8B949E]">Base Image:</span>
+                <span className="text-[#F0F6FC] font-mono">{activeNode.image}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <span className="text-[#8B949E]">Exposed Ports:</span>
+                <span className="text-[#58A6FF] font-mono">{activeNode.ports.join(', ')}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <span className="text-[#8B949E]">Protocol & Wire:</span>
+                <span className="text-[#F0F6FC] font-mono">{activeNode.protocol}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <span className="text-[#8B949E]">Concurrency Model:</span>
+                <span className="text-[#F0F6FC]">{activeNode.concurrencyModel}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <span className="text-[#8B949E]">Memory Footprint Ceiling:</span>
+                <span className="text-[#3FB950] font-mono">{activeNode.memoryLimit}</span>
+              </div>
+            </div>
+
+            {/* Environment Variables */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                Environment & Config Variables
+              </span>
+              <div className="bg-[#161B22] border border-[#30363D] rounded p-2.5 space-y-1 text-[11px] font-mono overflow-x-auto max-h-36 scrollbar-thin">
+                {Object.entries(activeNode.envVars).map(([k, v]) => (
+                  <div key={k} className="text-[#C9D1D9]">
+                    <span className="text-[#79C0FF]">{k}</span>=<span className="text-[#A5D6FF]">{v}</span>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Diagrama Estruturado por Camadas */}
-            <div className="space-y-4">
-              {/* Camada 1: Touchpoints */}
-              {(filterLayer === 'all' || filterLayer === 'touchpoint') && (
-                <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                      <h2 className="text-sm font-black text-gray-900 tracking-wide uppercase">
-                        Camada 1 · Ingestão Omnichannel & Touchpoints
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-mono text-gray-400">Entrada de Clientes</span>
+            {/* Routes / Endpoints Signature */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                API Handlers & Interface Methods
+              </span>
+              <div className="bg-[#161B22] border border-[#30363D] rounded p-2.5 space-y-1.5 text-[11px] font-mono max-h-36 overflow-y-auto scrollbar-thin">
+                {activeNode.routesOrEndpoints.map((r, idx) => (
+                  <div key={idx} className="text-[#7EE787]">
+                    $ {r}
                   </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {ARCHITECTURE_NODES.filter((n) => n.layer === 'touchpoint').map((node) => (
-                      <div
-                        key={node.id}
-                        onClick={() => setSelectedNode(node)}
-                        className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:shadow-md ${
-                          selectedNode.id === node.id
-                            ? 'border-[#E30613] bg-red-50/40 ring-2 ring-red-200'
-                            : 'border-gray-200 bg-gray-50/60 hover:border-gray-300'
-                        } ${activeStep === 1 && node.id === 'whatsapp' ? 'ring-4 ring-emerald-400 bg-emerald-50 animate-pulse' : ''} ${activeStep === 6 && node.id === 'web_portal' ? 'ring-4 ring-red-400 bg-red-50 animate-pulse' : ''}`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{node.layerLabel}</span>
-                            <h4 className="text-base font-bold text-gray-900">{node.name}</h4>
-                          </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-100 text-emerald-800 font-bold">
-                            {node.latencyTarget}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-2 line-clamp-2">{node.engineeringRole}</p>
-                        <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gray-500 pt-2 border-t border-gray-200/60">
-                          <span>{node.tech}</span>
-                          <span className="font-semibold text-gray-700">{node.protocol}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Conector Visual */}
-              {filterLayer === 'all' && (
-                <div className="flex justify-center items-center gap-3 my-1">
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 bg-gray-100 px-2 py-0.5 rounded">
-                    HTTPS / JWT / Webhooks Seguros
-                  </span>
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                </div>
-              )}
-
-              {/* Camada 2: Edge & Gateway */}
-              {(filterLayer === 'all' || filterLayer === 'gateway') && (
-                <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-                      <h2 className="text-sm font-black text-gray-900 tracking-wide uppercase">
-                        Camada 2 · Edge Gateway & Normalização PRISM
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-mono text-gray-400">Segurança & Contratos</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {ARCHITECTURE_NODES.filter((n) => n.layer === 'gateway').map((node) => (
-                      <div
-                        key={node.id}
-                        onClick={() => setSelectedNode(node)}
-                        className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:shadow-md ${
-                          selectedNode.id === node.id
-                            ? 'border-[#E30613] bg-red-50/40 ring-2 ring-red-200'
-                            : 'border-gray-200 bg-gray-50/60 hover:border-gray-300'
-                        } ${activeStep === 2 && node.id === 'gateway' ? 'ring-4 ring-amber-400 bg-amber-50 animate-pulse' : ''}`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{node.layerLabel}</span>
-                            <h4 className="text-base font-bold text-gray-900">{node.name}</h4>
-                          </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-100 text-amber-800 font-bold">
-                            {node.latencyTarget}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-2 line-clamp-2">{node.engineeringRole}</p>
-                        <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gray-500 pt-2 border-t border-gray-200/60">
-                          <span>{node.tech}</span>
-                          <span className="font-semibold text-gray-700">{node.port || 'Reverse Proxy'}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Conector Visual */}
-              {filterLayer === 'all' && (
-                <div className="flex justify-center items-center gap-3 my-1">
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 bg-gray-100 px-2 py-0.5 rounded">
-                    gRPC / HTTP/2 Async Dispatch
-                  </span>
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                </div>
-              )}
-
-              {/* Camada 3: Core Cognitivo & AI */}
-              {(filterLayer === 'all' || filterLayer === 'core') && (
-                <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm ring-1 ring-red-100">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-[#E30613]"></span>
-                      <h2 className="text-sm font-black text-gray-900 tracking-wide uppercase">
-                        Camada 3 · Núcleo Cognitivo & Motor JIT (FastAPI + SLM)
-                      </h2>
-                    </div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-red-100 text-[#E30613] px-2 py-0.5 rounded-full">
-                      Coração do Software
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {ARCHITECTURE_NODES.filter((n) => n.layer === 'core').map((node) => (
-                      <div
-                        key={node.id}
-                        onClick={() => setSelectedNode(node)}
-                        className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:shadow-md ${
-                          selectedNode.id === node.id
-                            ? 'border-[#E30613] bg-red-50/40 ring-2 ring-red-200'
-                            : 'border-gray-200 bg-gray-50/60 hover:border-gray-300'
-                        } ${activeStep === 3 && node.id === 'fastapi_core' ? 'ring-4 ring-red-500 bg-red-50 animate-pulse' : ''} ${activeStep === 4 && node.id === 'lm_studio' ? 'ring-4 ring-blue-400 bg-blue-50 animate-pulse' : ''}`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{node.layerLabel}</span>
-                            <h4 className="text-base font-bold text-gray-900">{node.name}</h4>
-                          </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-red-100 text-red-800 font-bold">
-                            {node.latencyTarget}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-2 line-clamp-2">{node.engineeringRole}</p>
-                        <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gray-500 pt-2 border-t border-gray-200/60">
-                          <span>{node.tech}</span>
-                          <span className="font-semibold text-gray-700">{node.port || 'Fast-Path'}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Conector Visual */}
-              {filterLayer === 'all' && (
-                <div className="flex justify-center items-center gap-3 my-1">
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 bg-gray-100 px-2 py-0.5 rounded">
-                    RESP3 Sub-5ms / Timescale Events
-                  </span>
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                </div>
-              )}
-
-              {/* Camada 4: Memória & Persistência */}
-              {(filterLayer === 'all' || filterLayer === 'storage') && (
-                <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
-                      <h2 className="text-sm font-black text-gray-900 tracking-wide uppercase">
-                        Camada 4 · Memória Viva & Malha de Estado (Redis + Timescale + DuckDB)
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-mono text-gray-400">Persistência Híbrida</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    {ARCHITECTURE_NODES.filter((n) => n.layer === 'storage').map((node) => (
-                      <div
-                        key={node.id}
-                        onClick={() => setSelectedNode(node)}
-                        className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:shadow-md ${
-                          selectedNode.id === node.id
-                            ? 'border-[#E30613] bg-red-50/40 ring-2 ring-red-200'
-                            : 'border-gray-200 bg-gray-50/60 hover:border-gray-300'
-                        } ${activeStep === 5 && node.id === 'redis_synapse' ? 'ring-4 ring-red-400 bg-red-50 animate-pulse' : ''}`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{node.layerLabel}</span>
-                            <h4 className="text-sm font-bold text-gray-900">{node.name}</h4>
-                          </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-100 text-blue-800 font-bold">
-                            {node.latencyTarget}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-2 line-clamp-2">{node.engineeringRole}</p>
-                        <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gray-500 pt-2 border-t border-gray-200/60">
-                          <span>{node.tech}</span>
-                          <span className="font-semibold text-gray-700">{node.port || 'Embedded'}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Conector Visual */}
-              {filterLayer === 'all' && (
-                <div className="flex justify-center items-center gap-3 my-1">
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 bg-gray-100 px-2 py-0.5 rounded">
-                    Shadow Layer Adapter (Anti-Corruption Layer)
-                  </span>
-                  <div className="h-4 w-0.5 bg-gray-300"></div>
-                </div>
-              )}
-
-              {/* Camada 5: Sistemas Corporativos Legados */}
-              {(filterLayer === 'all' || filterLayer === 'legacy') && (
-                <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
-                      <h2 className="text-sm font-black text-gray-900 tracking-wide uppercase">
-                        Camada 5 · Shadow Layer & Sistemas Corporativos Legados
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-mono text-gray-400">Patrimônio Claro Preservado</span>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    {ARCHITECTURE_NODES.filter((n) => n.layer === 'legacy').map((node) => (
-                      <div
-                        key={node.id}
-                        onClick={() => setSelectedNode(node)}
-                        className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:shadow-md ${
-                          selectedNode.id === node.id
-                            ? 'border-[#E30613] bg-red-50/40 ring-2 ring-red-200'
-                            : 'border-gray-200 bg-gray-50/60 hover:border-gray-300'
-                        }`}
-                      >
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">{node.layerLabel}</span>
-                            <h4 className="text-sm font-bold text-gray-900">{node.name}</h4>
-                          </div>
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-200 text-slate-800 font-bold">
-                            {node.latencyTarget}
-                          </span>
-                        </div>
-                        <p className="text-xs text-gray-600 mt-2 line-clamp-2">{node.engineeringRole}</p>
-                        <div className="mt-3 flex items-center justify-between text-[11px] font-mono text-gray-500 pt-2 border-t border-gray-200/60">
-                          <span>{node.tech}</span>
-                          <span className="font-semibold text-gray-700">{node.protocol}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* Coluna Lateral: Inspeção do Nó Selecionado (Deep Dive Técnico + Negócio) */}
-          <div className="xl:col-span-4">
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm sticky top-24 space-y-5">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-4">
-                <div>
-                  <span className="text-[10px] font-bold tracking-wider text-[#E30613] uppercase">
-                    Raio-X do Componente
-                  </span>
-                  <h3 className="text-lg font-black text-gray-900">{selectedNode.name}</h3>
-                </div>
-                <span className="px-2.5 py-1 rounded-full text-xs font-mono font-bold bg-emerald-100 text-emerald-800">
-                  ONLINE
-                </span>
-              </div>
-
-              {/* Especificações Técnicas (Engenharia) */}
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold text-gray-800 uppercase tracking-wider">
-                  <span>🛠️</span>
-                  <span>Especificação de Engenharia</span>
-                </div>
-                <div className="bg-gray-50 rounded-xl p-3.5 space-y-2 text-xs border border-gray-200">
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Stack Principal:</span>
-                    <span className="font-mono font-semibold text-gray-800">{selectedNode.tech}</span>
-                  </div>
-                  {selectedNode.port && (
-                    <div className="flex justify-between">
-                      <span className="text-gray-500">Porta de Serviço:</span>
-                      <span className="font-mono font-semibold text-gray-800">{selectedNode.port}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Protocolo de Transporte:</span>
-                    <span className="font-mono font-semibold text-gray-800">{selectedNode.protocol}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-500">Meta de Latência (P95):</span>
-                    <span className="font-mono font-bold text-emerald-600">{selectedNode.latencyTarget}</span>
-                  </div>
-                </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {selectedNode.engineeringRole}
-                </p>
-              </div>
-
-              {/* Impacto de Negócio & ROI */}
-              <div className="space-y-3 pt-3 border-t border-gray-100">
-                <div className="flex items-center gap-2 text-xs font-bold text-gray-800 uppercase tracking-wider">
-                  <span>💼</span>
-                  <span>Impacto Operacional & Negócio</span>
-                </div>
-                <div className="bg-red-50/50 rounded-xl p-3.5 border border-red-100 text-xs space-y-1.5">
-                  <div className="font-bold text-[#E30613]">Métrica Chave da Claro:</div>
-                  <div className="font-semibold text-gray-800">{selectedNode.kpiMetric}</div>
-                </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {selectedNode.businessImpact}
-                </p>
-              </div>
-
-              {/* Padrão de Resiliência & Tolerância a Falhas */}
-              <div className="space-y-2 pt-3 border-t border-gray-100">
-                <div className="flex items-center gap-2 text-xs font-bold text-gray-800 uppercase tracking-wider">
-                  <span>🛡️</span>
-                  <span>Padrão de Resiliência (SRE)</span>
-                </div>
-                <p className="text-xs text-gray-600 bg-gray-50 p-3 rounded-xl border border-gray-200 leading-relaxed font-mono">
-                  {selectedNode.resiliencePattern}
-                </p>
-              </div>
-
-              <div className="pt-2 text-[11px] text-gray-400 text-center">
-                Clique em qualquer bloco do diagrama para inspecionar seus parâmetros.
+            {/* Data Contracts */}
+            <div className="space-y-2">
+              <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                Data Contracts & Serialization Schemas
+              </span>
+              <div className="bg-[#161B22] border border-[#30363D] rounded p-2.5 space-y-1 text-[11px] font-mono text-[#D2A8FF]">
+                {activeNode.dataContracts.map((c, idx) => (
+                  <div key={idx}>• {c}</div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* ABA 2: FLUXO DE DADOS E2E (ZERO-REPETITION PIPELINE) */}
-      {activeTab === 'flow' && (
-        <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-5">
+      {/* Trace Tab: End-to-End Packet Trace */}
+      {activeTab === 'trace' && (
+        <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#21262D] pb-4">
             <div>
-              <h2 className="text-xl font-black text-gray-900">
-                Ciclo de Vida da Requisição: Do WhatsApp à Tela Minha Claro
+              <span className="text-[10px] text-[#8B949E] uppercase tracking-wider font-bold">TRANSACTION SEQUENCE LOG</span>
+              <h2 className="text-base font-bold text-[#F0F6FC]">
+                Trace #TRC-894102-LIVE · Inbound Webhook to Omnichannel JIT Response
               </h2>
-              <p className="text-xs text-gray-500 mt-1">
-                Acompanhe o caminho percorrido pelos dados em cada camada do sistema, garantindo latência abaixo de 250ms e zero perda de contexto.
-              </p>
             </div>
-            <button
-              onClick={handleStartSimulation}
-              disabled={simulatingFlow}
-              className="px-4 py-2 bg-[#E30613] hover:bg-red-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-2 self-start"
-            >
-              <span>{simulatingFlow ? 'Simulando...' : '▶ Executar Demonstração Interativa'}</span>
-            </button>
+            <div className="text-xs text-[#8B949E]">
+              Total Transit Time: <span className="text-[#3FB950] font-bold">378.10 ms</span> · Status: <span className="text-[#3FB950] font-bold">200 OK</span>
+            </div>
           </div>
 
-          <div className="relative pl-6 sm:pl-8 space-y-8 before:absolute before:left-3 sm:before:left-4 before:top-3 before:bottom-3 before:w-0.5 before:bg-gray-200">
-            {flowSteps.map((s) => {
-              const isCurrent = activeStep === s.step
-              return (
-                <div key={s.step} className="relative group">
-                  {/* Step Marker */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Steps Timeline (6 Cols) */}
+            <div className="lg:col-span-6 space-y-2">
+              {traceSteps.map((step) => {
+                const isSelected = selectedTraceStep === step.seq
+                return (
                   <div
-                    className={`absolute -left-6 sm:-left-8 top-0 w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
-                      isCurrent
-                        ? 'bg-[#E30613] text-white ring-4 ring-red-200 scale-110 shadow-md'
-                        : 'bg-white border-2 border-gray-300 text-gray-600 group-hover:border-gray-400'
+                    key={step.seq}
+                    onClick={() => setSelectedTraceStep(step.seq)}
+                    className={`p-3 rounded border text-xs cursor-pointer transition-all ${
+                      isSelected
+                        ? 'border-[#E30613] bg-[#161B22] ring-1 ring-[#E30613]'
+                        : 'border-[#30363D] bg-[#0D1117] hover:border-[#8B949E]'
                     }`}
                   >
-                    {s.step}
-                  </div>
-
-                  {/* Step Content */}
-                  <div
-                    className={`p-4 rounded-xl border transition-all ${
-                      isCurrent
-                        ? 'border-[#E30613] bg-red-50/40 shadow-sm'
-                        : 'border-gray-200 bg-gray-50/50 hover:bg-white hover:border-gray-300'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#E30613] bg-red-100/80 px-2 py-0.5 rounded">
-                          {s.badge}
-                        </span>
-                        <h4 className="text-sm font-bold text-gray-900">{s.title}</h4>
-                      </div>
-                      <span className="font-mono text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">
-                        Δt: {s.latency}
-                      </span>
+                    <div className="flex items-center justify-between font-mono mb-1">
+                      <span className="text-[#58A6FF] font-bold">Step {step.seq} · {step.timestamp}</span>
+                      <span className="text-[10px] text-[#8B949E]">{step.source} ➔ {step.target}</span>
                     </div>
-                    <p className="text-xs text-gray-600 leading-relaxed mt-2">{s.desc}</p>
+                    <div className="font-mono text-[#F0F6FC] font-semibold">{step.protocol}</div>
+                    <p className="text-[#8B949E] text-[11px] font-sans mt-1">{step.action}</p>
                   </div>
+                )
+              })}
+            </div>
+
+            {/* Packet Inspector (6 Cols) */}
+            <div className="lg:col-span-6 bg-[#161B22] border border-[#30363D] rounded-lg p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#30363D] pb-3 text-xs">
+                <span className="text-[#8B949E] font-bold">PACKET PAYLOAD DISSECTOR</span>
+                <span className="text-[#79C0FF] font-mono">Sequence Frame #{selectedTraceStep}</span>
+              </div>
+
+              <div className="space-y-1.5 text-xs font-mono">
+                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                  <span className="text-[#8B949E]">Sender (Src):</span>
+                  <span className="text-[#F0F6FC]">{traceSteps[selectedTraceStep].source}</span>
                 </div>
-              )
-            })}
+                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                  <span className="text-[#8B949E]">Receiver (Dst):</span>
+                  <span className="text-[#F0F6FC]">{traceSteps[selectedTraceStep].target}</span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                  <span className="text-[#8B949E]">Protocol & URI:</span>
+                  <span className="text-[#7EE787]">{traceSteps[selectedTraceStep].protocol}</span>
+                </div>
+                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                  <span className="text-[#8B949E]">Timestamp Offset:</span>
+                  <span className="text-[#58A6FF]">{traceSteps[selectedTraceStep].timestamp}</span>
+                </div>
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                  Raw Body Dump (JSON / IPC buffer)
+                </span>
+                <pre className="bg-[#0D1117] border border-[#30363D] p-3 rounded text-[11px] font-mono text-[#F0F6FC] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                  {traceSteps[selectedTraceStep].payload}
+                </pre>
+              </div>
+
+              <div className="text-[11px] text-[#8B949E] font-sans border-t border-[#30363D] pt-3">
+                <strong>Análise Técnica do Gateway:</strong> A cadeia acima demonstra o desacoplamento de canais via hash de idempotência no Redis e persistência com garantia ACID no PostgreSQL. O tempo total decorrido manteve-se 40% abaixo do limite P95 estipulado no SLO (600ms).
+              </div>
+            </div>
           </div>
         </div>
       )}
 
-      {/* ABA 3: MATRIZ ENGENHARIA 🤝 NEGÓCIO (50/50) */}
-      {activeTab === 'matrix' && (
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-            <h2 className="text-xl font-black text-gray-900">
-              Matriz de Decisões de Arquitetura: Equilíbrio Técnico e Negócio
+      {/* Contracts Tab: Schemas & Database Structure */}
+      {activeTab === 'contracts' && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          {/* Schema 1: PostgreSQL DDL */}
+          <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-xs">
+              <span className="font-bold text-[#58A6FF]">PostgreSQL Schema (DDL)</span>
+              <span className="text-[10px] text-[#8B949E]">Alembic 0004</span>
+            </div>
+            <pre className="bg-[#161B22] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
+{`CREATE TABLE customer_profiles (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  cpf VARCHAR(14) UNIQUE NOT NULL,
+  full_name VARCHAR(255) NOT NULL,
+  plan_code VARCHAR(50) NOT NULL,
+  tenure_months INT DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE session_ledger (
+  id BIGSERIAL PRIMARY KEY,
+  session_id VARCHAR(128) NOT NULL,
+  channel VARCHAR(32) NOT NULL,
+  intent_used VARCHAR(64),
+  context_snapshot JSONB NOT NULL,
+  facts_extracted JSONB DEFAULT '[]',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_session_id ON session_ledger (session_id);
+CREATE INDEX idx_created_at ON session_ledger (created_at DESC);`}
+            </pre>
+          </div>
+
+          {/* Schema 2: Redis Key Topology */}
+          <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-xs">
+              <span className="font-bold text-[#E30613]">Redis Cache Keyspace</span>
+              <span className="text-[10px] text-[#8B949E]">RESP3 LRU</span>
+            </div>
+            <pre className="bg-[#161B22] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
+{`# 1. Active Session Context (Hash)
+Key: session:{session_id}:context
+Fields:
+  - customer_id: UUID
+  - current_channel: "web" | "whatsapp"
+  - facts_hash: SHA256 string
+  - last_intent: "support_technical"
+  - demo_stage: 3
+TTL: 86400s (24h)
+
+# 2. Cross-Channel Handoff Token (String)
+Key: handoff:tok_{token_uuid}
+Value: JSON serialized state
+TTL: 86400s (24h)
+
+# 3. Distributed Lock (Mutex)
+Key: lock:{session_id}
+Value: worker_id
+TTL: 5000ms (PEXPIRE)`}
+            </pre>
+          </div>
+
+          {/* Schema 3: OpenAPI PRISM Envelope */}
+          <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-xs">
+              <span className="font-bold text-[#3FB950]">Shadow Layer OpenAPI</span>
+              <span className="text-[10px] text-[#8B949E]">specs/*.yml</span>
+            </div>
+            <pre className="bg-[#161B22] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
+{`openapi: 3.0.3
+info:
+  title: Shadow Layer Legacy Adapter
+  version: 0.2.0
+paths:
+  /api/v1/network/gpon/diagnostico-ont:
+    get:
+      parameters:
+        - name: mac
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mac: { type: string }
+                  attenuation_dbm: { type: number }
+                  upload_saturation: { type: boolean }`}
+            </pre>
+          </div>
+        </div>
+      )}
+
+      {/* Network Tab: Port Bindings & Docker Compose Mesh */}
+      {activeTab === 'network' && (
+        <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-5">
+          <div className="border-b border-[#21262D] pb-3">
+            <span className="text-[10px] text-[#8B949E] uppercase tracking-wider font-bold">PORT ASSIGNMENT & SOCKET MATRIX</span>
+            <h2 className="text-base font-bold text-[#F0F6FC]">
+              Docker Network: pceu-mesh (Bridge Driver, MTU 1500)
             </h2>
-            <p className="text-xs text-gray-500 mt-1">
-              Como cada escolha estrutural de engenharia de software reflete em lucro, satisfação do assinante Claro e redução de OPEX.
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Card 1 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                <span className="text-xs font-bold uppercase text-[#E30613] bg-red-50 px-2.5 py-1 rounded-lg">
-                  Pilar 1 · Experiência do Cliente
-                </span>
-                <span className="text-xs font-mono font-bold text-gray-400">DECISÃO #01</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900">
-                Deduplicação de Fatos em Grafo de Memória (Zero-Repetition)
-              </h3>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100">
-                  <div className="font-bold text-blue-900 mb-1">🛠️ O que fizemos (Engenharia):</div>
-                  <p className="text-blue-800 text-[11px] leading-relaxed">
-                    Motor assíncrono em Python que extrai triplas de conhecimento (sujeito, predicado, valor) com hash MD5 de sessão.
-                  </p>
-                </div>
-                <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                  <div className="font-bold text-emerald-900 mb-1">💼 O que gerou (Negócio):</div>
-                  <p className="text-emerald-800 text-[11px] leading-relaxed">
-                    Tempo Médio de Operação reduzido em 42%. Fim do atrito de re-identificação em canais alternativos.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                <span className="text-xs font-bold uppercase text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">
-                  Pilar 2 · Economia de Capital (CAPEX)
-                </span>
-                <span className="text-xs font-mono font-bold text-gray-400">DECISÃO #02</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900">
-                Padrão Shadow Layer (Anti-Corruption Layer) sobre Legados
-              </h3>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100">
-                  <div className="font-bold text-blue-900 mb-1">🛠️ O que fizemos (Engenharia):</div>
-                  <p className="text-blue-800 text-[11px] leading-relaxed">
-                    Especificações OpenAPI 3.0 desacopladas com adaptadores de resiliência e simulação sintética Prism.
-                  </p>
-                </div>
-                <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                  <div className="font-bold text-emerald-900 mb-1">💼 O que gerou (Negócio):</div>
-                  <p className="text-emerald-800 text-[11px] leading-relaxed">
-                    Economia de +R$ 80M ao evitar a reescrita de sistemas de faturamento e CRM com mais de 20 anos.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                <span className="text-xs font-bold uppercase text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
-                  Pilar 3 · Inteligência Artificial & Governança
-                </span>
-                <span className="text-xs font-mono font-bold text-gray-400">DECISÃO #03</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900">
-                SLM Qwen 2.5 Local / Edge AI com Fallback Determinístico
-              </h3>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100">
-                  <div className="font-bold text-blue-900 mb-1">🛠️ O que fizemos (Engenharia):</div>
-                  <p className="text-blue-800 text-[11px] leading-relaxed">
-                    Uso de modelo de 7B parâmetros quantizado executado on-premise com timeout rígido de 2.5s e circuit breaker.
-                  </p>
-                </div>
-                <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                  <div className="font-bold text-emerald-900 mb-1">💼 O que gerou (Negócio):</div>
-                  <p className="text-emerald-800 text-[11px] leading-relaxed">
-                    Zero risco de vazamento de dados de clientes (100% LGPD compliant) e eliminação da fatura de APIs de IA externas.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 4 */}
-            <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
-                <span className="text-xs font-bold uppercase text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
-                  Pilar 4 · Conversão & Receita (ARPU)
-                </span>
-                <span className="text-xs font-mono font-bold text-gray-400">DECISÃO #04</span>
-              </div>
-              <h3 className="text-base font-bold text-gray-900">
-                Frontend Adaptativo Just-In-Time (JIT UI)
-              </h3>
-              <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-blue-50/50 rounded-xl border border-blue-100">
-                  <div className="font-bold text-blue-900 mb-1">🛠️ O que fizemos (Engenharia):</div>
-                  <p className="text-blue-800 text-[11px] leading-relaxed">
-                    Renderização condicional reativa no React baseada no vetor de intenção disparado pelo backend via SSE/WebSockets.
-                  </p>
-                </div>
-                <div className="p-3 bg-emerald-50/50 rounded-xl border border-emerald-100">
-                  <div className="font-bold text-emerald-900 mb-1">💼 O que gerou (Negócio):</div>
-                  <p className="text-emerald-800 text-[11px] leading-relaxed">
-                    Aumento de 34% na taxa de conversão do upgrade de plano (NBO), pois a oferta aparece no instante exato da necessidade.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ABA 4: SEGURANÇA, LGPD & RESILIÊNCIA */}
-      {activeTab === 'security' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-red-100 flex items-center justify-center text-xl text-[#E30613]">
-              🔒
-            </div>
-            <h3 className="text-base font-bold text-gray-900">Proteção de Dados & LGPD</h3>
-            <p className="text-xs text-gray-600 leading-relaxed">
-              O Gateway executa sanitização e tokenização de dados no percurso. CPFs, cartões e dados de faturamento nunca são salvos em formato legível nos logs de telemetria.
-            </p>
-            <ul className="text-xs space-y-2 text-gray-500 pt-2 border-t border-gray-100">
-              <li>✓ Criptografia TLS 1.3 ponta a ponta</li>
-              <li>✓ Mascaramento dinâmico de PII</li>
-              <li>✓ RBAC (Role Based Access Control) com JWT</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl text-amber-700">
-              ⚡
-            </div>
-            <h3 className="text-base font-bold text-gray-900">Degradação Graciosa (Circuit Breakers)</h3>
-            <p className="text-xs text-gray-600 leading-relaxed">
-              Se qualquer microsserviço ou o servidor local de inferência de IA atrasar mais de 2.5s, a aplicação desvia imediatamente para o plano de resposta determinístico sem travar o usuário.
-            </p>
-            <ul className="text-xs space-y-2 text-gray-500 pt-2 border-t border-gray-100">
-              <li>✓ Fallback para catálogo em cache estático</li>
-              <li>✓ Isolamento de falhas por domínio</li>
-              <li>✓ Auto-cura e reinício automático de contêineres</li>
-            </ul>
-          </div>
-
-          <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-4">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-xl text-emerald-700">
-              📊
-            </div>
-            <h3 className="text-base font-bold text-gray-900">Auditoria & Imutabilidade</h3>
-            <p className="text-xs text-gray-600 leading-relaxed">
-              Cada interação nos canais gera um evento com hash imutável na base relacional TimescaleDB, garantindo conformidade com a Anatel e auditorias de atendimento.
-            </p>
-            <ul className="text-xs space-y-2 text-gray-500 pt-2 border-t border-gray-100">
-              <li>✓ Ledger de transições de canal auditável</li>
-              <li>✓ Protocolo único interoperável</li>
-              <li>✓ Retenção regulatória de 5 anos</li>
-            </ul>
-          </div>
-        </div>
-      )}
-
-      {/* ABA 5: MONITOR DE SAÚDE DOS NÓS */}
-      {activeTab === 'health' && (
-        <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
-            <div>
-              <h2 className="text-xl font-black text-gray-900">
-                Monitor de Saúde e Disponibilidade da Malha (Live Node Status)
-              </h2>
-              <p className="text-xs text-gray-500 mt-1">
-                Verificação de telemetria dos contêineres e serviços que sustentam a solução ONECLARO.
-              </p>
-            </div>
-            <span className="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 self-start">
-              ● Todos os 6 Subsistemas Operacionais
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { name: 'API Gateway (Express)', port: '5000', status: 'ONLINE', latency: '4ms', memory: '78 MB', uptime: '99.99%' },
-              { name: 'ONECLARO Core (FastAPI)', port: '8000', status: 'ONLINE', latency: '12ms', memory: '184 MB', uptime: '99.98%' },
-              { name: 'Redis Synapse Memory', port: '6379', status: 'ONLINE', latency: '1.2ms', memory: '34 MB', uptime: '100.0%' },
-              { name: 'TimescaleDB / Postgres', port: '5432', status: 'ONLINE', latency: '6ms', memory: '410 MB', uptime: '99.99%' },
-              { name: 'DuckDB OLAP Analytics', port: 'In-Process', status: 'ONLINE', latency: '0.8ms', memory: '52 MB', uptime: '100.0%' },
-              { name: 'SLM Qwen / LM Studio', port: '1234', status: 'ONLINE', latency: '210ms', memory: '5.4 GB', uptime: '99.95%' }
-            ].map((srv, idx) => (
-              <div key={idx} className="p-4 rounded-xl border border-gray-200 bg-gray-50/70 space-y-2">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-gray-900">{srv.name}</h4>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 font-mono">
-                    {srv.status}
-                  </span>
-                </div>
-                <div className="grid grid-cols-2 gap-2 text-[11px] font-mono text-gray-500 pt-2 border-t border-gray-200">
-                  <div>Porta: <span className="text-gray-800 font-bold">{srv.port}</span></div>
-                  <div>Latência: <span className="text-emerald-700 font-bold">{srv.latency}</span></div>
-                  <div>Memória: <span className="text-gray-800">{srv.memory}</span></div>
-                  <div>Disponib.: <span className="text-gray-800">{srv.uptime}</span></div>
-                </div>
-              </div>
-            ))}
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs font-mono border-collapse">
+              <thead>
+                <tr className="border-b border-[#30363D] text-[#8B949E]">
+                  <th className="py-2.5 px-3">Service</th>
+                  <th className="py-2.5 px-3">Host Port</th>
+                  <th className="py-2.5 px-3">Container Port</th>
+                  <th className="py-2.5 px-3">Protocol</th>
+                  <th className="py-2.5 px-3">Transport</th>
+                  <th className="py-2.5 px-3">Upstream Target</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#21262D]">
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">api-gateway</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">5000</td>
+                  <td className="py-2.5 px-3">5000</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">HTTP/1.1</td>
+                  <td className="py-2.5 px-3">TCP</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">oneclaro-backend:8000</td>
+                </tr>
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#E30613]">oneclaro-backend</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">8000</td>
+                  <td className="py-2.5 px-3">8000</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">ASGI / HTTP/2</td>
+                  <td className="py-2.5 px-3">TCP</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">db:5432, redis:6379, lm:1234</td>
+                </tr>
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">oneclaro-postgres</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">5432</td>
+                  <td className="py-2.5 px-3">5432</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">PostgreSQL 3.0</td>
+                  <td className="py-2.5 px-3">TCP (SSL Optional)</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">Local storage volume</td>
+                </tr>
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">oneclaro-redis</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">6379 / 8001</td>
+                  <td className="py-2.5 px-3">6379 / 8001</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">RESP3 / HTTP</td>
+                  <td className="py-2.5 px-3">TCP</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">RAM cache LRU</td>
+                </tr>
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">mock-support-api</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">4010</td>
+                  <td className="py-2.5 px-3">4010</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">HTTP/1.1</td>
+                  <td className="py-2.5 px-3">TCP</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">Prism OpenAPI Mock</td>
+                </tr>
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">mock-identity-api</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">4011</td>
+                  <td className="py-2.5 px-3">4011</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">HTTP/1.1</td>
+                  <td className="py-2.5 px-3">TCP</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">Prism OpenAPI Mock</td>
+                </tr>
+                <tr className="hover:bg-[#161B22]">
+                  <td className="py-2.5 px-3 font-bold text-[#3FB950]">host.docker.internal</td>
+                  <td className="py-2.5 px-3 text-[#58A6FF]">1234</td>
+                  <td className="py-2.5 px-3">1234</td>
+                  <td className="py-2.5 px-3 text-[#7EE787]">OpenAI REST</td>
+                  <td className="py-2.5 px-3">TCP Socket</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">LM Studio / Qwen 2.5 Runtime</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       )}
