@@ -5,6 +5,7 @@ import AdminPanel from './components/AdminPanel'
 import TimeMachine from './components/TimeMachine'
 import HomePage from './components/HomePage'
 import ProfilePage from './components/ProfilePage'
+import ArchitectureView from './components/ArchitectureView'
 import { resetDemoState, sendMessage, getHistory, ensureToken, requestPresentationPortal, type ChatHistoryEntry } from './services/api'
 
 const waitForAiResponse = () => {
@@ -125,6 +126,12 @@ export default function App() {
                     Admin Panel
                   </Link>
                   <Link
+                    to="/arquitetura"
+                    className={`transition-colors font-medium ${location.pathname === '/arquitetura' ? 'text-[#E30613] border-b-2 border-[#E30613] pb-1' : 'text-gray-500 hover:text-[#E30613]'}`}
+                  >
+                    Arquitetura
+                  </Link>
+                  <Link
                     to="/comparar"
                     className={`transition-colors font-medium ${location.pathname === '/comparar' ? 'text-[#E30613] border-b-2 border-[#E30613] pb-1' : 'text-gray-500 hover:text-[#E30613]'}`}
                   >
@@ -178,12 +185,13 @@ export default function App() {
         )}
       </nav>
 
-      <main className={isHome ? '' : location.pathname === '/admin' ? 'max-w-[1700px] mx-auto px-4 sm:px-6 py-5' : 'max-w-7xl mx-auto px-4 py-6'}>
+      <main className={isHome ? '' : location.pathname === '/admin' || location.pathname === '/arquitetura' ? 'max-w-[1700px] mx-auto px-4 sm:px-6 py-5' : 'max-w-7xl mx-auto px-4 py-6'}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/chat" element={<JITDashboard sessionId={sessionId} view={view} />} />
           <Route path="/perfil" element={<ProfilePage />} />
           <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/arquitetura" element={<ArchitectureView />} />
           <Route path="/comparar" element={<TimeMachine />} />
         </Routes>
       </main>

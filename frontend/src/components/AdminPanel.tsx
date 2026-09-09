@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import {
   getKPIs,
   getSession,
@@ -567,6 +568,14 @@ export default function AdminPanel() {
               </button>
             ))}
           </nav>
+
+          <Link
+            to="/arquitetura"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-[#E30613]/10 text-[#E30613] hover:bg-[#E30613] hover:text-white transition-all border border-[#E30613]/20"
+          >
+            <span>🏗️</span>
+            <span>Arquitetura do Software</span>
+          </Link>
 
           <button
             onClick={handleResetDemo}
