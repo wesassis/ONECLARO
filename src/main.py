@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.oneclaro.db import get_session
 from src.oneclaro.intent_engine import IntentEngine, PCEU_INTENTS, PCEU_INTENT_MAP, REPLY_MAP
-from src.oneclaro.lm_studio import LmStudioClient
+from src.oneclaro.openrouter_client import OpenRouterClient
 from src.oneclaro.guardrails import AIGuardrails, AIFallbackHandler
 from src.oneclaro.session_store import SessionStore
 from src.oneclaro.journey_store import JourneyStore
@@ -180,8 +180,8 @@ async def _resolve_intent(message: UserMessage) -> tuple[str, float, str]:
         logger.warning("AI Input Guardrail triggered: %s", reason)
         return "out_of_scope", 1.0, "guardrail_rejected"
 
-    lm_client = LmStudioClient()
-    llm_result = await lm_client.classify_intent(message.content)
+    ai_client = OpenRouterClient()
+    llm_result = await ai_client.classify_intent(message.content)
     if llm_result is not None and llm_result.intent in PCEU_INTENTS:
         pceu_intent = llm_result.intent
         confidence = llm_result.confidence
@@ -189,8 +189,8 @@ async def _resolve_intent(message: UserMessage) -> tuple[str, float, str]:
             if v is not None:
                 message.metadata = message.metadata or {}
                 message.metadata[k] = v
-        logger.info("AI intent resolved via LLM (OpenRouter): %s (%.2f)", pceu_intent, confidence)
-        return pceu_intent, confidence, "lm_studio"
+        logger.info("AI intent resolved via OpenRouter: %s (%.2f)", pceu_intent, confidence)
+        return pceu_intent, confidence, "openrouter"
     engine = IntentEngine()
     routed = engine.route(message)
     intent_name = routed.intent.intent

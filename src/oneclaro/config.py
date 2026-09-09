@@ -21,13 +21,19 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://127.0.0.1:6379/0"
     REDIS_CACHE_TTL_SECONDS: int = 1800
 
-    LM_STUDIO_URL: str = "http://127.0.0.1:1234"
-    LM_STUDIO_TIMEOUT: float = 0.2
+    # OpenRouter AI Configuration (Primary)
+    OPENROUTER_API_KEY: str | None = None
+    OPENROUTER_BASE_URL: str = "https://openrouter.ai/api/v1"
+    OPENROUTER_MODEL: str = "qwen/qwen-2.5-7b-instruct"
+    OPENROUTER_TIMEOUT: float = 8.0
+
+    # Backwards compatibility / alias settings
+    LM_STUDIO_URL: str = "https://openrouter.ai/api/v1"
+    LM_STUDIO_TIMEOUT: float = 8.0
     LM_STUDIO_API_KEY: str | None = None
+    LM_STUDIO_MODEL: str = "qwen/qwen-2.5-7b-instruct"
 
-    LM_STUDIO_MODEL: str = "gemma-3-4b-it"
-
-    DUCKDB_ENABLED: bool = True
+    DUCKDB_ENABLED: bool = False
 
     MOCK_SUPPORT_API_URL: str = "http://127.0.0.1:4010"
     MOCK_IDENTITY_API_URL: str = "http://127.0.0.1:4011"
