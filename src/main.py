@@ -541,7 +541,7 @@ def build_live_demo_reply(content: str, channel: str, context: dict) -> tuple[st
             "Já configurei seu novo plano aqui no sistema com a condição promocional (R$ 119,90/mês).",
             5,
         )
-    if stage == 5 and any(word in lower for word in ["velocidade", "funcionando", "vídeo", "video", "subir", "sim", "perfeito"]):
+    if stage in [4, 5] and any(word in lower for word in ["velocidade", "funcionando", "vídeo", "video", "subir", "sim", "perfeito", "termos", "li e aceito", "aceito", "novo plano"]):
         return (
             "Sim! Seu modem já foi atualizado remotamente e o sinal de 1 Giga está 100% liberado. "
             "Como você mencionou no WhatsApp que trabalha com edição de vídeo, otimizei a sua rede para priorizar a estabilidade de upload de grandes arquivos. Posso te ajudar com mais alguma coisa?",
