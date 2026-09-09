@@ -93,10 +93,16 @@ class OpenRouterClient:
 
                 parsed = json.loads(validated_raw)
                 
-                # Normalize intent using canonical PCEU map
-                raw_intent = parsed.get("intent", "general_inquiry")
+                # Normalize intent using canonical PCEU map, defaulting to general_inquiry
+                raw_intent = str(parsed.get("intent", "general_inquiry")).lower().strip()
                 canonical_intent = PCEU_INTENT_MAP.get(raw_intent, raw_intent)
+                if canonical_intent not in PCEU_INTENTS:
+                    canonical_intent = "general_inquiry"
                 parsed["intent"] = canonical_intent
+                if "confidence" not in parsed or not isinstance(parsed["confidence"], (int, float)):
+                    parsed["confidence"] = 0.95
+                if "extracted_entities" not in parsed or not isinstance(parsed["extracted_entities"], dict):
+                    parsed["extracted_entities"] = {}
 
                 return LLMIntentOutput(**parsed)
         except (httpx.TimeoutException, httpx.ConnectError, httpx.HTTPStatusError, httpx.RequestError) as e:

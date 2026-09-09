@@ -394,15 +394,25 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 }
 
 export async function getSession(sessionId: string): Promise<SessionStatus> {
+  // 1. Try real FastAPI Backend first
+  try {
+    return await backendGetSession(sessionId);
+  } catch (err) {
+    console.warn("Backend getSession unreachable, trying gateway:", err);
+  }
+
+  // 2. Try gateway
+  try {
+    return await gatewayGetSession(sessionId);
+  } catch (err) {
+    console.warn("Gateway getSession unreachable, falling back to local presentation session:", err);
+  }
+
+  // 3. Fallback to local session state for session-live
   if (sessionId === PRESENTATION_SESSION) {
     return presentationSession(presentationState());
   }
-  // Try gateway first, fall back to backend directly
-  try {
-    return await gatewayGetSession(sessionId);
-  } catch {
-    return await backendGetSession(sessionId);
-  }
+  throw new Error(`Session ${sessionId} unreachable`);
 }
 
 async function gatewayGetSession(sessionId: string): Promise<SessionStatus> {

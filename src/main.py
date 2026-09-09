@@ -509,7 +509,10 @@ def build_live_demo_reply(content: str, channel: str, context: dict) -> tuple[st
 
     lower = content.lower()
     stage = int(context.get("demo_stage", 0))
-    if stage == 0 and any(word in lower for word in ["lenta", "slow", "internet", "caindo"]):
+    # Never diagnose slowness if the user reported the connection is good/positive
+    if any(pos in lower for pos in ["boa", "ótima", "otima", "excelente", "rápida", "rapida", "maravilha", "perfeita"]):
+        return None
+    if stage == 0 and any(word in lower for word in ["lenta", "lentidão", "lentidao", "slow", "caindo", "queda", "oscilando", "ruim"]):
         return (
             "Entendi, Carlos. Vou analisar a qualidade da sua conexão agora. "
             "A Clara está consultando os dados do seu Claro Fibra 500MB...",
@@ -601,6 +604,8 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
     session_store = SessionStore(db)
 
     session_record = await session_store.get_or_create(message.session_id, message.channel)
+    ctx_history = (session_record.context or {}).get("history", []) if isinstance(session_record.context, dict) else []
+    content_lower = message.content.lower()
     intent, confidence, model = await _resolve_intent(message)
 
     routed = IntentEngine().route(message)
@@ -707,7 +712,7 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
     if ctx != session_record.context:
         session_record.context = ctx
 
-    if any(k in content_lower for k in ["meu plano", "qual plano", "consultar plano", "ver meu plano", "saber meu plano", "qual é o meu plano", "meu plano de internet"]):
+    if not ai_reply and any(k in content_lower for k in ["meu plano", "qual plano", "consultar plano", "ver meu plano", "saber meu plano", "qual é o meu plano", "meu plano de internet"]):
         plan_name = None
         if session_record.context and isinstance(session_record.context, dict):
             plan_name = session_record.context.get("plan")
@@ -715,7 +720,7 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
             plan_name = "Claro Fibra 500MB"
         response.reply = f"Identifiquei no sistema! O seu plano atual é o {plan_name}. Você pode consultar os detalhes, faturas e benefícios adicionais a qualquer momento diretamente pelo aplicativo Minha Claro."
 
-    if intent == "plan_change" and not any(
+    if not ai_reply and intent == "plan_change" and not any(
         k in content_lower for k in
         ["meu plano", "qual plano", "consultar plano", "ver meu plano",
          "saber meu plano", "qual é o meu plano", "meu plano de internet"]
@@ -1083,11 +1088,11 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO customer_profiles (id, full_name, email, phone, document_id, active_contract_status, tenure_months)
-            VALUES (:id, 'Carlos Mendes', 'carlos.mendes@example.com', '11999999999', '12345678901', 'active', 38)
+            INSERT INTO customer_profiles (id, full_name, email, phone, document_id, active_contract_status, tenure_months, preferences, metadata, created_at, updated_at)
+            VALUES (:id, 'Carlos Mendes', 'carlos.mendes@example.com', '11999999999', '12345678901', 'active', 38, '{}', '{}', :now, :now)
             """
         ),
-        {"id": str(user_id)}
+        {"id": str(user_id), "now": datetime.now(timezone.utc)}
     )
     
     now = datetime.now(timezone.utc)
@@ -1095,11 +1100,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
-            VALUES ('session-default', :uid, 'web', 'active', :context, 'general_inquiry', false, :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
+            VALUES (:id, 'session-default', :uid, 'web', 'active', :context, 'general_inquiry', false, :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",
@@ -1132,11 +1138,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, handoff_reason, started_at, last_activity)
-            VALUES ('session-support', :uid, 'web', 'active', :context, 'support_technical', true, 'Instabilidade recorrente do sinal de internet física Claro 500MB', :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, handoff_reason, started_at, last_activity)
+            VALUES (:id, 'session-support', :uid, 'web', 'active', :context, 'support_technical', true, 'Instabilidade recorrente do sinal de internet física Claro 500MB', :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",
@@ -1169,11 +1176,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, handoff_reason, started_at, last_activity)
-            VALUES ('session-billing', :uid, 'web', 'active', :context, 'billing_dispute', true, 'Contestação do valor da fatura atual (R$ 149,90 vs R$ 119,90 prometido)', :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, handoff_reason, started_at, last_activity)
+            VALUES (:id, 'session-billing', :uid, 'web', 'active', :context, 'billing_dispute', true, 'Contestação do valor da fatura atual (R$ 149,90 vs R$ 119,90 prometido)', :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",
@@ -1206,11 +1214,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, handoff_reason, started_at, last_activity)
-            VALUES ('session-handoff', :uid, 'whatsapp', 'active', :context, 'billing_dispute', true, 'Troca de canal detectada. Handoff pendente do WhatsApp.', :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, handoff_reason, started_at, last_activity)
+            VALUES (:id, 'session-handoff', :uid, 'whatsapp', 'active', :context, 'billing_dispute', true, 'Troca de canal detectada. Handoff pendente do WhatsApp.', :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",
@@ -1270,11 +1279,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
-            VALUES ('session-general', :uid, 'web', 'active', :context, 'general_inquiry', false, :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
+            VALUES (:id, 'session-general', :uid, 'web', 'active', :context, 'general_inquiry', false, :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",
@@ -1307,11 +1317,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
-            VALUES ('session-whatsapp', :uid, 'whatsapp', 'active', :context, 'general_inquiry', false, :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
+            VALUES (:id, 'session-whatsapp', :uid, 'whatsapp', 'active', :context, 'general_inquiry', false, :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",
@@ -1344,11 +1355,12 @@ async def reset_demo(db: AsyncSession = Depends(get_session)):
     await db.execute(
         text(
             """
-            INSERT INTO session_registry (session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
-            VALUES ('session-live', :uid, 'web', 'active', :context, NULL, false, :now, :now)
+            INSERT INTO session_registry (id, session_id, user_id, channel, status, context, last_intent, handoff_pending, started_at, last_activity)
+            VALUES (:id, 'session-live', :uid, 'web', 'active', :context, NULL, false, :now, :now)
             """
         ),
         {
+            "id": str(uuid.uuid4()),
             "uid": str(user_id),
             "context": json.dumps({
                 "plan": "Claro Fibra 500MB",

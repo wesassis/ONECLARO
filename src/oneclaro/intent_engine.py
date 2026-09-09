@@ -6,7 +6,7 @@ logger = logging.getLogger(__name__)
 INTENT_MAP: dict[str, list[str]] = {
     "greeting": ["olá", "oi", "bom dia", "boa tarde", "hello", "hey"],
     "farewell": ["tchau", "até logo", "adeus", "bye", "obrigado"],
-    "support": ["ajuda", "suporte", "problema", "erro", "help", "bug", "caiu", "caindo", "internet", "sinal", "lenta", "lento", "roteador", "wifi", "conexão", "conexao", "queda", "instável", "instavel"],
+    "support": ["ajuda", "suporte", "problema", "erro", "help", "bug", "caiu", "caindo", "sem sinal", "lenta", "lento", "lentidão", "lentidao", "queda", "instável", "instavel", "não funciona", "nao funciona", "sem internet", "sem rede"],
     "status": ["status", "andamento", "onde está", "progresso"],
     "billing": ["fatura", "pagamento", "boleto", "cobrança", "preço"],
     "info": ["informação", "como funciona", "o que é", "detalhes"],

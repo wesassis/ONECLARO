@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { getPresentationStage, isPresentationPlanActivated } from '../services/api'
+import { getPresentationStage, isPresentationPlanActivated, getSession } from '../services/api'
 
 const baseProfile = {
   name: 'Carlos Mendes',
@@ -18,12 +18,29 @@ export default function ProfilePage() {
   const [planActivated, setPlanActivated] = useState(isPresentationPlanActivated())
   const [presentationStage, setPresentationStage] = useState(getPresentationStage())
   const [showSuccess, setShowSuccess] = useState(isPresentationPlanActivated())
+  const [sessionSubject, setSessionSubject] = useState('Consulta de conexão')
+
   useEffect(() => {
-    const refresh = () => {
+    const refresh = async () => {
       setPlanActivated(isPresentationPlanActivated())
       setPresentationStage(getPresentationStage())
       setShowSuccess(true)
+      try {
+        const s = await getSession('session-live')
+        if (s?.current_intent === 'plan_change' || isPresentationPlanActivated()) {
+          setSessionSubject('Upgrade Claro Fibra 1GB')
+        } else if (s?.current_intent === 'support_technical') {
+          setSessionSubject('Diagnóstico de conexão')
+        } else if (s?.current_intent === 'billing_dispute') {
+          setSessionSubject('Contestação de fatura')
+        } else {
+          setSessionSubject('Atendimento Clara')
+        }
+      } catch {
+        // keep fallback
+      }
     }
+    refresh()
     window.addEventListener('clara:presentation-plan-activated', refresh)
     window.addEventListener('storage', refresh)
     const timer = window.setTimeout(() => setShowSuccess(false), 4200)
@@ -123,7 +140,7 @@ export default function ProfilePage() {
           <div className="border border-gray-100 rounded-md p-3 bg-gray-50/70">
             <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Assunto</p>
             <p className="text-sm font-semibold text-gray-800 mt-1">
-              {presentationStage >= 1 ? 'Internet lenta' : 'Nenhuma conversa iniciada'}
+              {presentationStage >= 1 ? sessionSubject : 'Nenhuma conversa iniciada'}
             </p>
           </div>
           <div className="border border-gray-100 rounded-md p-3 bg-gray-50/70">
