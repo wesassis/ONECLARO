@@ -1,0 +1,3407 @@
+WEBVTT
+
+8cf9706b-238c-4111-806b-9fa113605abe-0
+00:00:02.680 --> 00:00:08.052
+É turma aqui da sala, estão ouvindo bem,
+é Ronaldo, você pode liberar, ok?
+
+8cf9706b-238c-4111-806b-9fa113605abe-1
+00:00:08.052 --> 00:00:12.994
+Está aqui a apresentação pessoal,
+muito bem vindos. É Rafa Henrique,
+
+8cf9706b-238c-4111-806b-9fa113605abe-2
+00:00:12.994 --> 00:00:18.796
+muito obrigado aí pela participação nesse
+desafio com os alunos do quarto ano de
+
+8cf9706b-238c-4111-806b-9fa113605abe-3
+00:00:18.796 --> 00:00:22.235
+sistema de formação.
+Obrigado aí pela presença,
+
+8cf9706b-238c-4111-806b-9fa113605abe-4
+00:00:22.235 --> 00:00:27.320
+professores e vamos deixar agora o quem
+vai apresentar o Henrique, né,
+
+8cf9706b-238c-4111-806b-9fa113605abe-5
+00:00:27.320 --> 00:00:29.040
+fazer o dar o show dele.
+
+1982698e-2d83-47b1-8f9b-65f2484d5493-0
+00:00:29.600 --> 00:00:33.449
+Né? Falar um pouquinho do desafio,
+contar um pouquinho da empresa,
+
+1982698e-2d83-47b1-8f9b-65f2484d5493-1
+00:00:33.449 --> 00:00:37.988
+e é a gente abre no finalzinho, pessoal,
+vou pedir pra que ninguém interrompa,
+
+1982698e-2d83-47b1-8f9b-65f2484d5493-2
+00:00:37.988 --> 00:00:40.746
+porque no finalzinho a gente abre pra
+pergunta,
+
+1982698e-2d83-47b1-8f9b-65f2484d5493-3
+00:00:40.746 --> 00:00:45.170
+seja no chat ou até aqui dentro das salas
+de aula que os professores possam,
+
+1982698e-2d83-47b1-8f9b-65f2484d5493-4
+00:00:45.170 --> 00:00:49.422
+é de repente guiar caso alguém não está
+conectado pelo celular. Tudo bem,
+
+1982698e-2d83-47b1-8f9b-65f2484d5493-5
+00:00:49.422 --> 00:00:52.640
+então sejam bem vindos. Mais uma vez,
+obrigado a todos.
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-0
+00:00:54.680 --> 00:00:57.628
+Maravilha, boa noite pessoal,
+obrigado Alessandro,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-1
+00:00:57.628 --> 00:01:00.518
+obrigado time de professores aí em nome
+da claro,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-2
+00:01:00.518 --> 00:01:04.853
+eu agradecer a vocês aí pela oportunidade,
+é da gente fazer essa parceria,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-3
+00:01:04.853 --> 00:01:08.437
+compartilhar um pouquinho do nosso
+desafio e aprender juntos,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-4
+00:01:08.437 --> 00:01:12.426
+que no final é o que vai ser mais mais
+rico. Aqui é, estou com Rafa,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-5
+00:01:12.426 --> 00:01:15.605
+daqui a pouco a gente vai se apresentar e
+vamos nessa.
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-6
+00:01:15.605 --> 00:01:19.593
+Vou fazer a primeira mudança de slide só
+para testar já um feedback,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-7
+00:01:19.593 --> 00:01:22.252
+peço um joinha,
+daí a gente começa tranquilo,
+
+955c7a6b-9d7e-48da-b570-49617fe41db7-8
+00:01:22.252 --> 00:01:23.120
+então vamos lá.
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-0
+00:01:24.960 --> 00:01:28.999
+Virou a mudança do slide aí, né?
+Tudo certinho. Então Bora pessoal.
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-1
+00:01:28.999 --> 00:01:33.870
+Então já começando aqui pra me apresentar,
+eu sou Henrique Aveiro, eu sou casado,
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-2
+00:01:33.870 --> 00:01:36.781
+pai de gatos,
+acabei de sair de uma obra aqui em
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-3
+00:01:36.781 --> 00:01:40.821
+Atibaia com meu Deus do céu,
+o cara que começou a obra não é o cara
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-4
+00:01:40.821 --> 00:01:44.266
+que tá falando com vocês aqui,
+teve uma mudança psíquica.
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-5
+00:01:44.266 --> 00:01:48.484
+Essa obra muito maluca é Atibaia,
+é a Terra do morango aí pra quem não
+
+5e4a5e4c-d430-4005-97ad-2b99e8e8361a-6
+00:01:48.484 --> 00:01:48.960
+conhece.
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-0
+00:01:49.480 --> 00:01:51.710
+É,
+e eu brinco que a minha esposa foi
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-1
+00:01:51.710 --> 00:01:54.939
+arquiteta e eu fui o pedreiro,
+tá da dessa jornada aí,
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-2
+00:01:54.939 --> 00:01:58.579
+da dessa construção, é,
+eu sou bastante curioso por natureza,
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-3
+00:01:58.579 --> 00:02:03.099
+tenho muitos hobbies assim desde criança,
+sempre fui muito multidisciplinar.
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-4
+00:02:03.099 --> 00:02:06.504
+Então brinco desde colecionar Pedra,
+desmontar brinquedo,
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-5
+00:02:06.504 --> 00:02:10.144
+apontar a laser pro céu,
+questionar as estrelas, até, sei lá,
+
+bb8edd9e-0737-4f58-9784-82a1b1af3e93-6
+00:02:10.144 --> 00:02:13.960
+jogar xadrez, mexer com tecnologia. Tava,
+tava tudo valendo, né?
+
+47fba231-d548-45be-aef8-9dbb87f82129-0
+00:02:14.600 --> 00:02:17.275
+É isso,
+eles vão perceber que essa essa minha
+
+47fba231-d548-45be-aef8-9dbb87f82129-1
+00:02:17.275 --> 00:02:20.299
+brincadeira aqui de de gostar de todas as
+ciências,
+
+47fba231-d548-45be-aef8-9dbb87f82129-2
+00:02:20.299 --> 00:02:24.486
+no final vai ter muito a ver com o nosso
+desafio aqui sobre integração,
+
+47fba231-d548-45be-aef8-9dbb87f82129-3
+00:02:24.486 --> 00:02:28.441
+sobre ser multidisciplinar.
+E eu acho que também foi o que me guiou
+
+47fba231-d548-45be-aef8-9dbb87f82129-4
+00:02:28.441 --> 00:02:32.919
+assim até até estar aqui com vocês.
+Hoje é falando um pouquinho de trabalho,
+
+47fba231-d548-45be-aef8-9dbb87f82129-5
+00:02:32.919 --> 00:02:35.071
+né?
+Eu comecei como estagiário lá na
+
+47fba231-d548-45be-aef8-9dbb87f82129-6
+00:02:35.071 --> 00:02:38.154
+BlackBerry.
+Eu peguei bem na época do node, do boom,
+
+47fba231-d548-45be-aef8-9dbb87f82129-7
+00:02:38.154 --> 00:02:41.760
+do node GS. Aí pra quem acompanhou,
+é na época a gente tinha.
+
+554a4963-0fc9-491d-a0f6-285ecc756dfd-0
+00:02:42.280 --> 00:02:45.921
+É na BlackBerry o desafio de criar muito
+aplicativo pra loja,
+
+554a4963-0fc9-491d-a0f6-285ecc756dfd-1
+00:02:45.921 --> 00:02:50.209
+porque a loja era muito crua, né?
+Tinha poucos apps EE, aí a BlackBerry.
+
+554a4963-0fc9-491d-a0f6-285ecc756dfd-2
+00:02:50.209 --> 00:02:54.204
+Ela fez alguns programas que faziam
+parcerias com as universidades,
+
+554a4963-0fc9-491d-a0f6-285ecc756dfd-3
+00:02:54.204 --> 00:02:58.139
+igual a gente aqui hoje é.
+E aí eu tive a oportunidade de estagiar
+
+554a4963-0fc9-491d-a0f6-285ecc756dfd-4
+00:02:58.139 --> 00:03:00.959
+lá e tudo mais.
+É alguns desafios legais assim,
+
+554a4963-0fc9-491d-a0f6-285ecc756dfd-5
+00:03:00.959 --> 00:03:03.719
+falando um pouquinho como programador que
+sou.
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-0
+00:03:04.320 --> 00:03:08.139
+Peguei um desafio na época de fazer app
+usando HTML, CCS, JavaScript,
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-1
+00:03:08.139 --> 00:03:11.795
+aqueles apps híbridos, né?
+Que é prometia funcionar em tudo quanto
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-2
+00:03:11.795 --> 00:03:14.850
+era a plataforma.
+Então já já nasci com esse desafio de
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-3
+00:03:14.850 --> 00:03:18.669
+kodar em alta performance.
+Precisava fazer um código muito funcional,
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-4
+00:03:18.669 --> 00:03:21.889
+porque senão dava.
+Tava na cara que você usava aquele app,
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-5
+00:03:21.889 --> 00:03:25.599
+era um site por trás, maquiado, né?
+Então eu peguei bem essa, essa,
+
+9e9382ad-521b-4ee7-96f9-fc17c89cb97b-6
+00:03:25.599 --> 00:03:27.399
+essa lógica aí, essa brincadeira.
+
+17b42669-68ae-4459-adde-52e47f530dee-0
+00:03:28.200 --> 00:03:30.932
+E me especializando nessa nessa
+tecnologia.
+
+17b42669-68ae-4459-adde-52e47f530dee-1
+00:03:30.932 --> 00:03:35.402
+Acabei tendo a oportunidade depois de dar
+aula na DRC treinamentos, né?
+
+17b42669-68ae-4459-adde-52e47f530dee-2
+00:03:35.402 --> 00:03:39.004
+Onde eu dei aula de JavaScript é PHP,
+wordpress velhinho?
+
+17b42669-68ae-4459-adde-52e47f530dee-3
+00:03:39.004 --> 00:03:43.350
+Oo nosso querido wordpress.
+Aí já eu brinco com o pessoal a falar mal
+
+17b42669-68ae-4459-adde-52e47f530dee-4
+00:03:43.350 --> 00:03:46.144
+dele,
+mas já fizeram muito dinheiro com ele,
+
+17b42669-68ae-4459-adde-52e47f530dee-5
+00:03:46.144 --> 00:03:49.062
+que eu sei é.
+Então aí depois da DRC eu tive a
+
+17b42669-68ae-4459-adde-52e47f530dee-6
+00:03:49.062 --> 00:03:53.595
+oportunidade de é cair um pouquinho no
+mundo de produtoras e agências de
+
+17b42669-68ae-4459-adde-52e47f530dee-7
+00:03:53.595 --> 00:03:56.700
+publicidade.
+Eu gosto de contar essa essa fase da
+
+17b42669-68ae-4459-adde-52e47f530dee-8
+00:03:56.700 --> 00:03:57.880
+minha vida, porque.
+
+9372541c-0b07-4b02-bb5e-e31a30812333-0
+00:03:58.680 --> 00:04:03.231
+Eu tomei uma decisão em determinado
+momento, quando eu trabalhava na isobar,
+
+9372541c-0b07-4b02-bb5e-e31a30812333-1
+00:04:03.231 --> 00:04:07.133
+que era uma agência de publicidade que
+atendia a Fiat Jeep e tal,
+
+9372541c-0b07-4b02-bb5e-e31a30812333-2
+00:04:07.133 --> 00:04:10.561
+porque eu percebia uma lacuna ali muito,
+muito constante.
+
+9372541c-0b07-4b02-bb5e-e31a30812333-3
+00:04:10.561 --> 00:04:14.699
+É entre o que os designers pensavam do
+ponto de vista de experiência,
+
+9372541c-0b07-4b02-bb5e-e31a30812333-4
+00:04:14.699 --> 00:04:19.251
+o que que eles queriam levar de produto
+digital na época e o que de fato era
+
+9372541c-0b07-4b02-bb5e-e31a30812333-5
+00:04:19.251 --> 00:04:22.147
+entregue.
+E aí AA separação dessas 2 disciplinas
+
+9372541c-0b07-4b02-bb5e-e31a30812333-6
+00:04:22.147 --> 00:04:26.108
+eram muito drástica assim,
+o sétimo andar era lotado de designers,
+
+9372541c-0b07-4b02-bb5e-e31a30812333-7
+00:04:26.108 --> 00:04:27.999
+o quinto andar ficavam os deves.
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-0
+00:04:28.240 --> 00:04:31.604
+Ninguém se bicava,
+a galera se odiava e os produtos digitais
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-1
+00:04:31.604 --> 00:04:34.693
+não aconteciam.
+E eu isso me incomodava porque eu vi as
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-2
+00:04:34.693 --> 00:04:38.720
+propostas dos ziers chegando e falei,
+cara, a tecnologia é pra isso, né?
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-3
+00:04:38.720 --> 00:04:42.857
+Pra resolver problemas EEA gente
+conseguir tangibilizar coisas que parecem
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-4
+00:04:42.857 --> 00:04:45.836
+meio disruptivas, né?
+Talvez pareça impossível agora,
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-5
+00:04:45.836 --> 00:04:49.477
+mas sei lá, vamos negociar.
+E aí eu eu eu lembro que eu tomei uma
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-6
+00:04:49.477 --> 00:04:52.180
+decisão assim, alinhado com meu chefe,
+falei, ó,
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-7
+00:04:52.180 --> 00:04:56.317
+posso sentar lá com os designers,
+porque ele tinha me passado esse my feat
+
+52325340-a15a-4b5e-8ba4-5bb55bdb1bd6-8
+00:04:56.317 --> 00:04:57.200
+aí como desafio.
+
+bd4b46ee-5cae-4180-a576-21de50de2809-0
+00:04:57.640 --> 00:05:01.758
+E eu entendi que eu não IA conseguir
+entregar esse negócio se a gente não
+
+bd4b46ee-5cae-4180-a576-21de50de2809-1
+00:05:01.758 --> 00:05:04.986
+tivesse junto.
+Pus a mochilinha nas costas, literalmente.
+
+bd4b46ee-5cae-4180-a576-21de50de2809-2
+00:05:04.986 --> 00:05:08.214
+Mudei pro sétimo andar,
+uma ruptura de de de cultura, né?
+
+bd4b46ee-5cae-4180-a576-21de50de2809-3
+00:05:08.214 --> 00:05:11.887
+Eu brinco que o sétimo andar assim tinha
+um cheiro de incenso, é,
+
+bd4b46ee-5cae-4180-a576-21de50de2809-4
+00:05:11.887 --> 00:05:15.282
+tinha música de fundo,
+uma galera muito mais criativa e tal,
+
+bd4b46ee-5cae-4180-a576-21de50de2809-5
+00:05:15.282 --> 00:05:19.011
+e cara, isso foi ótimo também.
+Como programador assim eu lembro de
+
+bd4b46ee-5cae-4180-a576-21de50de2809-6
+00:05:19.011 --> 00:05:23.408
+sentar do lado dos designers e começar a
+entender pra onde eles queriam levar,
+
+bd4b46ee-5cae-4180-a576-21de50de2809-7
+00:05:23.408 --> 00:05:24.800
+levar experiência, levar.
+
+5c066bbb-7fe6-421f-bfa6-a08ea04d0aef-0
+00:05:25.280 --> 00:05:28.395
+AO que o produto digital poderia de fato
+entregar?
+
+5c066bbb-7fe6-421f-bfa6-a08ea04d0aef-1
+00:05:28.395 --> 00:05:33.344
+Comprei esse desafio é fui moldando ali
+todos os meus conhecimentos de maneira a
+
+5c066bbb-7fe6-421f-bfa6-a08ea04d0aef-2
+00:05:33.344 --> 00:05:36.704
+agregar isso. EE,
+eu gosto muito de contar essa parte,
+
+5c066bbb-7fe6-421f-bfa6-a08ea04d0aef-3
+00:05:36.704 --> 00:05:39.698
+porque daqui tudo acontece na minha vida.
+Assim,
+
+5c066bbb-7fe6-421f-bfa6-a08ea04d0aef-4
+00:05:39.698 --> 00:05:43.791
+essa integração de tecnologia e design
+não, não sai mais da minha,
+
+5c066bbb-7fe6-421f-bfa6-a08ea04d0aef-5
+00:05:43.791 --> 00:05:46.479
+da minha história. É de trabalho assim,
+né?
+
+3b503afa-54b6-4f78-9691-a575beefd99b-0
+00:05:47.160 --> 00:05:49.709
+É,
+e aí a gente fez esse projeto my Fiat foi
+
+3b503afa-54b6-4f78-9691-a575beefd99b-1
+00:05:49.709 --> 00:05:53.107
+um projeto bem legal,
+foi a primeira plataforma digital que
+
+3b503afa-54b6-4f78-9691-a575beefd99b-2
+00:05:53.107 --> 00:05:57.526
+você consiga comprar um carro, né,
+de ponta a ponta, até avaliar o seu usado,
+
+3b503afa-54b6-4f78-9691-a575beefd99b-3
+00:05:57.526 --> 00:06:00.528
+a gente tangibilizava pelo site.
+E aí não por acaso,
+
+3b503afa-54b6-4f78-9691-a575beefd99b-4
+00:06:00.528 --> 00:06:04.210
+nessa carreira de design, código design,
+código, design, código,
+
+3b503afa-54b6-4f78-9691-a575beefd99b-5
+00:06:04.210 --> 00:06:08.459
+um dia me ligado vem pra clara pra
+construir um design system, tudo a ver,
+
+3b503afa-54b6-4f78-9691-a575beefd99b-6
+00:06:08.459 --> 00:06:11.971
+né? Usar desenvolvimento,
+programação mesmo na veia pra fazer
+
+3b503afa-54b6-4f78-9691-a575beefd99b-7
+00:06:11.971 --> 00:06:15.880
+software que escala design.
+Então foi assim que eu cheguei na clara.
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-0
+00:06:16.240 --> 00:06:20.759
+E hoje eu tenho ali uma faço parte da da
+gestão do Rafa, a gente olha para design,
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-1
+00:06:20.759 --> 00:06:24.027
+experiência, produto,
+para tentar transformar um pouquinho.
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-2
+00:06:24.027 --> 00:06:28.329
+É transformar um pouquinho não, né? Rafa,
+a gente quer transformar de verdade,
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-3
+00:06:28.329 --> 00:06:32.794
+o jeito que a clara faz produto digital é
+e para finalizar o meu blá blá blá aqui
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-4
+00:06:32.794 --> 00:06:35.626
+eu gosto de falar bastante, é,
+além do corporativo,
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-5
+00:06:35.626 --> 00:06:39.056
+eu também tenho um pezinho Na Na academia,
+eu sou pesquisador,
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-6
+00:06:39.056 --> 00:06:43.086
+é num projeto financiado pelo CNPq,
+a gente trabalha lá com Depp learning
+
+84dd36f9-8e2a-4c51-9004-42d5c0ea696d-7
+00:06:43.086 --> 00:06:44.720
+dados de atmosfera, poluentes.
+
+da07e960-953e-4f97-9602-4147f1b770b2-0
+00:06:45.080 --> 00:06:48.773
+A gente também pega dados do do datasus,
+alimenta uma máquina,
+
+da07e960-953e-4f97-9602-4147f1b770b2-1
+00:06:48.773 --> 00:06:53.522
+e essa máquina ela consegue correlacionar
+essas informações e gerar um modelo de
+
+da07e960-953e-4f97-9602-4147f1b770b2-2
+00:06:53.522 --> 00:06:57.978
+previsão de doenças. Então, sei lá,
+tem uma queimada no interior do estado.
+
+da07e960-953e-4f97-9602-4147f1b770b2-3
+00:06:57.978 --> 00:07:01.378
+A gente os nossos medidores capturando
+essas informações.
+
+da07e960-953e-4f97-9602-4147f1b770b2-4
+00:07:01.378 --> 00:07:05.599
+A gente já consegue estimar quais doenças
+que podem acontecer no ciclo.
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-0
+00:07:05.960 --> 00:07:08.683
+É seguinte,
+e aí o nosso modelo foi reconhecido pela
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-1
+00:07:08.683 --> 00:07:11.869
+Scientific reports, da Nature,
+que é 11 revista acadêmica aí,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-2
+00:07:11.869 --> 00:07:14.593
+bem bacana que eu acho que corro muito
+esse esforço,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-3
+00:07:14.593 --> 00:07:17.985
+foi um esforço com bastante cientistas e
+tal, e mais uma vez, né,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-4
+00:07:17.985 --> 00:07:22.044
+trazendo aqui olha como tecnologia ampla,
+né, a gente pode estar lá em design,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-5
+00:07:22.044 --> 00:07:24.357
+tá falando de corporativo,
+de produto e tal,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-6
+00:07:24.357 --> 00:07:28.468
+serve pra gente se divertir e também
+serve muito pra impulsionar a ciência, né,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-7
+00:07:28.468 --> 00:07:32.785
+que eu acho que é um lado aqui que acabei
+colhendo nessa nessa experiência, tá bom,
+
+5d1f5682-9706-4d98-9d3e-8042a7a0ec71-8
+00:07:32.785 --> 00:07:35.560
+QR Code aí com meu LinkedIn, me adicionem,
+me chamem.
+
+fd955496-df8e-4e82-bc4f-48332e6d2822-0
+00:07:35.960 --> 00:07:42.127
+E bota se conhecer mais depois. Rafa,
+sua vez, maravilhoso. É boa noite,
+
+fd955496-df8e-4e82-bc4f-48332e6d2822-1
+00:07:42.127 --> 00:07:47.704
+pessoal. Queria agradecer a fiap por esse,
+por essa parceria, né?
+
+fd955496-df8e-4e82-bc4f-48332e6d2822-2
+00:07:47.704 --> 00:07:53.787
+A gente conseguia dar um passo atrás,
+olhar para todo um ecossistema de
+
+fd955496-df8e-4e82-bc4f-48332e6d2822-3
+00:07:53.787 --> 00:07:58.519
+inovação, educação,
+aprendizagem e muitas outras. É, é,
+
+fd955496-df8e-4e82-bc4f-48332e6d2822-4
+00:07:58.519 --> 00:08:00.040
+é características.
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-0
+00:08:00.680 --> 00:08:05.365
+E se colocar num lugar de vulnerabilidade,
+aprendizado e poder nessa troca.
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-1
+00:08:05.365 --> 00:08:09.372
+Chegar num lugar juntos, né?
+É o que o Henrique deixou de dizer,
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-2
+00:08:09.372 --> 00:08:13.935
+é que ele é uma pessoa absolutamente
+criativa, absolutamente estratégica,
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-3
+00:08:13.935 --> 00:08:18.435
+mas que consegue ter um pragmatismo
+fundamental no processo de tomada de
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-4
+00:08:18.435 --> 00:08:21.456
+decisão.
+Isso é uma característica raríssima e a
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-5
+00:08:21.456 --> 00:08:25.155
+gente de fato quer mudar,
+como a claro faz produto digital.
+
+e726e3d3-0397-408a-aae6-c877a2b03f6f-6
+00:08:25.155 --> 00:08:29.040
+A gente de fato é a gente de
+transformação no nosso dia a dia.
+
+656743a6-c6cb-4126-9110-08e570cece99-0
+00:08:29.440 --> 00:08:32.715
+Então,
+essa parceria aqui vai muito além desse
+
+656743a6-c6cb-4126-9110-08e570cece99-1
+00:08:32.715 --> 00:08:36.687
+momento. A gente,
+na hora que esse desafio começou a ser
+
+656743a6-c6cb-4126-9110-08e570cece99-2
+00:08:36.687 --> 00:08:40.938
+debatido, a gente falou, não,
+vamos pegar isso, vamos fazer,
+
+656743a6-c6cb-4126-9110-08e570cece99-3
+00:08:40.938 --> 00:08:45.816
+vamos fazer o melhor que a gente pode,
+falando rapidamente também do,
+
+656743a6-c6cb-4126-9110-08e570cece99-4
+00:08:45.816 --> 00:08:51.182
+do do meu lugar aqui, né? Sou pai,
+pode ser que daqui a pouco alguém chegue,
+
+656743a6-c6cb-4126-9110-08e570cece99-5
+00:08:51.182 --> 00:08:56.617
+saia, faz parte, não troque isso por nada.
+Estou aqui no Rio, sou brasileiro,
+
+656743a6-c6cb-4126-9110-08e570cece99-6
+00:08:56.617 --> 00:08:58.360
+mas estou 100% português.
+
+791ccae5-ce15-4937-bf66-85d0667f4257-0
+00:08:59.360 --> 00:09:03.205
+Sou meio viciado em conteúdo,
+então o consumo de tudo,
+
+791ccae5-ce15-4937-bf66-85d0667f4257-1
+00:09:03.205 --> 00:09:07.400
+de todas as formas.
+O meu mais recente lugar de carinho é o
+
+791ccae5-ce15-4937-bf66-85d0667f4257-2
+00:09:07.400 --> 00:09:10.826
+notebook LM,
+onde eu taco tudo da sistemática do
+
+791ccae5-ce15-4937-bf66-85d0667f4257-3
+00:09:10.826 --> 00:09:15.441
+doutorado para ir aprendendo, para ir.
+Aí eu corro ouvindo coisa.
+
+791ccae5-ce15-4937-bf66-85d0667f4257-4
+00:09:15.441 --> 00:09:20.685
+Eu ando com cachorro ouvindo coisa.
+Eu estou o tempo inteiro com o fone de
+
+791ccae5-ce15-4937-bf66-85d0667f4257-5
+00:09:20.685 --> 00:09:25.090
+ouvido no meu ouvido.
+É curioso pensar que por mais que eu não
+
+791ccae5-ce15-4937-bf66-85d0667f4257-6
+00:09:25.090 --> 00:09:25.719
+venha de.
+
+98bccd2a-efb8-44dd-98c4-a02e1ea9040c-0
+00:09:26.040 --> 00:09:29.145
+Engenharia de software,
+desenvolvimento de software,
+
+98bccd2a-efb8-44dd-98c4-a02e1ea9040c-1
+00:09:29.145 --> 00:09:32.016
+construção de produto.
+Do lado mais tecnológico,
+
+98bccd2a-efb8-44dd-98c4-a02e1ea9040c-2
+00:09:32.016 --> 00:09:34.594
+eu também venho de agências de
+publicidade,
+
+98bccd2a-efb8-44dd-98c4-a02e1ea9040c-3
+00:09:34.594 --> 00:09:38.989
+eu sou publicitário de formação.
+Eu fui me ver designer e me encontrar com
+
+98bccd2a-efb8-44dd-98c4-a02e1ea9040c-4
+00:09:38.989 --> 00:09:43.032
+design muitos anos depois,
+buscando um ponto fundamental que eu acho
+
+98bccd2a-efb8-44dd-98c4-a02e1ea9040c-5
+00:09:43.032 --> 00:09:47.720
+que transita aqui pra esse desafio, tá?
+Que problema que a gente quer resolver?
+
+0d0cd2eb-b87a-4d8f-bcf0-d6609887026d-0
+00:09:49.360 --> 00:09:54.363
+Partindo de boas perguntas,
+conseguindo fazer o que o mercado chama
+
+0d0cd2eb-b87a-4d8f-bcf0-d6609887026d-1
+00:09:54.363 --> 00:09:58.115
+de freaming the problem, né?
+Construir o problema,
+
+0d0cd2eb-b87a-4d8f-bcf0-d6609887026d-2
+00:09:58.115 --> 00:10:03.192
+estruturar o problema e aí sim,
+pensar como é que eu faço hipóteses,
+
+0d0cd2eb-b87a-4d8f-bcf0-d6609887026d-3
+00:10:03.192 --> 00:10:06.945
+valida, experimento,
+testo até tomar decisões, né?
+
+0d0cd2eb-b87a-4d8f-bcf0-d6609887026d-4
+00:10:06.945 --> 00:10:12.684
+Cheguei na Globo, passei uma década lá.
+Então todo tipo de produto digital da
+
+0d0cd2eb-b87a-4d8f-bcf0-d6609887026d-5
+00:10:12.684 --> 00:10:17.320
+Globo que vocês podem ter consumido de
+alguma maneira, passou.
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-0
+00:10:18.280 --> 00:10:22.435
+É por mim, pelos meus pares,
+pelos meus líderes, pelos meus times,
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-1
+00:10:22.435 --> 00:10:26.777
+pelos meus grupos. Saindo de lá,
+fui pro Telecine, que ainda é Globo.
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-2
+00:10:26.777 --> 00:10:31.801
+Um pouquinho depois passei a olhar pra
+América Latina na Warner pra lançar etbel
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-3
+00:10:31.801 --> 00:10:35.523
+Max. Saindo um pouco, né?
+Uma chacoalhada assim de cultura,
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-4
+00:10:35.523 --> 00:10:39.803
+de modelo, de tomada de decisão,
+de processo, de um Monte de coisas,
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-5
+00:10:39.803 --> 00:10:42.904
+de política.
+Porque não até eu passar 15 meses no
+
+8fdcc8d2-1268-47e1-8b83-cc84d053756e-6
+00:10:42.904 --> 00:10:46.440
+iFood ajudando o produto a se entender
+como marketplace.
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-0
+00:10:47.320 --> 00:10:52.000
+Como é que o produto se protege dos
+players chineses que estão chegando no
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-1
+00:10:52.000 --> 00:10:54.746
+mercado?
+Até o momento que eu voltei pra um
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-2
+00:10:54.746 --> 00:10:59.426
+contexto que me é muito familiar,
+que é o de produto de vídeo streaming na
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-3
+00:10:59.426 --> 00:11:02.297
+claro,
+chegando ali na TV e agora junto com o
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-4
+00:11:02.297 --> 00:11:05.604
+Henrique,
+com mais um grupo grande de pessoas muito,
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-5
+00:11:05.604 --> 00:11:08.662
+muito qualificadas,
+olhando pra produto digital,
+
+ffd4bc3c-98ba-45b8-863e-54bfcd97f3e7-6
+00:11:08.662 --> 00:11:10.160
+portfólio e experiência.
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-0
+00:11:10.840 --> 00:11:15.187
+São elementos de mudança de cultura,
+são elementos de mudança de
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-1
+00:11:15.187 --> 00:11:19.401
+posicionamento. Henrique,
+eu e algumas outras pessoas do grupo
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-2
+00:11:19.401 --> 00:11:24.216
+somos agentes de transformação.
+E esse desafio que a gente trouxe tem a
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-3
+00:11:24.216 --> 00:11:28.831
+ver com um pouco dessa história também,
+tá convergindo e concluindo.
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-4
+00:11:28.831 --> 00:11:34.383
+Fui fazer o meu mestrado em design quase
+uma década depois de formada na graduação
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-5
+00:11:34.383 --> 00:11:38.998
+e hoje em dia eu tô envolvido num
+doutorado plugado absolutamente em
+
+f8af32c8-b26f-4cc3-9060-656575acd62a-6
+00:11:38.998 --> 00:11:39.599
+educação.
+
+a7449302-2772-4ac3-a311-f492286e9c7f-0
+00:11:40.240 --> 00:11:43.476
+Como é o processo de formação em design
+no Brasil?
+
+a7449302-2772-4ac3-a311-f492286e9c7f-1
+00:11:43.476 --> 00:11:48.046
+Como é o processo de formação em design
+na graduação no Rio de Janeiro?
+
+a7449302-2772-4ac3-a311-f492286e9c7f-2
+00:11:48.046 --> 00:11:52.933
+E o quanto que um ponto que o Henrique
+trouxe e por isso que a gente tá aqui
+
+a7449302-2772-4ac3-a311-f492286e9c7f-3
+00:11:52.933 --> 00:11:58.074
+falando com vocês e um pouco do que as
+classes que estão aqui com a gente vão se
+
+a7449302-2772-4ac3-a311-f492286e9c7f-4
+00:11:58.074 --> 00:12:02.390
+entre olhar como as carreiras são cada
+vez mais multidisciplinares,
+
+a7449302-2772-4ac3-a311-f492286e9c7f-5
+00:12:02.390 --> 00:12:07.214
+como as formações são cada vez mais
+multidisciplinares e como muitas vezes,
+
+a7449302-2772-4ac3-a311-f492286e9c7f-6
+00:12:07.214 --> 00:12:09.880
+elas partem de um princípio de desafio de.
+
+a6d22ce3-d676-472f-bfa9-301fcf046511-0
+00:12:10.480 --> 00:12:13.565
+Construção coletiva, colaborativa,
+mensuração.
+
+a6d22ce3-d676-472f-bfa9-301fcf046511-1
+00:12:13.565 --> 00:12:16.717
+Um pouco do que a gente tá fazendo aqui,
+certo?
+
+a6d22ce3-d676-472f-bfa9-301fcf046511-2
+00:12:16.717 --> 00:12:20.394
+E hoje eu tô muito envolvido com 2
+escolas de negócios,
+
+a6d22ce3-d676-472f-bfa9-301fcf046511-3
+00:12:20.394 --> 00:12:24.005
+uma em São Paulo é fi e uma aqui no Rio e
+a gê da PUC.
+
+a6d22ce3-d676-472f-bfa9-301fcf046511-4
+00:12:24.005 --> 00:12:29.388
+Mas esse aqui é o momento que de fato me
+dá mais Alegria na jornada do dia a dia,
+
+a6d22ce3-d676-472f-bfa9-301fcf046511-5
+00:12:29.388 --> 00:12:33.000
+poder parar, sentar, trocar,
+ouvir e compartilhar, tá?
+
+8bd40b40-3343-44b3-94da-422163b7cba6-0
+00:12:34.840 --> 00:12:39.927
+Aqui é só um começo,
+o QR Code é pra gente falar depois pra
+
+8bd40b40-3343-44b3-94da-422163b7cba6-1
+00:12:39.927 --> 00:12:46.117
+gente conseguir trocar muito mais e de
+forma muito mais qualitativa, tá?
+
+8bd40b40-3343-44b3-94da-422163b7cba6-2
+00:12:46.117 --> 00:12:51.968
+Henrique volta com você. Obrigado pessoal,
+maravilha, Rafa boa, bom,
+
+8bd40b40-3343-44b3-94da-422163b7cba6-3
+00:12:51.968 --> 00:12:56.717
+falando um pouquinho da claro mais pra
+trazer contexto,
+
+8bd40b40-3343-44b3-94da-422163b7cba6-4
+00:12:56.717 --> 00:13:01.720
+é trazer um pouquinho vocês pra pra uma
+percepção aqui de.
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-0
+00:13:02.400 --> 00:13:05.240
+De do quanto a claro, ela é grande mesmo,
+né?
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-1
+00:13:05.240 --> 00:13:09.749
+E como isso vai se refletir no digital e,
+por conseguinte, nos desafios?
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-2
+00:13:09.749 --> 00:13:13.207
+Aqui você sabe que a claro da minha
+empresa de telecom,
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-3
+00:13:13.207 --> 00:13:17.901
+a gente tem um cor muito pautado ali em
+conectividade, né? Telefonia móvel,
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-4
+00:13:17.901 --> 00:13:22.224
+banda larga, TV por assinatura,
+mas tem todo um ecossistema da claro,
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-5
+00:13:22.224 --> 00:13:26.609
+é e uma Terra fértil pra que soluções
+digitais nasçam, né? É, imagina,
+
+e5e6f571-af6d-4444-90af-1808e0df6b5d-6
+00:13:26.609 --> 00:13:29.079
+imagina vocês sendo dono de uma empresa.
+
+9735234e-3ce3-485a-b5d1-6206be203a14-0
+00:13:29.600 --> 00:13:32.560
+Que puxa um cabo de rede,
+atravessa municípios,
+
+9735234e-3ce3-485a-b5d1-6206be203a14-1
+00:13:32.560 --> 00:13:35.336
+chega lá no condomínio,
+passa pela portaria,
+
+9735234e-3ce3-485a-b5d1-6206be203a14-2
+00:13:35.336 --> 00:13:38.544
+passa no quadro de distribuição,
+sobe no 12º andar,
+
+9735234e-3ce3-485a-b5d1-6206be203a14-3
+00:13:38.544 --> 00:13:43.479
+até a tomada do cara do lado da TV dele.
+Então eu eu sempre faço essa analogia,
+
+9735234e-3ce3-485a-b5d1-6206be203a14-4
+00:13:43.479 --> 00:13:47.982
+porque, cara, isso é o que a gente faz.
+Assim, é um negócio surreal, né?
+
+9735234e-3ce3-485a-b5d1-6206be203a14-5
+00:13:47.982 --> 00:13:52.670
+De de infraestrutura. Então assim,
+ao mesmo tempo que eu, que é tão grande,
+
+9735234e-3ce3-485a-b5d1-6206be203a14-6
+00:13:52.670 --> 00:13:56.680
+eu tô muito próximo do cliente,
+ele tá trafegando na minha base.
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-0
+00:13:57.400 --> 00:14:00.199
+Ou seja,
+é como se eu fosse uma startup que já
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-1
+00:14:00.199 --> 00:14:03.236
+começa com milhões de clientes ao meu
+alcance, né?
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-2
+00:14:03.236 --> 00:14:07.405
+Porque não fazer mais soluções? EE,
+entender esses meus clientes, né,
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-3
+00:14:07.405 --> 00:14:11.693
+trafegando ali pra criar soluções, né?
+Então a clara, ela pensou nisso,
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-4
+00:14:11.693 --> 00:14:14.731
+obviamente.
+Então a gente tem 111 campo fértil ali
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-5
+00:14:14.731 --> 00:14:19.019
+para as soluções digitais nascerem.
+A clara faz parte de um grupo que é
+
+72e2ddf0-e4ce-4152-82f3-5c2d1ed602ce-6
+00:14:19.019 --> 00:14:21.639
+América movil,
+que é um grupo mexicano ali.
+
+b8d1dd6b-df9d-47b6-8fbd-5c6c71857218-0
+00:14:22.000 --> 00:14:26.649
+Dono de várias empresas, AA, claro,
+é uma das maiores com presença aqui na
+
+b8d1dd6b-df9d-47b6-8fbd-5c6c71857218-1
+00:14:26.649 --> 00:14:29.873
+América do sul.
+E aí não é muito diferente, galera,
+
+b8d1dd6b-df9d-47b6-8fbd-5c6c71857218-2
+00:14:29.873 --> 00:14:33.717
+quando a gente olha pro contexto digital,
+então esse tamanho,
+
+b8d1dd6b-df9d-47b6-8fbd-5c6c71857218-3
+00:14:33.717 --> 00:14:38.118
+ele tem impacto no digital? Muito.
+Primeiro pra que a claro sustente o
+
+b8d1dd6b-df9d-47b6-8fbd-5c6c71857218-4
+00:14:38.118 --> 00:14:42.210
+próprio negócio, o core Business.
+Como eu disse, a conectividade,
+
+b8d1dd6b-df9d-47b6-8fbd-5c6c71857218-5
+00:14:42.210 --> 00:14:47.480
+continuar vendendo banda larga, telefonia,
+TV, etcétera conteúdo, né? É, mas também.
+
+47661041-745e-49c6-aaf2-81a966e8403d-0
+00:14:48.400 --> 00:14:53.687
+É os novos produtos que ela lança,
+então aqui eu vou falar alguns números só
+
+47661041-745e-49c6-aaf2-81a966e8403d-1
+00:14:53.687 --> 00:14:58.563
+para trazer um 1° de grandeza, tá,
+mas só em número de vendas em 2024,
+
+47661041-745e-49c6-aaf2-81a966e8403d-2
+00:14:58.563 --> 00:15:03.233
+3 ponto, 4000000 de transações, né?
+É pra galera aí do técnico, né?
+
+47661041-745e-49c6-aaf2-81a966e8403d-3
+00:15:03.233 --> 00:15:08.589
+A gente tem mais de 2000 APIs de pé e
+elas somaram mais de 25 bilhões de hits
+
+47661041-745e-49c6-aaf2-81a966e8403d-4
+00:15:08.589 --> 00:15:11.817
+em 2024.
+Então a galera aí que imagina o appey
+
+47661041-745e-49c6-aaf2-81a966e8403d-5
+00:15:11.817 --> 00:15:15.250
+guetoy dessa,
+dessa arquitetura fritando ali, né?
+
+47661041-745e-49c6-aaf2-81a966e8403d-6
+00:15:15.250 --> 00:15:15.800
+É então.
+
+ee29c740-7b4b-4d54-b918-b49f033fd036-0
+00:15:16.560 --> 00:15:20.811
+Isso ao mesmo tempo que é que é do
+caramba, né? Tipo caramba,
+
+ee29c740-7b4b-4d54-b918-b49f033fd036-1
+00:15:20.811 --> 00:15:24.788
+muita oportunidade e tal.
+Também tem uma alguns impactos,
+
+ee29c740-7b4b-4d54-b918-b49f033fd036-2
+00:15:24.788 --> 00:15:29.931
+sobretudo o fato de crescer rápido,
+que nos leva às vezes alguns cenários.
+
+ee29c740-7b4b-4d54-b918-b49f033fd036-3
+00:15:29.931 --> 00:15:35.554
+E aqui eu entro um pouquinho no contexto
+do desafio e já vou falando um pouquinho
+
+ee29c740-7b4b-4d54-b918-b49f033fd036-4
+00:15:35.554 --> 00:15:40.011
+desses cenários que empresas como a nossa
+acabam passando assim,
+
+ee29c740-7b4b-4d54-b918-b49f033fd036-5
+00:15:40.011 --> 00:15:44.880
+mas já dando um spoiler um pouquinho
+assim, da da raiz do problema, é.
+
+5512afca-34e7-449f-95ad-21c0cc898e1e-0
+00:15:45.600 --> 00:15:48.502
+A gente tem o desafio de ter crescido
+rápido.
+
+5512afca-34e7-449f-95ad-21c0cc898e1e-1
+00:15:48.502 --> 00:15:53.171
+Crescer rápido significa muitas vezes
+divididas responsabilidades e essas
+
+5512afca-34e7-449f-95ad-21c0cc898e1e-2
+00:15:53.171 --> 00:15:58.471
+responsabilidades muitas vezes não ficam
+alinhadas. Ou seja, é há uma fragmentação.
+
+5512afca-34e7-449f-95ad-21c0cc898e1e-3
+00:15:58.471 --> 00:16:01.247
+De certa maneira, há um crescer rápido,
+né?
+
+5512afca-34e7-449f-95ad-21c0cc898e1e-4
+00:16:01.247 --> 00:16:06.294
+E aí em cima dessa fragmentação que vocês
+vão perceber hoje que o nosso desafio
+
+5512afca-34e7-449f-95ad-21c0cc898e1e-5
+00:16:06.294 --> 00:16:08.440
+está muito pautado, boa, obrigado.
+
+24cd35c9-3983-4edd-8427-16f5a327223b-0
+00:16:09.080 --> 00:16:14.040
+Tem um tem uma característica que não é
+exclusiva da claro,
+
+24cd35c9-3983-4edd-8427-16f5a327223b-1
+00:16:14.040 --> 00:16:19.084
+mas é de empresas que têm esses números e
+impacto, certo? É,
+
+24cd35c9-3983-4edd-8427-16f5a327223b-2
+00:16:19.084 --> 00:16:25.533
+as pessoas atuam em velocidades distintas,
+os times em velocidades distintas,
+
+24cd35c9-3983-4edd-8427-16f5a327223b-3
+00:16:25.533 --> 00:16:30.742
+a própria organização.
+É natural que desencontros aconteçam em
+
+24cd35c9-3983-4edd-8427-16f5a327223b-4
+00:16:30.742 --> 00:16:36.282
+desalinhamentos aconteçam em grande parte
+do trabalho corporativo.
+
+24cd35c9-3983-4edd-8427-16f5a327223b-5
+00:16:36.282 --> 00:16:38.680
+É voltar as aos alinhamentos.
+
+dbf7dfdb-88a1-4270-b1b6-78f69409c268-0
+00:16:38.920 --> 00:16:44.257
+É transformar o que precisa ser feito em
+prioridade, é perseguir essas prioridades.
+
+dbf7dfdb-88a1-4270-b1b6-78f69409c268-1
+00:16:44.257 --> 00:16:49.404
+Medi las e observá las quando elas chegam
+na mão do usuário final, certo? Então,
+
+dbf7dfdb-88a1-4270-b1b6-78f69409c268-2
+00:16:49.404 --> 00:16:54.488
+corroborando o que o Henrique trouxe,
+acho que o desafio que a gente vai propor
+
+dbf7dfdb-88a1-4270-b1b6-78f69409c268-3
+00:16:54.488 --> 00:16:57.601
+hoje tem um pouco a ver com,
+entre muitas aspas,
+
+dbf7dfdb-88a1-4270-b1b6-78f69409c268-4
+00:16:57.601 --> 00:17:01.160
+essa dor de crescimento, né?
+É a gente conseguir parar.
+
+04bc4465-4b84-4c9e-abe7-dc52316a96c6-0
+00:17:01.680 --> 00:17:05.351
+Voltar alguns passos,
+entender que foi mais rápido do que
+
+04bc4465-4b84-4c9e-abe7-dc52316a96c6-1
+00:17:05.351 --> 00:17:09.593
+poderia ou deveria ter sido e
+recalibrando a rota que na prática é
+
+04bc4465-4b84-4c9e-abe7-dc52316a96c6-2
+00:17:09.593 --> 00:17:14.088
+grande parte do dia a dia do Henrique é
+grande parte do meu dia a dia.
+
+04bc4465-4b84-4c9e-abe7-dc52316a96c6-3
+00:17:14.088 --> 00:17:18.139
+A gente tenta o tempo inteiro e
+equilibrando volta, reprioriza,
+
+04bc4465-4b84-4c9e-abe7-dc52316a96c6-4
+00:17:18.139 --> 00:17:21.178
+deixa claro,
+mede retorna impacto tem uma dança
+
+04bc4465-4b84-4c9e-abe7-dc52316a96c6-5
+00:17:21.178 --> 00:17:25.799
+corporativa, em última análise,
+que está exposta no contexto de desafio.
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-0
+00:17:26.760 --> 00:17:31.820
+E que vocês vão introjetar em cada é.
+É grupo de trabalho que está aqui, certo?
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-1
+00:17:31.820 --> 00:17:36.248
+Observando essa velocidade,
+os desalinhamentos e alinhamentos que são
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-2
+00:17:36.248 --> 00:17:39.285
+que se criam.
+E aí aqui é mais um retrato de um
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-3
+00:17:39.285 --> 00:17:43.713
+possível desafio que aparece.
+Essa eu acho que é um ponto positivo do
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-4
+00:17:43.713 --> 00:17:47.003
+desafio que a putz não é um desafio de
+telecom, tá?
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-5
+00:17:47.003 --> 00:17:51.494
+Vocês vão pensar numa coisa que com
+certeza é aplicável a negócios que
+
+6d2db62e-21c4-4234-8ad7-7d1198b8d403-6
+00:17:51.494 --> 00:17:55.479
+passaram por transformações digitais.
+Como a clara passou, né?
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-0
+00:17:55.880 --> 00:18:00.360
+Não nasceram 100% digitais, então, enfim,
+acabam tendo alguns desafios. É,
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-1
+00:18:00.360 --> 00:18:05.080
+vamos começar um pouquinho falando então
+das principais dores aqui do negócio.
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-2
+00:18:05.080 --> 00:18:09.620
+E aí eu vou falar uma coisa pra vocês que
+eu não falo para as consultorias,
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-3
+00:18:09.620 --> 00:18:14.400
+mas muito cuidado nesse momento de vocês,
+como nós, como clientes de vocês, né?
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-4
+00:18:14.400 --> 00:18:18.940
+É muito do que a gente vai trazer de dor.
+Pode ter viés, tá? Pode ter viés,
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-5
+00:18:18.940 --> 00:18:22.644
+pode estar contaminado,
+corporativamente pelo que eu e o Rafa
+
+202c96e4-5db3-4e6f-8a92-0d8f01d213a7-6
+00:18:22.644 --> 00:18:23.720
+vive no dia a dia.
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-0
+00:18:24.040 --> 00:18:28.001
+Então eu quero deixar essa provocação.
+Eu brinco quando eu falo isso pra
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-1
+00:18:28.001 --> 00:18:30.986
+consultoria,
+porque a consultoria deveria saber disso,
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-2
+00:18:30.986 --> 00:18:34.079
+mas pra vocês,
+eu quero que vocês o tempo todo faça essa
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-3
+00:18:34.079 --> 00:18:38.149
+reflexão assim, ó, provoca mesmo,
+será que a pergunta dele já não está com
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-4
+00:18:38.149 --> 00:18:42.328
+11? Resposta de expectativa então é,
+vai ser um exercício importante pra que
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-5
+00:18:42.328 --> 00:18:46.181
+as soluções que vocês tragam,
+elas sejam justamente o que vão criar de
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-6
+00:18:46.181 --> 00:18:48.840
+diferença.
+Uma coisa que acontece muito no mundo
+
+6202a21f-5a9f-4522-b368-b2ff175e21bb-7
+00:18:48.840 --> 00:18:50.360
+corporativo é a gente levar.
+
+ddf0f3e3-e405-4abf-8280-4dec23015078-0
+00:18:50.880 --> 00:18:54.617
+Muitas vezes a gente tem sim esse viés,
+não de propósito.
+
+ddf0f3e3-e405-4abf-8280-4dec23015078-1
+00:18:54.617 --> 00:18:59.064
+Estamos imersos nesse desafio mesmo é
+tentando pensar fora da caixa,
+
+ddf0f3e3-e405-4abf-8280-4dec23015078-2
+00:18:59.064 --> 00:19:03.833
+a gente tá aqui é e aí quando é devolvido
+para gente, parecem obviedades,
+
+ddf0f3e3-e405-4abf-8280-4dec23015078-3
+00:19:03.833 --> 00:19:09.053
+mas porque partilham dessa desse viés, né?
+Então, falando um pouquinho de dores,
+
+ddf0f3e3-e405-4abf-8280-4dec23015078-4
+00:19:09.053 --> 00:19:14.144
+primeira dor que aí eu acho que a gente
+acabou dando esse pequeno spoiler, né?
+
+ddf0f3e3-e405-4abf-8280-4dec23015078-5
+00:19:14.144 --> 00:19:18.720
+É a dor da fragmentação e falta de
+continuidade da experiência, então.
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-0
+00:19:19.320 --> 00:19:23.326
+O que que acontece na prática?
+Que a experiência do cliente ela vai se
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-1
+00:19:23.326 --> 00:19:25.809
+tornando inconsistente ao longo da
+jornada?
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-2
+00:19:25.809 --> 00:19:28.517
+Isso tem muito a ver com isso que o Rafa
+falou.
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-3
+00:19:28.517 --> 00:19:32.185
+A empresa cresce diferentes times com
+diferentes maturidades, é,
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-4
+00:19:32.185 --> 00:19:34.950
+e pro cliente é uma claro só,
+não são 25 claros.
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-5
+00:19:34.950 --> 00:19:38.900
+Então se ele passa por uma jornada que
+passa pelo site institucional,
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-6
+00:19:38.900 --> 00:19:42.963
+depois vai ali pro e Commerce,
+depois ele vai pro minha claro e sei lá,
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-7
+00:19:42.963 --> 00:19:46.574
+daqui a 2 meses ele vai entrar no Painel
+pra ver a fatura dele.
+
+0a4f1e6a-b1f0-4858-bc46-f2110e185d5e-8
+00:19:46.574 --> 00:19:47.759
+Pra Ele é tudo claro.
+
+0ac0265c-207f-4b56-b298-83552bb97289-0
+00:19:48.400 --> 00:19:52.652
+Por trás disso, às vezes tem 2345 times.
+E não é que esses times não estão
+
+0ac0265c-207f-4b56-b298-83552bb97289-1
+00:19:52.652 --> 00:19:56.224
+tentando fazer o seu melhor?
+Óbvio que tem sempre potencial de
+
+0ac0265c-207f-4b56-b298-83552bb97289-2
+00:19:56.224 --> 00:19:59.116
+melhorar,
+mas eu brinco que por melhor que a gente
+
+0ac0265c-207f-4b56-b298-83552bb97289-3
+00:19:59.116 --> 00:20:02.291
+tem de fazer,
+a gente diversas vezes cai no cenário dos
+
+0ac0265c-207f-4b56-b298-83552bb97289-4
+00:20:02.291 --> 00:20:05.580
+ótimos, diferentes.
+Então não é uma questão de qualidade,
+
+0ac0265c-207f-4b56-b298-83552bb97289-5
+00:20:05.580 --> 00:20:09.322
+é uma questão de integração. Então,
+às vezes os times ali tem 11,
+
+0ac0265c-207f-4b56-b298-83552bb97289-6
+00:20:09.322 --> 00:20:13.008
+pauta de design forte,
+um capítulo de design e a experiência vai
+
+0ac0265c-207f-4b56-b298-83552bb97289-7
+00:20:13.008 --> 00:20:16.239
+lá em cima, mas não fala com o Edson,
+então não adianta.
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-0
+00:20:17.240 --> 00:20:19.735
+É algumas implicações que essa dor nos
+traz.
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-1
+00:20:19.735 --> 00:20:23.230
+Então isso acabei falando aqui em
+consciência, na experiência,
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-2
+00:20:23.230 --> 00:20:26.280
+reflete muito o interface,
+que é a parte visual mesmo.
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-3
+00:20:26.280 --> 00:20:30.773
+É por onde o cliente se relaciona, né?
+Não só interface visual do ponto de vista
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-4
+00:20:30.773 --> 00:20:33.546
+de tela,
+mas interfaces conversacionais que tem a
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-5
+00:20:33.546 --> 00:20:37.706
+ver com o nosso desafio aqui hoje é
+repetição de informações entre canais.
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-6
+00:20:37.706 --> 00:20:41.422
+Então aquela coisa frustrante, né,
+de você estar ali numa jornada,
+
+7a00851d-1bee-4463-abfe-b9729d1dc049-7
+00:20:41.422 --> 00:20:45.360
+preenche um Monte de coisa,
+é redirecionado para um contexto seguinte.
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-0
+00:20:45.800 --> 00:20:48.798
+Pergunta tudo de novo,
+as coisas não estão conectadas,
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-1
+00:20:48.798 --> 00:20:52.888
+estão aumentando o esforço do nosso
+cliente e trazendo uma insegurança Pra
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-2
+00:20:52.888 --> 00:20:56.268
+Ele. Afinal de contas,
+se você tá conversando com uma claro e
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-3
+00:20:56.268 --> 00:20:59.431
+daqui a pouco tô impactado por uma outra,
+claro, pera aí,
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-4
+00:20:59.431 --> 00:21:03.084
+será que eu tô na claro mesmo?
+Será que eu não tô caindo no golpe?
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-5
+00:21:03.084 --> 00:21:06.137
+Será que esse site era claro? Ah,
+vou sair, quer saber?
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-6
+00:21:06.137 --> 00:21:09.627
+Melhor ligar pro call center,
+vou comprar pelo telefone depois.
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-7
+00:21:09.627 --> 00:21:13.389
+O segundo ponto também tá um pouquinho do
+que o Rafa falou, né Rafa?
+
+94238f0c-12e6-4e34-b346-28afcd8cde00-8
+00:21:13.389 --> 00:21:15.080
+Sobre as maturidades dos times.
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-0
+00:21:15.480 --> 00:21:19.200
+Teve gente que começou primeiro nas
+interfaces conversacionais,
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-1
+00:21:19.200 --> 00:21:23.444
+teve gente que começou depois.
+É muito natural que quem começou primeiro
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-2
+00:21:23.444 --> 00:21:27.398
+tem toda uma bagagem ali de entendimento,
+né? Só que não é só isso,
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-3
+00:21:27.398 --> 00:21:30.363
+tem uma bagagem também relacionada ao
+contexto. É,
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-4
+00:21:30.363 --> 00:21:34.491
+a gente tem hoje um cenário em que
+cliente às vezes recebe o seguinte,
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-5
+00:21:34.491 --> 00:21:37.862
+galera, ó, olá,
+esse é o WhatsApp oficial da claro 2 olá,
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-6
+00:21:37.862 --> 00:21:41.060
+esse é o WhatsApp oficial do e Commerce
+da claro. Olá,
+
+49aeb2f6-cfd4-42d2-a622-9327b7601dda-7
+00:21:41.060 --> 00:21:44.200
+esse é o WhatsApp oficial do do
+atendimento da claro.
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-0
+00:21:44.880 --> 00:21:48.207
+Ou seja, são 3 whatsapps,
+cada um com uma inteligência,
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-1
+00:21:48.207 --> 00:21:51.654
+cada uma com o foco. Ou seja,
+se você está no e Commerce,
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-2
+00:21:51.654 --> 00:21:55.636
+provavelmente você não vai conseguir
+tirar informações muito muito
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-3
+00:21:55.636 --> 00:21:58.548
+relacionadas AA ao atendimento, né?
+Por exemplo,
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-4
+00:21:58.548 --> 00:22:03.480
+fatura e isso vai trazer para o cliente
+uma incerteza de em qual canal eu resolvo.
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-5
+00:22:03.480 --> 00:22:06.332
+Então a gente acaba tendo baixa
+resolutividade.
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-6
+00:22:06.332 --> 00:22:09.007
+Se ele está com problema e não sabe o
+canal,
+
+aace716a-eb98-4c39-ad5f-96fb071975e0-7
+00:22:09.007 --> 00:22:13.879
+o que que acontece se ele entra naquele
+canal e não se resolve, transborda muito.
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-0
+00:22:14.040 --> 00:22:17.995
+Mesmo problema se eu não resolvo,
+eu vou ligar no canal tradicional,
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-1
+00:22:17.995 --> 00:22:21.835
+então eu vou ligando, acaba.
+Acaba gerando pra gente um aumento de
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-2
+00:22:21.835 --> 00:22:24.472
+ligações, por exemplo, no call center, né?
+É?
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-3
+00:22:24.472 --> 00:22:28.886
+E essa sensação do cliente de ficar
+dependendo de falar com a claro por tudo
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-4
+00:22:28.886 --> 00:22:32.096
+quanto é lado pra resolver um problema
+simples é. E aí,
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-5
+00:22:32.096 --> 00:22:36.395
+se a gente tem um problema aqui de
+fragmentação que já está refletindo pro
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-6
+00:22:36.395 --> 00:22:39.261
+cliente,
+imagina quando a gente fala um pouquinho
+
+f5b2a924-3eeb-4759-84d5-36d7d3b8f7d2-7
+00:22:39.261 --> 00:22:41.440
+de escalabilidade e manutenção, então?
+
+db84c5f6-0697-4516-8862-0327c1f8049c-0
+00:22:42.200 --> 00:22:46.735
+Esses times estão na paralela buscando
+soluções específicas dentro das suas
+
+db84c5f6-0697-4516-8862-0327c1f8049c-1
+00:22:46.735 --> 00:22:50.972
+maturidades e inteligências.
+Porque a gente tem aqui a área que vende,
+
+db84c5f6-0697-4516-8862-0327c1f8049c-2
+00:22:50.972 --> 00:22:54.612
+a área que atende,
+a área que gera conteúdo e quando a gente
+
+db84c5f6-0697-4516-8862-0327c1f8049c-3
+00:22:54.612 --> 00:22:58.669
+precisa de fato criar alguma integração,
+a gente acaba, na verdade,
+
+db84c5f6-0697-4516-8862-0327c1f8049c-4
+00:22:58.669 --> 00:23:02.548
+repetindo o trabalho.
+E eu vou trazer um exemplo real disso, né?
+
+db84c5f6-0697-4516-8862-0327c1f8049c-5
+00:23:02.548 --> 00:23:07.262
+Eu e o Rafa cuida da de uma ferramenta
+que a claro usa para fazer pesquisa com
+
+db84c5f6-0697-4516-8862-0327c1f8049c-6
+00:23:07.262 --> 00:23:07.799
+usuários.
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-0
+00:23:08.760 --> 00:23:13.743
+A gente fez um alto esforço no final do
+ano passado para divulgar essa ferramenta,
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-1
+00:23:13.743 --> 00:23:16.805
+porque ela tende a potencializar a voz do
+cliente.
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-2
+00:23:16.805 --> 00:23:20.408
+Eu recebi 3 contatos de 3 squads que
+cuidam de 3 whatsapps,
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-3
+00:23:20.408 --> 00:23:24.671
+ambos querendo usar a ferramenta.
+Se eles não tivessem falado comigo e
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-4
+00:23:24.671 --> 00:23:27.313
+fossem só lá seguir as documentações e
+tal,
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-5
+00:23:27.313 --> 00:23:31.335
+eles iam fazer 3 integrações idênticas de
+API com essa ferramenta,
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-6
+00:23:31.335 --> 00:23:35.899
+sendo que isso poderia ser um único
+software como dependência desses outros
+
+8773a2e2-3f57-43d5-b62c-889db2ec6b59-7
+00:23:35.899 --> 00:23:37.040
+softwares, percebe?
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-0
+00:23:37.600 --> 00:23:41.511
+Então é esse tipo de coisa pequena que
+esse aí, beleza, deu sorte,
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-1
+00:23:41.511 --> 00:23:44.723
+passou por mim,
+eu orientei nosso time aqui do meio do
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-2
+00:23:44.723 --> 00:23:47.409
+Rafa.
+A gente desenvolveu e forneceu pra eles
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-3
+00:23:47.409 --> 00:23:50.328
+um software consumível,
+mas imagina alinhamentos,
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-4
+00:23:50.328 --> 00:23:53.831
+imagina pormenores,
+coisas que não precisam necessariamente
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-5
+00:23:53.831 --> 00:23:57.743
+de outras áreas pra você acionar.
+Então isso é muito comum e acaba
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-6
+00:23:57.743 --> 00:24:02.356
+aumentando muito. AA nossa é manutenção,
+diminui o tempo que a gente aumenta o
+
+c90e2b54-d1c8-463b-85c1-864bceba07fb-7
+00:24:02.356 --> 00:24:04.400
+tempo pra colocar coisa na rua, né?
+
+ed838181-7d13-4fbe-b887-3bfcb3d99a74-0
+00:24:04.960 --> 00:24:09.048
+É,
+e obviamente a gente não consegue escalar
+
+ed838181-7d13-4fbe-b887-3bfcb3d99a74-1
+00:24:09.048 --> 00:24:15.588
+depois. Rafa fala aí, né? Para contribuir,
+é agora com esses 3 pilares.
+
+ed838181-7d13-4fbe-b887-3bfcb3d99a74-2
+00:24:15.588 --> 00:24:22.765
+Acho uma dica importante a gente entender
+por que a gente projeta, implementa,
+
+ed838181-7d13-4fbe-b887-3bfcb3d99a74-3
+00:24:22.765 --> 00:24:29.579
+debate, cria, constrói, retira, testa,
+experimenta as soluções que a gente
+
+ed838181-7d13-4fbe-b887-3bfcb3d99a74-4
+00:24:29.579 --> 00:24:30.760
+persegue, né?
+
+1387f72a-ef2c-4f8e-854d-889e4b672e36-0
+00:24:31.360 --> 00:24:37.121
+Elas impactam a vida das pessoas.
+Elas estão na mão do usuário final,
+
+1387f72a-ef2c-4f8e-854d-889e4b672e36-1
+00:24:37.121 --> 00:24:41.400
+seja uma corporação,
+seja um usuário pessoa física.
+
+1387f72a-ef2c-4f8e-854d-889e4b672e36-2
+00:24:41.400 --> 00:24:47.326
+Então uma pergunta que fica é,
+quais são os atributos que fazem com que
+
+1387f72a-ef2c-4f8e-854d-889e4b672e36-3
+00:24:47.326 --> 00:24:51.441
+o usuário sinta essa continuidade de
+experiência?
+
+1387f72a-ef2c-4f8e-854d-889e4b672e36-4
+00:24:51.441 --> 00:24:57.120
+O que que é importante para que essa
+experiência seja completamente?
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-0
+00:24:57.640 --> 00:25:02.386
+Transparente pro usuário independente do
+canal aonde ele escolheu se relacionar,
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-1
+00:25:02.386 --> 00:25:05.081
+certo?
+É claro que isso vai bater no terceiro
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-2
+00:25:05.081 --> 00:25:08.070
+Pilar de dificuldade de felabilidade e
+manutenção.
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-3
+00:25:08.070 --> 00:25:10.882
+É claro que isso bate em pilares de
+estratégia,
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-4
+00:25:10.882 --> 00:25:15.101
+que é um ponto que a gente vai querer
+muito ver ao longo desse desafio.
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-5
+00:25:15.101 --> 00:25:19.437
+E óbvio que canais específicos tendem a
+ter resultados melhores dentro de
+
+e12588ec-a07b-4d68-8773-a216ac0c47ef-6
+00:25:19.437 --> 00:25:21.840
+especializações específicas. Tá tudo bem?
+
+8eb307a0-f6b4-4d69-9f70-7899f37c30c6-0
+00:25:22.600 --> 00:25:28.852
+O empacotamento disso mais racional e
+estratégico é dado que o usuário se sente
+
+8eb307a0-f6b4-4d69-9f70-7899f37c30c6-1
+00:25:28.852 --> 00:25:34.947
+proprietário do relacionamento e da
+experiência que ele tem com aquela marca.
+
+8eb307a0-f6b4-4d69-9f70-7899f37c30c6-2
+00:25:34.947 --> 00:25:39.480
+Como é que eu deixo muito claro que canal
+serve para quê,
+
+8eb307a0-f6b4-4d69-9f70-7899f37c30c6-3
+00:25:39.480 --> 00:25:44.482
+durante quanto tempo e quando?
+Ao mesmo tempo que o processo de
+
+8eb307a0-f6b4-4d69-9f70-7899f37c30c6-4
+00:25:44.482 --> 00:25:49.640
+priorização leva para complexidade
+técnica, valor para o usuário.
+
+c051d7b6-c8d2-49a1-9888-4ceb92a72d07-0
+00:25:50.400 --> 00:25:54.874
+EE, valor para o negócio. Então,
+essa trinca aqui tem alguns critérios
+
+c051d7b6-c8d2-49a1-9888-4ceb92a72d07-1
+00:25:54.874 --> 00:26:00.042
+muito pragmáticos que a gente vai gostar
+de ver ao longo do processo, tá? Vai lá,
+
+c051d7b6-c8d2-49a1-9888-4ceb92a72d07-2
+00:26:00.042 --> 00:26:03.382
+Henrique, é,
+e esse é o diálogo que muitas vezes não
+
+c051d7b6-c8d2-49a1-9888-4ceb92a72d07-3
+00:26:03.382 --> 00:26:06.155
+vem, né, Rafa?
+Às vezes vem grandes ideias,
+
+c051d7b6-c8d2-49a1-9888-4ceb92a72d07-4
+00:26:06.155 --> 00:26:10.000
+mas não vem nenhum cheiro do de como a
+gente pode priorizar.
+
+95598ca5-b87d-4617-880e-787ce4e28107-0
+00:26:12.320 --> 00:26:15.705
+É bom, obviamente,
+que essas dores vão impactar cliente,
+
+95598ca5-b87d-4617-880e-787ce4e28107-1
+00:26:15.705 --> 00:26:20.338
+impactar cliente vai mexer com satisfação,
+vai ter muito mais detrator do que
+
+95598ca5-b87d-4617-880e-787ce4e28107-2
+00:26:20.338 --> 00:26:24.081
+promotor a claro. Ela vai ser recomendada.
+Aumento de esforço,
+
+95598ca5-b87d-4617-880e-787ce4e28107-3
+00:26:24.081 --> 00:26:28.714
+que é o indicador que a gente olha também,
+que é o CES. E aí, obviamente, né,
+
+95598ca5-b87d-4617-880e-787ce4e28107-4
+00:26:28.714 --> 00:26:32.337
+já consolidando essa conversa da
+percepção de várias claras,
+
+95598ca5-b87d-4617-880e-787ce4e28107-5
+00:26:32.337 --> 00:26:35.366
+que impacta diretamente a nossa
+credibilidade, né?
+
+95598ca5-b87d-4617-880e-787ce4e28107-6
+00:26:35.366 --> 00:26:39.465
+E do ponto de vista de negócio,
+a gente perde receita porque a gente
+
+95598ca5-b87d-4617-880e-787ce4e28107-7
+00:26:39.465 --> 00:26:39.999
+deixa de.
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-0
+00:26:40.840 --> 00:26:44.470
+De ter uma oferta melhor,
+a gente deixa de permitir que o cliente
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-1
+00:26:44.470 --> 00:26:47.221
+chegue na outra ponta.
+Quando está nessa jornada,
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-2
+00:26:47.221 --> 00:26:51.291
+às vezes ele está no canal de atendimento,
+mas não tem uma propensão ali.
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-3
+00:26:51.291 --> 00:26:53.712
+Alguma coisa que eu poderia auxiliá lo
+EEE,
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-4
+00:26:53.712 --> 00:26:56.132
+deixo de de de abraçar essa oportunidade
+é,
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-5
+00:26:56.132 --> 00:26:59.048
+e aí acho que é uma dor muito grande para
+o negócio.
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-6
+00:26:59.048 --> 00:27:01.908
+Quando a gente fala de escalabilidade e
+manutenção,
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-7
+00:27:01.908 --> 00:27:04.989
+é realmente essa questão do times to
+marketing, né? Pô,
+
+421de2c7-9427-4acc-a5df-e599d88e0c19-8
+00:27:04.989 --> 00:27:08.400
+se é claro que é usar essa base tão rica
+para criar soluções.
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-0
+00:27:08.760 --> 00:27:13.222
+A gente não quer demorar muito,
+é que a gente quer testar, a gente quer,
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-1
+00:27:13.222 --> 00:27:17.074
+sabe? Se tiver muita,
+se não tiver vergonha nenhuma de lançar,
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-2
+00:27:17.074 --> 00:27:20.803
+porque a gente demorou demais, né?
+Já viu essa frase? Então,
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-3
+00:27:20.803 --> 00:27:25.021
+quanto mais rápido a gente fizer,
+EEEE ver qual é que é, né, melhor.
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-4
+00:27:25.021 --> 00:27:29.545
+Mas a gente tem uma grande problemática
+interna que vai a burocracia, Ah,
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-5
+00:27:29.545 --> 00:27:32.663
+as coisas não saem e ainda agora um
+pouquinho, né?
+
+bf67a685-1cfb-45d2-9809-bf30a3bda19e-6
+00:27:32.663 --> 00:27:35.719
+Começando a convergir pros nossos
+objetivos aqui.
+
+250720c9-a152-42c8-a173-4b43a2277f70-0
+00:27:36.240 --> 00:27:40.974
+Então aqui eu vou, vou ser professoral,
+vou ler pra pra ficar claro EE vocês
+
+250720c9-a152-42c8-a173-4b43a2277f70-1
+00:27:40.974 --> 00:27:45.769
+também poderem tirar dúvidas assim.
+Então o desafio é criar uma estratégia de
+
+250720c9-a152-42c8-a173-4b43a2277f70-2
+00:27:45.769 --> 00:27:49.212
+convergência das diferentes interfaces
+conversacionais,
+
+250720c9-a152-42c8-a173-4b43a2277f70-3
+00:27:49.212 --> 00:27:53.270
+de modo a possibilitar que o cliente
+independente do canal, site,
+
+250720c9-a152-42c8-a173-4b43a2277f70-4
+00:27:53.270 --> 00:27:57.759
+app ou WhatsApp, né? É o assunto,
+como eu disse, tirar dúvidas, comprar,
+
+250720c9-a152-42c8-a173-4b43a2277f70-5
+00:27:57.759 --> 00:28:02.370
+tenha uma experiência unificada e possa
+se relacionar através de linguagem
+
+250720c9-a152-42c8-a173-4b43a2277f70-6
+00:28:02.370 --> 00:28:03.600
+natural com a claro.
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-0
+00:28:04.480 --> 00:28:08.784
+Tá, então esse é o nosso desafio.
+E aqui quando a gente fala site, app,
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-1
+00:28:08.784 --> 00:28:12.670
+WhatsApp, obviamente nesse recorte,
+nesse aspecto das interfaces
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-2
+00:28:12.670 --> 00:28:15.958
+conversacionais,
+não que as ideias de vocês não possam
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-3
+00:28:15.958 --> 00:28:19.963
+responder questões de integração que
+explodem essa essa bolha, né?
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-4
+00:28:19.963 --> 00:28:23.729
+Mas pra só pra dar um pouco dessa
+ilustrar um pouco pra vocês,
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-5
+00:28:23.729 --> 00:28:28.034
+e aí tem uma grande pergunta aqui,
+que é a pergunta central do desafio,
+
+6e3a6c47-10e3-4c0d-8601-4a4ee05e8766-6
+00:28:28.034 --> 00:28:31.920
+como é que a gente viabiliza?
+Porque isso é um ponto importante.
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-0
+00:28:32.160 --> 00:28:36.829
+Não é que a gente vê a fragmentação,
+acha muito ruim e junta tudo, não,
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-1
+00:28:36.829 --> 00:28:41.629
+isso não funciona muito cooperativo,
+ele vai precisar ter essa divisão de
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-2
+00:28:41.629 --> 00:28:45.974
+responsabilidade. Isso é Supernatural.
+Então a pergunta central é,
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-3
+00:28:45.974 --> 00:28:50.060
+como é que a gente viabiliza que essas
+diferentes iniciativas,
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-4
+00:28:50.060 --> 00:28:53.563
+elas contribuem entre si,
+de modo que na ponta final,
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-5
+00:28:53.563 --> 00:28:56.611
+para o cliente,
+a gente seja uma só interface,
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-6
+00:28:56.611 --> 00:29:01.086
+que é isso que importa, né?
+E aí pra gente garantir no final do dia,
+
+c4b421b4-90d4-4a60-bff5-cf27506f99cb-7
+00:29:01.086 --> 00:29:01.800
+integração.
+
+bb369164-678b-456e-9289-cf0569ada09a-0
+00:29:03.440 --> 00:29:07.424
+Fluidez, né? Então,
+integração muito pautada na questão do
+
+bb369164-678b-456e-9289-cf0569ada09a-1
+00:29:07.424 --> 00:29:10.801
+sistema.
+Fluidez aqui muito pautada na questão de
+
+bb369164-678b-456e-9289-cf0569ada09a-2
+00:29:10.801 --> 00:29:15.934
+experiência, de design e naturalidade.
+Tentando provocá Los um pouquinho em
+
+bb369164-678b-456e-9289-cf0569ada09a-3
+00:29:15.934 --> 00:29:21.337
+relação a pô, a gente tá na era da IA.
+Qual que é a interface de conversacional
+
+bb369164-678b-456e-9289-cf0569ada09a-4
+00:29:21.337 --> 00:29:24.511
+mais velha que existe? É uma boa conversa,
+né?
+
+bb369164-678b-456e-9289-cf0569ada09a-5
+00:29:24.511 --> 00:29:29.104
+Então talvez seja uma oportunidade a
+gente explorar essa interface,
+
+bb369164-678b-456e-9289-cf0569ada09a-6
+00:29:29.104 --> 00:29:30.320
+que é fundamental.
+
+d92a00de-d2ff-4976-91cd-770737c60960-0
+00:29:31.320 --> 00:29:36.558
+Fala aí, Rafa. É,
+apesar da explicação e condição aqui do
+
+d92a00de-d2ff-4976-91cd-770737c60960-1
+00:29:36.558 --> 00:29:41.256
+Henrique, brilhante,
+o desafio é muito difícil, tá?
+
+d92a00de-d2ff-4976-91cd-770737c60960-2
+00:29:41.256 --> 00:29:46.224
+Eu queria deixar claro aqui que a gente
+buscou trazer,
+
+d92a00de-d2ff-4976-91cd-770737c60960-3
+00:29:46.224 --> 00:29:50.740
+de fato um desafio à luz de um contexto
+da claro,
+
+d92a00de-d2ff-4976-91cd-770737c60960-4
+00:29:50.740 --> 00:29:56.160
+mas que é um desafio de mercado pra
+muitas outras empresas.
+
+b7b26436-d2a8-4500-ab1d-eb45390df1c0-0
+00:29:56.720 --> 00:30:00.182
+Aonde?
+Projetar uma experiência simples e
+
+b7b26436-d2a8-4500-ab1d-eb45390df1c0-1
+00:30:00.182 --> 00:30:03.891
+efetiva vem sendo cada vez mais difícil.
+Tá?
+
+b7b26436-d2a8-4500-ab1d-eb45390df1c0-2
+00:30:03.891 --> 00:30:10.403
+Então só a possibilidade de transformar
+tudo isso numa pergunta central mostra
+
+b7b26436-d2a8-4500-ab1d-eb45390df1c0-3
+00:30:10.403 --> 00:30:16.338
+uma habilidade muito grande, mas.
+Mas é realmente uma provocação assim,
+
+b7b26436-d2a8-4500-ab1d-eb45390df1c0-4
+00:30:16.338 --> 00:30:20.624
+cara, como?
+Como é que a gente transforma esse tipo
+
+b7b26436-d2a8-4500-ab1d-eb45390df1c0-5
+00:30:20.624 --> 00:30:26.559
+de relacionamento com o usuário
+completamente a ponto dele ser simples?
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-0
+00:30:27.080 --> 00:30:30.731
+Fluido e resolutivo, certo?
+Não é um desafio trivial,
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-1
+00:30:30.731 --> 00:30:34.788
+não é um desafio que só com EI,
+ou só com a tecnologia tal,
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-2
+00:30:34.788 --> 00:30:38.642
+ou só com o canal canal tal,
+a gente vai resolver. Isso.
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-3
+00:30:38.642 --> 00:30:42.294
+Precisa de fato de um debate um pouco
+mais elaborado,
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-4
+00:30:42.294 --> 00:30:47.162
+que conecta muitas divisões,
+daí os grupos de trabalho, daí os debates,
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-5
+00:30:47.162 --> 00:30:50.679
+daí o tempo que a gente tem pra explorar
+o desafio,
+
+6dc87390-6db5-424b-bb96-77871c40f7bb-6
+00:30:50.679 --> 00:30:55.480
+pra entregar uma coisa que pode mudar o
+jogo no contexto de vocês, tá?
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-0
+00:30:56.520 --> 00:31:02.310
+De uma maneira muito simples, efetiva,
+que é o grande desafio e que, na verdade,
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-1
+00:31:02.310 --> 00:31:08.030
+talvez seja o grande aprendizado para
+todos nós aqui, para as nossas carreiras,
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-2
+00:31:08.030 --> 00:31:11.318
+certo?
+Expectativas de uma grande corporação.
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-3
+00:31:11.318 --> 00:31:14.464
+Agora vocês?
+Cuidado com cuidado com o viés
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-4
+00:31:14.464 --> 00:31:18.753
+corporativo aqui, Hein,
+que é aquela parte da do exemplo da
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-5
+00:31:18.753 --> 00:31:22.399
+consultoria.
+Vai ficando mais forte ao longo que a
+
+ce0e2288-9060-43fb-926f-1d3701a36c09-6
+00:31:22.399 --> 00:31:25.760
+apresentação.
+Anda mais do que a gente espera.
+
+8e4e0d25-5f06-46ed-a5a5-56b5657896fd-0
+00:31:26.080 --> 00:31:32.232
+É da visão de vocês, disciplina e entrega.
+Assim, eu acho que o que o Rafa falou,
+
+8e4e0d25-5f06-46ed-a5a5-56b5657896fd-1
+00:31:32.232 --> 00:31:37.034
+ele ele traduz muito mais a essência do
+porque a gente tá aqui.
+
+8e4e0d25-5f06-46ed-a5a5-56b5657896fd-2
+00:31:37.034 --> 00:31:43.036
+Mas AA provocação aqui agora é ser, pô,
+o que que uma grande empresa pediria se
+
+8e4e0d25-5f06-46ed-a5a5-56b5657896fd-3
+00:31:43.036 --> 00:31:48.513
+eu fosse um do outro lado ali?
+111 parceira. Então é um pouquinho dessa,
+
+8e4e0d25-5f06-46ed-a5a5-56b5657896fd-4
+00:31:48.513 --> 00:31:52.640
+dessa provocação. Então,
+viabilidade de implementação.
+
+61c62d6d-a6d7-417c-a7a1-02f6f98be893-0
+00:31:52.960 --> 00:31:57.516
+É tecnicamente viável, muito projeto aqui,
+cara, nossa, nem começamos,
+
+61c62d6d-a6d7-417c-a7a1-02f6f98be893-1
+00:31:57.516 --> 00:32:02.649
+AAAAA pensar diferente já começa a puta,
+é inviável, não sei o que, tecnologia,
+
+61c62d6d-a6d7-417c-a7a1-02f6f98be893-2
+00:32:02.649 --> 00:32:07.077
+arquitetura, sistema, não sei o que.
+Então qual que é a viabilidade,
+
+61c62d6d-a6d7-417c-a7a1-02f6f98be893-3
+00:32:07.077 --> 00:32:11.697
+é priorização de investimentos,
+onde que a gente investe primeiro e que
+
+61c62d6d-a6d7-417c-a7a1-02f6f98be893-4
+00:32:11.697 --> 00:32:15.933
+tipo de iniciativa vai me trazer 11,
+valor maior, mais rápido. É,
+
+61c62d6d-a6d7-417c-a7a1-02f6f98be893-5
+00:32:15.933 --> 00:32:20.040
+tem bala de prata, não tem bala de prata,
+qual que é o caminho?
+
+3298332c-4791-481d-bd59-4cbeafe8ab2e-0
+00:32:20.560 --> 00:32:24.809
+Estratégia de implementação então,
+como a gente já falou aqui, não,
+
+3298332c-4791-481d-bd59-4cbeafe8ab2e-1
+00:32:24.809 --> 00:32:28.496
+não é só um insight,
+mas qual caminho que eu percorro, né?
+
+3298332c-4791-481d-bd59-4cbeafe8ab2e-2
+00:32:28.496 --> 00:32:31.558
+Tem uma Bandeira lá no alto da Montanha,
+tá bom,
+
+3298332c-4791-481d-bd59-4cbeafe8ab2e-3
+00:32:31.558 --> 00:32:36.620
+mas tem uma estrada aqui pra onde que eu
+passo é o que que eu tenho que desviar?
+
+3298332c-4791-481d-bd59-4cbeafe8ab2e-4
+00:32:36.620 --> 00:32:41.182
+Quais são os cuidados ao longo desse
+caminho? Pra que eu não, eu não me,
+
+3298332c-4791-481d-bd59-4cbeafe8ab2e-5
+00:32:41.182 --> 00:32:45.119
+eu não me perca sabe aquela ideia de sair
+do propósito? Então.
+
+80d4ed6c-7bed-4243-a6d1-e3d71634835d-0
+00:32:46.640 --> 00:32:49.743
+E aí aqui tem 11 pergunta,
+que é que eu coloquei,
+
+80d4ed6c-7bed-4243-a6d1-e3d71634835d-1
+00:32:49.743 --> 00:32:54.149
+que é a questão incremental, né?
+Que é justamente essa ideia de não se
+
+80d4ed6c-7bed-4243-a6d1-e3d71634835d-2
+00:32:54.149 --> 00:32:58.680
+perder, que é aquela analogia, né?
+A gente pode fazer um grande projeto,
+
+80d4ed6c-7bed-4243-a6d1-e3d71634835d-3
+00:32:58.680 --> 00:33:02.901
+mirar no alvo e disparar.
+Só que o alvo é de longo prazo. Percebam,
+
+80d4ed6c-7bed-4243-a6d1-e3d71634835d-4
+00:33:02.901 --> 00:33:07.804
+a gente mira aqui, ó, daqui a 5 anos,
+quando a gente tá chegando na posição do
+
+80d4ed6c-7bed-4243-a6d1-e3d71634835d-5
+00:33:07.804 --> 00:33:11.280
+alvo, o alvo já mudou de lugar.
+Isso é muito comum, né?
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-0
+00:33:11.800 --> 00:33:16.535
+Por isso que a gente está falando aqui em
+incremental, uma analogia e agilidade,
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-1
+00:33:16.535 --> 00:33:19.692
+mas de maneira que como é que eu toco
+esse dia a dia,
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-2
+00:33:19.692 --> 00:33:23.141
+vou vou adaptando para que mesmo que o
+alvo mude de lugar,
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-3
+00:33:23.141 --> 00:33:27.350
+eu consiga alcançá lo lá na frente.
+E o retorno do investimento, então,
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-4
+00:33:27.350 --> 00:33:30.975
+qual que é o Roy esperado?
+Como é que a gente mede o sucesso?
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-5
+00:33:30.975 --> 00:33:34.424
+É possível medir,
+é possível estimar o impacto financeiro,
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-6
+00:33:34.424 --> 00:33:38.341
+que métrica que a gente usa para poder
+acompanhar e cobrar. Então,
+
+ff909d1a-cfd1-4604-82cf-7656d7a68c6c-7
+00:33:38.341 --> 00:33:41.440
+no final do dia,
+queremos soluções práticas viáveis.
+
+5410f317-0a1c-4370-9137-7de72750a3f0-0
+00:33:41.840 --> 00:33:46.778
+Que demonstrem valor de negócio pra claro
+e o mais importante,
+
+5410f317-0a1c-4370-9137-7de72750a3f0-1
+00:33:46.778 --> 00:33:51.952
+pros clientes da claro.
+E muitas vezes o negócio acha que atender
+
+5410f317-0a1c-4370-9137-7de72750a3f0-2
+00:33:51.952 --> 00:33:57.674
+o negócio é suficiente? EE às vezes,
+quando a gente coloca o objetivo na
+
+5410f317-0a1c-4370-9137-7de72750a3f0-3
+00:33:57.674 --> 00:34:01.672
+própria meta do negócio,
+as coisas dão bem errado.
+
+5410f317-0a1c-4370-9137-7de72750a3f0-4
+00:34:01.672 --> 00:34:08.336
+Vocês já ouviram a história do do booking,
+que é aquele aquela plataforma de reserva
+
+5410f317-0a1c-4370-9137-7de72750a3f0-5
+00:34:08.336 --> 00:34:09.119
+de hotéis?
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-0
+00:34:10.720 --> 00:34:15.029
+Basicamente, em certo momento,
+o grande objetivo de negócio e virou o
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-1
+00:34:15.029 --> 00:34:19.215
+maior indicador que é um risco.
+Quando o seu maior objetivo é o seu
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-2
+00:34:19.215 --> 00:34:22.724
+próprio indicador,
+você tem um risco porque você fica um
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-3
+00:34:22.724 --> 00:34:26.479
+pouco cego. Percebam,
+em determinado momento a booking tinha
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-4
+00:34:26.479 --> 00:34:31.034
+como objetivo o indicador deles de
+reservar mais quartos e aí que que ela
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-5
+00:34:31.034 --> 00:34:35.897
+fez colocou todas as estratégias da
+booking pra facilitar a reserva de quarto.
+
+f9ff0c98-ce96-4457-814e-fb3c3a29cac3-6
+00:34:35.897 --> 00:34:38.360
+Sabe o que aconteceu? Os casais casavam.
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-0
+00:34:38.880 --> 00:34:41.351
+Escolheu 3 hotéis diferentes pela lua de
+mel,
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-1
+00:34:41.351 --> 00:34:45.755
+estava tão fácil de reservar pela booking
+que reservava 3 chegou uma semana antes
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-2
+00:34:45.755 --> 00:34:48.495
+da da data,
+IA lá e pum cancelava 2 o que que você
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-3
+00:34:48.495 --> 00:34:52.041
+acha que o dono da pousada sentia em
+relação a isso? Se preparou,
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-4
+00:34:52.041 --> 00:34:55.693
+deixou de vender e aí a booking esquece
+do principal parceiro dele,
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-5
+00:34:55.693 --> 00:34:58.594
+que é a pousada.
+Então tô dando um exemplo pra vocês,
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-6
+00:34:58.594 --> 00:35:02.516
+porque quando o objetivo é o próprio
+indicador, a gente tem um problema.
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-7
+00:35:02.516 --> 00:35:05.685
+Por isso que a minha provocação aqui é o
+valor do negócio,
+
+d5b4d5a1-77bc-48b1-a163-b2ee4e5ac9c9-8
+00:35:05.685 --> 00:35:08.639
+mas sobretudo pro cliente,
+porque o valor pro cliente?
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-0
+00:35:09.040 --> 00:35:13.637
+Não é necessariamente um indicador que
+vai levar o negócio da claro que vai
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-1
+00:35:13.637 --> 00:35:16.662
+virar o Ebit da pro acionista lá da
+América nova.
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-2
+00:35:16.662 --> 00:35:19.989
+E aí algumas tecnologias esperadas,
+mas não limitadas,
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-3
+00:35:19.989 --> 00:35:22.892
+é só pra explorar um pouquinho.
+Mas obviamente,
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-4
+00:35:22.892 --> 00:35:26.522
+ciência de dados não dá pra falar disso
+sem falar de dados.
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-5
+00:35:26.522 --> 00:35:30.393
+E a design CX não só puxando as nossas
+sardinha aqui, né? Rafa?
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-6
+00:35:30.393 --> 00:35:33.236
+Design CX produto,
+mas é porque é fundamental,
+
+b50a247a-89a2-4e3c-8a93-4bf7863ad9fb-7
+00:35:33.236 --> 00:35:36.080
+é a questão da empatia,
+a questão da inclusão.
+
+f87e524a-f2e2-43d1-8717-fbd779b05ad8-0
+00:35:37.160 --> 00:35:41.789
+Arquitetura e integração, parte técnica,
+que eu sei que vocês têm muito a
+
+f87e524a-f2e2-43d1-8717-fbd779b05ad8-1
+00:35:41.789 --> 00:35:45.543
+contribuir também.
+E aí uma visão que toda empresa precisa,
+
+f87e524a-f2e2-43d1-8717-fbd779b05ad8-2
+00:35:45.543 --> 00:35:49.797
+porque é, é fundamental.
+Como é que a gente trabalha isso no curto,
+
+f87e524a-f2e2-43d1-8717-fbd779b05ad8-3
+00:35:49.797 --> 00:35:54.302
+no médio e no longo prazo, né?
+São muitos pedidos, muitas expectativas.
+
+f87e524a-f2e2-43d1-8717-fbd779b05ad8-4
+00:35:54.302 --> 00:35:56.680
+Fala aí, Rafa, a gente é exigente, né?
+
+d76cfd29-4b51-4f16-9b89-47aac02c04ea-0
+00:35:58.400 --> 00:36:04.560
+É complementando aqui o que o Henrique
+trouxe essa essa forma de aprendizagem,
+
+d76cfd29-4b51-4f16-9b89-47aac02c04ea-1
+00:36:04.560 --> 00:36:10.409
+né, de CBL, né, com base num desafio,
+ela dá esse espaço assim da da gente
+
+d76cfd29-4b51-4f16-9b89-47aac02c04ea-2
+00:36:10.409 --> 00:36:16.023
+olhar estrategicamente pro longo prazo,
+mas garantir que o curto prazo,
+
+d76cfd29-4b51-4f16-9b89-47aac02c04ea-3
+00:36:16.023 --> 00:36:21.560
+a partir da ótica do consumidor,
+do negócio e da complexidade técnica.
+
+d76cfd29-4b51-4f16-9b89-47aac02c04ea-4
+00:36:21.560 --> 00:36:23.120
+Tão preenchidos, né?
+
+395afcd2-2e94-4bbf-a012-c774b83df27a-0
+00:36:23.640 --> 00:36:30.389
+Então é natural que como expectativa aqui
+do desafio ao longo do tempo a gente seja
+
+395afcd2-2e94-4bbf-a012-c774b83df27a-1
+00:36:30.389 --> 00:36:35.852
+capaz de sim, explorar hipóteses,
+explorar como hipóteses podem ser
+
+395afcd2-2e94-4bbf-a012-c774b83df27a-2
+00:36:35.852 --> 00:36:40.834
+validadas, escaladas,
+mas também tem uma visão de longo prazo
+
+395afcd2-2e94-4bbf-a012-c774b83df27a-3
+00:36:40.834 --> 00:36:46.860
+muito bem estabelecida e que seja
+possível de ser compartilhada de maneira
+
+395afcd2-2e94-4bbf-a012-c774b83df27a-4
+00:36:46.860 --> 00:36:51.440
+simples, efetiva também, certo?
+É nota que no dia a dia.
+
+ccca5161-e6fa-4f77-8f63-51b6abce67b3-0
+00:36:51.720 --> 00:36:55.071
+EEE.
+Muitos de vocês aqui possivelmente já tem
+
+ccca5161-e6fa-4f77-8f63-51b6abce67b3-1
+00:36:55.071 --> 00:36:58.780
+essa vivência.
+A gente transita de diálogos que são
+
+ccca5161-e6fa-4f77-8f63-51b6abce67b3-2
+00:36:58.780 --> 00:37:04.271
+absolutamente objetivos e diretos,
+onde a gente tem 5 minutos para passar um
+
+ccca5161-e6fa-4f77-8f63-51b6abce67b3-3
+00:37:04.271 --> 00:37:08.122
+alinhamento,
+para fazer boas perguntas e para seguir.
+
+ccca5161-e6fa-4f77-8f63-51b6abce67b3-4
+00:37:08.122 --> 00:37:12.829
+Mas a gente também tem 2 horas para
+explorar possíveis hipóteses,
+
+ccca5161-e6fa-4f77-8f63-51b6abce67b3-5
+00:37:12.829 --> 00:37:16.680
+oportunidades,
+então a gente pode transitar um pouco.
+
+6f1bcc85-7961-4ce0-9456-374b0d44f098-0
+00:37:17.280 --> 00:37:22.509
+Curto, médio e longo prazo.
+Mas ser capaz de contar essa história
+
+6f1bcc85-7961-4ce0-9456-374b0d44f098-1
+00:37:22.509 --> 00:37:27.660
+toda, né? Qual o desafio?
+O problema que eu tô querendo resolver
+
+6f1bcc85-7961-4ce0-9456-374b0d44f098-2
+00:37:27.660 --> 00:37:32.969
+pra quem passando pelo como de uma
+maneira bem direta e executiva,
+
+6f1bcc85-7961-4ce0-9456-374b0d44f098-3
+00:37:32.969 --> 00:37:38.833
+também tá exatamente e pessoal seguindo
+aqui nosso cronograma, bonitinho,
+
+6f1bcc85-7961-4ce0-9456-374b0d44f098-4
+00:37:38.833 --> 00:37:43.587
+nossos 30 minutos.
+Agora a gente gostaria de ouvir de vocês
+
+6f1bcc85-7961-4ce0-9456-374b0d44f098-5
+00:37:43.587 --> 00:37:46.440
+aí, dúvidas, conversar um pouquinho.
+
+27f67bc8-a956-4a39-954a-3bc1ec6370d4-0
+00:37:47.760 --> 00:37:54.049
+Deixa eu tirar o compartilhamento.
+Já tem uma pergunta aí, Henrique,
+
+27f67bc8-a956-4a39-954a-3bc1ec6370d4-1
+00:37:54.049 --> 00:38:00.976
+eu acho que você deve estar observando no
+chat, né? Da Cíntia. Boa pessoal.
+
+27f67bc8-a956-4a39-954a-3bc1ec6370d4-2
+00:38:00.976 --> 00:38:05.624
+Atualmente,
+quais são os canais de comunicação com
+
+27f67bc8-a956-4a39-954a-3bc1ec6370d4-3
+00:38:05.624 --> 00:38:10.455
+cliente? Claro,
+mapeei alguns e gostaria de saber se
+
+27f67bc8-a956-4a39-954a-3bc1ec6370d4-4
+00:38:10.455 --> 00:38:11.639
+faltou algum.
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-0
+00:38:12.440 --> 00:38:16.913
+É, Ah, só 11 coisa importante para vocês.
+A gente vai responder evidentemente as
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-1
+00:38:16.913 --> 00:38:19.619
+dúvidas.
+Tudo que a gente perceber que tem 1° de
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-2
+00:38:19.619 --> 00:38:22.601
+gente se aprofundar dentro de casa e
+trazer de volta,
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-3
+00:38:22.601 --> 00:38:25.583
+a gente manda sincrondamente para os
+professores, tá?
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-4
+00:38:25.583 --> 00:38:28.510
+Então é Na Na outra turma a gente fez a
+mesma coisa,
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-5
+00:38:28.510 --> 00:38:32.817
+eu mandei o material à parte e tal.
+Então só para garantir que a gente não só
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-6
+00:38:32.817 --> 00:38:36.296
+quer responder aqui,
+mas também quer garantir que vocês tenham
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-7
+00:38:36.296 --> 00:38:39.941
+AA informação certinha, então aqui ó,
+WhatsApp, aplicativo, site,
+
+b28c50b4-f71b-4ea0-8ff3-d53ad459f183-8
+00:38:39.941 --> 00:38:42.040
+udas de atendimento telefônico, então.
+
+94d0e9cf-a77d-4596-b04e-9da58c65ee15-0
+00:38:42.600 --> 00:38:47.971
+É hoje a clara ela tem,
+eu tenho aqui 11 imagem que eu acho que
+
+94d0e9cf-a77d-4596-b04e-9da58c65ee15-1
+00:38:47.971 --> 00:38:54.854
+pode nos ajudar a responder isso bem que
+eu li agora para te responder sem deixar
+
+94d0e9cf-a77d-4596-b04e-9da58c65ee15-2
+00:38:54.854 --> 00:39:00.729
+nada de lado. Vamos lá. A gente tem app?
+A gente tem é dentro do app,
+
+94d0e9cf-a77d-4596-b04e-9da58c65ee15-3
+00:39:00.729 --> 00:39:06.772
+a gente tem lá o minha clara,
+aí no minha clara tem alguns contextos lá
+
+94d0e9cf-a77d-4596-b04e-9da58c65ee15-4
+00:39:06.772 --> 00:39:07.359
+dentro.
+
+3e78039a-0090-4193-beef-0f492551f6cc-0
+00:39:07.640 --> 00:39:11.674
+A gente tem os nossos sites,
+a gente tem sim o call center,
+
+3e78039a-0090-4193-beef-0f492551f6cc-1
+00:39:11.674 --> 00:39:15.843
+a gente tem WhatsApp,
+a gente tem alguns chatbots integrados,
+
+3e78039a-0090-4193-beef-0f492551f6cc-2
+00:39:15.843 --> 00:39:19.744
+as experiências web,
+a gente tem totem que tá lá na loja,
+
+3e78039a-0090-4193-beef-0f492551f6cc-3
+00:39:19.744 --> 00:39:24.383
+SMSRCS dialmay, app OSSD,
+então esse material eu vou mandar, tá bom,
+
+3e78039a-0090-4193-beef-0f492551f6cc-4
+00:39:24.383 --> 00:39:28.822
+vocês não teriam que ficar. AI, meu Deus.
+Sabe a aula de cálculo,
+
+3e78039a-0090-4193-beef-0f492551f6cc-5
+00:39:28.822 --> 00:39:34.000
+você abaixou a cabeça, quando volta,
+a lousa tá cheia de de derivada, né? É?
+
+f247fc5e-1492-4b0d-a667-bdcc1b77ecb4-0
+00:39:34.480 --> 00:39:39.662
+E aí dentro desses canais é Cíntia,
+tem uma distribuição de quais que tem
+
+f247fc5e-1492-4b0d-a667-bdcc1b77ecb4-1
+00:39:39.662 --> 00:39:45.614
+maior presença nesse atendimento e é esse
+material que eu vou mandar para vocês, tá,
+
+f247fc5e-1492-4b0d-a667-bdcc1b77ecb4-2
+00:39:45.614 --> 00:39:49.956
+Rafa? Quer falar, senão eu vou para outra,
+quero rapidamente.
+
+f247fc5e-1492-4b0d-a667-bdcc1b77ecb4-3
+00:39:49.956 --> 00:39:54.577
+É importante o que Henrique vai
+compartilhar, mas ao mesmo tempo,
+
+f247fc5e-1492-4b0d-a667-bdcc1b77ecb4-4
+00:39:54.577 --> 00:39:59.760
+irrelevante no sentido de visão e
+estratégia desse posicionamento, certo?
+
+5a8fc95b-5269-488a-a103-6fd97ab5114d-0
+00:40:00.840 --> 00:40:06.564
+O que significa se comunicar de maneira
+simples e efetiva com o usuário,
+
+5a8fc95b-5269-488a-a103-6fd97ab5114d-1
+00:40:06.564 --> 00:40:11.661
+considerando todo um conjunto de
+interfaces conversacionais, tá?
+
+5a8fc95b-5269-488a-a103-6fd97ab5114d-2
+00:40:11.661 --> 00:40:16.522
+É importante ter algum ponto de partida,
+mas na prática, sim,
+
+5a8fc95b-5269-488a-a103-6fd97ab5114d-3
+00:40:16.522 --> 00:40:22.404
+a estratégia vem além disso, certo?
+Aí tem uma dúvida aqui que eu acho que
+
+5a8fc95b-5269-488a-a103-6fd97ab5114d-4
+00:40:22.404 --> 00:40:26.560
+essa é o Rafael é um,
+é um bom pra criar provocação.
+
+48a8ca04-d179-4371-93c2-466b46d8eb6f-0
+00:40:27.320 --> 00:40:31.917
+Outra dúvida,
+vocês conseguem me citar os principais
+
+48a8ca04-d179-4371-93c2-466b46d8eb6f-1
+00:40:31.917 --> 00:40:36.775
+serviços da claro que desafio engloba?
+Esse é um ponto,
+
+48a8ca04-d179-4371-93c2-466b46d8eb6f-2
+00:40:36.775 --> 00:40:42.327
+mas o que me chamou atenção?
+Qual a faixa etária média do nosso
+
+48a8ca04-d179-4371-93c2-466b46d8eb6f-3
+00:40:42.327 --> 00:40:47.792
+usuário? É, mais uma vez, 11.
+São perfis multiplosidades muito
+
+48a8ca04-d179-4371-93c2-466b46d8eb6f-4
+00:40:47.792 --> 00:40:54.559
+distintas e graus de maturidade com
+relacionamento digital também diferentes,
+
+48a8ca04-d179-4371-93c2-466b46d8eb6f-5
+00:40:54.559 --> 00:40:55.600
+né? Então é.
+
+e82c1a67-8dfe-40b1-a221-8d8480f23367-0
+00:40:57.280 --> 00:41:01.816
+Se a gente for olhar para os principais
+serviços da claro,
+
+e82c1a67-8dfe-40b1-a221-8d8480f23367-1
+00:41:01.816 --> 00:41:06.813
+a gente tá falando de pilares de
+entretenimento com TV e música.
+
+e82c1a67-8dfe-40b1-a221-8d8480f23367-2
+00:41:06.813 --> 00:41:11.964
+A gente tá falando de pilares de
+atendimento, seja para aquisição,
+
+e82c1a67-8dfe-40b1-a221-8d8480f23367-3
+00:41:11.964 --> 00:41:17.192
+seja para tirar dúvidas sobre esse
+próprio Pilar de entretenimento,
+
+e82c1a67-8dfe-40b1-a221-8d8480f23367-4
+00:41:17.192 --> 00:41:23.650
+seja para resolver problemas ali no que a
+gente chama de que tem todo um Pilar de e
+
+e82c1a67-8dfe-40b1-a221-8d8480f23367-5
+00:41:23.650 --> 00:41:25.880
+Commerce típico, marketplace.
+
+2b11e965-1742-4511-b740-23b3c23d408a-0
+00:41:28.440 --> 00:41:33.609
+Mas se você olhar para o espectro do
+portfólio de produtos digitais,
+
+2b11e965-1742-4511-b740-23b3c23d408a-1
+00:41:33.609 --> 00:41:39.603
+você tem basicamente pilares de aquisição,
+engajamento e retenção, certo? E aí,
+
+2b11e965-1742-4511-b740-23b3c23d408a-2
+00:41:39.603 --> 00:41:44.173
+quando a gente olha para o volume de
+usuários e seus perfis,
+
+2b11e965-1742-4511-b740-23b3c23d408a-3
+00:41:44.173 --> 00:41:50.167
+a gente tá falando desde urleadoptors
+pessoas digitalizadas e que nunca pegaram
+
+2b11e965-1742-4511-b740-23b3c23d408a-4
+00:41:50.167 --> 00:41:52.639
+telefone para ligar para ninguém.
+
+b40733e2-abcf-4301-bc4a-902ee7db50e6-0
+00:41:53.920 --> 00:41:59.133
+Quanto uma geração que não está
+acostumada a transitar em interfaces
+
+b40733e2-abcf-4301-bc4a-902ee7db50e6-1
+00:41:59.133 --> 00:42:04.951
+conversacionais típicas de produtos
+digitais, é mais complexo do que parece,
+
+b40733e2-abcf-4301-bc4a-902ee7db50e6-2
+00:42:04.951 --> 00:42:09.106
+certo? Por isso é um desafio, né?
+Não necessariamente.
+
+b40733e2-abcf-4301-bc4a-902ee7db50e6-3
+00:42:09.106 --> 00:42:14.622
+Tudo vai ser resolvido por uma
+convergência tradicional no canal digital
+
+b40733e2-abcf-4301-bc4a-902ee7db50e6-4
+00:42:14.622 --> 00:42:18.928
+pra todo o público.
+A gente tem que pensar um pouco além
+
+b40733e2-abcf-4301-bc4a-902ee7db50e6-5
+00:42:18.928 --> 00:42:20.440
+dessa narrativa, tá?
+
+2d56e8c1-c5f9-4d2b-be46-e9e14501bbe9-0
+00:42:24.240 --> 00:42:30.734
+Quer que eu responda? A última? Tá,
+a proposta aqui, pessoal, não é,
+
+2d56e8c1-c5f9-4d2b-be46-e9e14501bbe9-1
+00:42:30.734 --> 00:42:38.076
+é criar soluções que são levadas para o
+contexto da corporação. Tá? Não, não.
+
+2d56e8c1-c5f9-4d2b-be46-e9e14501bbe9-2
+00:42:38.076 --> 00:42:45.889
+Não parece fazer sentido compartilhar ou
+ou abrir acesso, porque não é essa ideia.
+
+2d56e8c1-c5f9-4d2b-be46-e9e14501bbe9-3
+00:42:45.889 --> 00:42:49.560
+A ideia é na no processo de construção.
+
+45e18c33-35a7-4965-81b2-035cd4d99844-0
+00:42:50.360 --> 00:42:53.385
+No debate,
+lógico que vai chegar em propor
+
+45e18c33-35a7-4965-81b2-035cd4d99844-1
+00:42:53.385 --> 00:42:57.044
+estratégias.
+Pode ser que isso apareça lá na frente
+
+45e18c33-35a7-4965-81b2-035cd4d99844-2
+00:42:57.044 --> 00:43:02.673
+com uma possível solução em cima de uma
+hipótese que tem que ser validada muito
+
+45e18c33-35a7-4965-81b2-035cd4d99844-3
+00:43:02.673 --> 00:43:07.669
+antes de se pensar em soluções
+tecnológicas que passam por integrações
+
+45e18c33-35a7-4965-81b2-035cd4d99844-4
+00:43:07.669 --> 00:43:13.298
+ou coisas do gênero, certo? Então não,
+não vamos compartilhar, porque, de fato,
+
+45e18c33-35a7-4965-81b2-035cd4d99844-5
+00:43:13.298 --> 00:43:18.928
+pra esse desafio não faz nem sentido,
+é isso. E numa linha de fora para dentro,
+
+45e18c33-35a7-4965-81b2-035cd4d99844-6
+00:43:18.928 --> 00:43:19.280
+Luiz.
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-0
+00:43:19.480 --> 00:43:22.609
+Talvez a gente dá uma API com um dado
+nosso, olha para fora,
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-1
+00:43:22.609 --> 00:43:26.663
+tenta pegar essas perguntas do Rafa para
+entender qual que é o público que usa
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-2
+00:43:26.663 --> 00:43:29.228
+esse tipo de interface,
+ou qual que é Oo que que,
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-3
+00:43:29.228 --> 00:43:32.255
+o que que falta para esse público confiar
+ou o que. Enfim,
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-4
+00:43:32.255 --> 00:43:34.770
+se eu começar a dar ideia aqui,
+eu vou enviesar.
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-5
+00:43:34.770 --> 00:43:38.310
+Mas é refletir um pouco de fora para
+dentro, tentar entender o todo.
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-6
+00:43:38.310 --> 00:43:41.645
+E aí esse é o trabalho que às vezes a
+gente faz de entende todo.
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-7
+00:43:41.645 --> 00:43:45.801
+Depois a gente olha para dentro e vê se
+faz sentido com os problemas que a gente
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-8
+00:43:45.801 --> 00:43:48.366
+conhece,
+porque vai ser uma das maneiras da gente
+
+de58ed3c-2dcd-476a-ad09-db9f17e9d416-9
+00:43:48.366 --> 00:43:48.879
+priorizar.
+
+9b60abeb-4156-4c14-ab13-e18e4fc7f1a2-0
+00:43:50.040 --> 00:43:52.831
+Né?
+EE aquilo ter credibilidade por ser uma
+
+9b60abeb-4156-4c14-ab13-e18e4fc7f1a2-1
+00:43:52.831 --> 00:43:57.018
+dor latente ou ou mostrar que é um
+aspecto de uma dor latente, é.
+
+9b60abeb-4156-4c14-ab13-e18e4fc7f1a2-2
+00:43:57.018 --> 00:44:00.444
+Durante o desafio,
+haverá mentorias para acompanhar o
+
+9b60abeb-4156-4c14-ab13-e18e4fc7f1a2-3
+00:44:00.444 --> 00:44:04.377
+progresso do projeto,
+oferecer o suporte das equipes. Sim, é,
+
+9b60abeb-4156-4c14-ab13-e18e4fc7f1a2-4
+00:44:04.377 --> 00:44:09.389
+eu e o Rafa estamos organizando para que
+haja uma mensal. Se eu não me engano,
+
+9b60abeb-4156-4c14-ab13-e18e4fc7f1a2-5
+00:44:09.389 --> 00:44:11.800
+é esse formato que a gente acordou, é?
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-0
+00:44:12.760 --> 00:44:17.182
+As dúvidas serão enviadas para nós é
+antes eu eu fiz questão de pedir isso,
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-1
+00:44:17.182 --> 00:44:20.033
+tá galera?
+Porque eu não quero responder tudo em
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-2
+00:44:20.033 --> 00:44:23.466
+reunião pra vocês,
+eu quero que vocês façam boas perguntas
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-3
+00:44:23.466 --> 00:44:28.005
+pra eu pra eu passar essas perguntas
+muitas vezes adiante caval quer precisar
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-4
+00:44:28.005 --> 00:44:32.835
+cavalo dentro da clara e trazer pra vocês
+as respostas se isso for fundamental pra
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-5
+00:44:32.835 --> 00:44:37.490
+gente chegar do outro lado com alguma
+coisa transformadora é tendo esse delay e
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-6
+00:44:37.490 --> 00:44:41.039
+nos ajuda a correr atrás dessas
+informações, tá? Então Luiz,
+
+c5f6b4b0-c1e3-4489-b3b6-aaccb0bbde32-7
+00:44:41.039 --> 00:44:42.320
+faremos dessa maneira.
+
+75b6baec-198b-4ab4-846a-60e40cbccf57-0
+00:44:44.920 --> 00:44:50.953
+E como todo o projeto nesse sentido,
+como todo o desafio que a gente elabora,
+
+75b6baec-198b-4ab4-846a-60e40cbccf57-1
+00:44:50.953 --> 00:44:55.595
+como todo dia a dia,
+a gente também pressupõe uma camada de
+
+75b6baec-198b-4ab4-846a-60e40cbccf57-2
+00:44:55.595 --> 00:45:01.165
+pesquisa que traga outros exemplos,
+que possa construir uma narrativa a
+
+75b6baec-198b-4ab4-846a-60e40cbccf57-3
+00:45:01.165 --> 00:45:06.657
+partir de outros produtos ou até
+experiências que vocês têm com outras
+
+75b6baec-198b-4ab4-846a-60e40cbccf57-4
+00:45:06.657 --> 00:45:09.520
+propriedades digitais e empresas, tá?
+
+ca928bfe-9a7c-4500-8f0e-7748c11f70bf-0
+00:45:16.040 --> 00:45:21.507
+Perfeito. Mais alguma pessoal? Bom,
+não querendo alongar muito, né?
+
+ca928bfe-9a7c-4500-8f0e-7748c11f70bf-1
+00:45:21.507 --> 00:45:27.296
+Do tempo que o Rafa e o Henrique
+dispuseram, Eu Acredito que esse essa,
+
+ca928bfe-9a7c-4500-8f0e-7748c11f70bf-2
+00:45:27.296 --> 00:45:31.638
+essa primeira,
+essa esse primeiro contato com a claro
+
+ca928bfe-9a7c-4500-8f0e-7748c11f70bf-3
+00:45:31.638 --> 00:45:37.909
+EOEOEO problema que vocês trouxeram.
+Que por sinal eu gostei da da forma como
+
+ca928bfe-9a7c-4500-8f0e-7748c11f70bf-4
+00:45:37.909 --> 00:45:40.000
+Oo Henrique trouxe de que?
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-0
+00:45:40.640 --> 00:45:45.053
+É um desafio não só da claro,
+mas de muitas empresas aí que que tem
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-1
+00:45:45.053 --> 00:45:48.882
+esses vários canais.
+Se alguém tivesse essa bala de prata,
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-2
+00:45:48.882 --> 00:45:54.009
+IA ser a pergunta de 1000000 de dólares,
+né? Ou muito, muitos, muitos milhões.
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-3
+00:45:54.009 --> 00:45:58.097
+Então é, é bem bacana.
+Eu gosto muito desse desse estilo aí de
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-4
+00:45:58.097 --> 00:46:03.289
+de desafio que fica aberto para que o
+aluno possa pegar algumas desses canais e
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-5
+00:46:03.289 --> 00:46:06.988
+comece a implementar e tentando encontrar
+11 plataforma.
+
+c173e3f8-4f98-4998-b969-6efeb75d0226-6
+00:46:06.988 --> 00:46:09.520
+Uma solução é que consiga efetivamente.
+
+bd7f3cff-8de1-486f-9189-be747244768e-0
+00:46:09.800 --> 00:46:13.750
+Fazer com que eu, por exemplo,
+cliente do lado de cá,
+
+bd7f3cff-8de1-486f-9189-be747244768e-1
+00:46:13.750 --> 00:46:19.310
+consiga me sentir confortável quando eu
+preciso acessar o serviço da claro,
+
+bd7f3cff-8de1-486f-9189-be747244768e-2
+00:46:19.310 --> 00:46:23.700
+por exemplo. Turma,
+podemos é encerrar e aí vocês vão ficar
+
+bd7f3cff-8de1-486f-9189-be747244768e-3
+00:46:23.700 --> 00:46:28.016
+com os professores aí,
+aquele esquema que vocês vão ter aí
+
+bd7f3cff-8de1-486f-9189-be747244768e-4
+00:46:28.016 --> 00:46:33.137
+algumas alguns dias para para montar a
+equipe desenvolveu a proposta.
+
+bd7f3cff-8de1-486f-9189-be747244768e-5
+00:46:33.137 --> 00:46:37.600
+Faz parte da nossa splint um, né?
+Sprint 2 a evolução disso?
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-0
+00:46:38.000 --> 00:46:42.548
+E aí todas as dúvidas vocês vão
+direcionando para os professores, é, é.
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-1
+00:46:42.548 --> 00:46:47.285
+E eles vão de certa forma, depois,
+passando nos grupos que a gente tem com
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-2
+00:46:47.285 --> 00:46:51.960
+Rafael e com Henrique do nosso lado,
+a gente corre atrás para vocês aí de
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-3
+00:46:51.960 --> 00:46:57.392
+respostas boas para as perguntas de vocês.
+EEEA, gente, vai contribuindo no processo?
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-4
+00:46:57.392 --> 00:47:00.803
+Então tá bom? Obrigado professores,
+obrigado pessoal,
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-5
+00:47:00.803 --> 00:47:05.288
+obrigado professores Henrique,
+obrigado também, querido, tchau, tchau,
+
+46ee9a25-b517-4140-bca1-752c815fc7f8-6
+00:47:05.288 --> 00:47:05.920
+boa noite.
+
+18f83936-85a8-47f2-aa1d-f6a210cd5e63-0
+00:47:06.280 --> 00:47:09.680
+Tchau, gente. Perfeito. Obrigado pessoal.
+Boa noite.

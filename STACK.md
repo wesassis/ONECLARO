@@ -1,3 +1,21 @@
+# Propósito (a dor vem antes da tecnologia)
+
+O cliente da Claro conta a mesma história três vezes, em três canais, e
+desconfia da própria marca. O problema não é qualidade — é integração:
+"para o cliente, é uma Claro só — não são 25 Claros".
+
+Este projeto é a **camada de continuidade da jornada**: a memória que
+costura os "ótimos diferentes". A tecnologia abaixo é o *meio*. O fim é
+o cliente que não repete (índice de repetição = zero).
+
+> Promessa: **CONTA UMA VEZ. A CLARO NÃO SE ESQUECE.**
+
+A seguir, o detalhamento técnico da stack (o "como").
+
+---
+
+# Stack técnica
+
 1. Orquestração e Backend (The Core)
 Para gerenciar a lógica dos "mini-apps" e o roteamento de mensagens de forma robusta.
 

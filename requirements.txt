@@ -85,6 +85,7 @@ python-dotenv==1.2.2
 PyYAML==6.0.3
 referencing==0.37.0
 regex==2026.5.9
+redis>=5.0,<7.0
 requests==2.33.1
 requests-toolbelt==1.0.0
 rpds-py==0.30.0

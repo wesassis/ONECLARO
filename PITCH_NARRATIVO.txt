@@ -1,0 +1,360 @@
+================================================================================
+PITCH NARRATIVO — v2.0 (REPOSICIONADO)
+ONECLARO — A PLATAFORMA DA "UMA SÓ CLARO"
+================================================================================
+
+--------------------------------------------------------------------------------
+0. A VIRADA: o que mudou no nosso discurso
+--------------------------------------------------------------------------------
+
+Antes, a apresentação nascia da TECNOLOGIA:
+"camada de continuidade", "integração das interfaces conversacionais",
+"shadow layer", "memória compartilhada".
+
+Agora, a apresentação nasce da DOR:
+"o cliente da Claro nunca mais precisa repetir a própria história".
+
+Esta startup vence porque foi a primeira a parar, escutar e responder
+às dores reais da Claro — antes de desenhar qualquer solução. A
+tecnologia é a ÚLTIMA coisa que aparece no nosso pitch. Primeiro vem
+o Carlos. Depois vem a promessa. Só então vem o "como".
+
+Nossa premissa fundadora, em uma frase:
+
+    O problema não é a tecnologia. O problema é que o cliente
+    conta a mesma história três vezes — e a Claro age como se
+    fosse a primeira.
+
+--------------------------------------------------------------------------------
+1. A PROVA DE QUE OUVIMOS PRIMEIRO (nossa credencial de startup campeã)
+--------------------------------------------------------------------------------
+
+Uma startup vencedora não chega com solução pronta: chega com a
+prova de que entendeu a dor. Todas as frases abaixo são LITERAIS do
+briefing (SPRINT_2.txt). São a nossa régua — a cada dor, respondemos
+com a promessa da nossa solução:
+
+| A DOR QUE ELES MESMOS DISSERAM                          | A NOSSA RESPOSTA                                |
+|---------------------------------------------------------|-------------------------------------------------|
+| "Pro cliente é uma Claro só — não são 25 Claros."      | Uma relação, um contexto, uma memória única.    |
+| "Repetição de informações entre os canais."            | O cliente conta uma vez. A Claro lembra.        |
+| "Três WhatsApps, cada um com a sua inteligência."      | Uma voz, um histórico, qualquer canal.          |
+| "Será que eu tô na Claro mesmo? Será que não é golpe?" | Uma identidade consistente, confiança de volta. |
+| "Se não resolve no digital, ele liga para o call center." | O canal errado vira passagem, não beco sem saída. |
+| "Três squads iam fazer três integrações idênticas."    | Integra uma vez. A plataforma serve todos.      |
+| "Não é qualidade, é integração. Ótimos diferentes."    | Continuidade sem mexer na autonomia de ninguém. |
+| "Não é um desafio que só com IA se resolve."          | A prova começa no cliente, não na tecnologia.   |
+| "Se não teve vergonha de lançar, é porque demorou demais." | Piloto em 90 dias, não projeto de 2 anos.   |
+
+Essa tabela é a alma do nosso pitch: cada dor que a Claro disse tem
+um dono dentro da nossa solução. Nada é resposta genérica de consultoria.
+
+--------------------------------------------------------------------------------
+2. A PROMESSA CENTRAL (o que a startup entrega, dita como cliente)
+--------------------------------------------------------------------------------
+
+    "CONTA UMA VEZ. A CLARO NÃO SE ESQUECE."
+
+A promessa da ONECLARO:
+- Independente do canal em que o cliente seja atendido — site, app,
+  WhatsApp, telefone ou loja — a Claro sabe quem ele é, o que ele já
+  disse e onde ele parou.
+- O cliente não é "atendido mais uma vez": ele é ATENDIDO DE VOLTA.
+- O bot ou o atendente humano abre a conversa como quem continua uma
+  conversa: "Entendi, você falou da fatura no WhatsApp. Vou resolver."
+
+SLOGAN DE POSICIONAMENTO:
+
+    "UMA CONVERSA. UMA SÓ CLARO."
+
+--------------------------------------------------------------------------------
+3. O REPOSICIONAMENTO DA PLATAFORMA (nome e papel, do jeito da dor)
+--------------------------------------------------------------------------------
+
+A plataforma deixa de se chamar pela que ela é por trás (shadow
+layer, camada técnica) e passa a se chamar pela PROMESSA que ela
+cumpre:
+
+    ANTES: "camada de continuidade de dados entre interfaces"
+    AGORA: "a memória do relacionamento da Claro, com cada cliente"
+
+CANDIDATOS DE NOME PARA O POSICIONAMENTO:
+- "UMA SÓ CLARO" — a promessa literal da Claro.
+- "LEMBRAR" — o verbo da dor: o cliente só quer que "a Claro lembre".
+- "CONTINUA" — a experiência de continuar de onde parou.
+- "CLARA" — a assistente que já usa esse nome na nossa demo. A Clara
+  é a voz única da conversa (o front-end do nosso projeto já chama a
+  assistente de Clara).
+
+INDICAÇÃO PARA O PITCH:
+    Nome falado: "CLARA" — o braço da Claro que não esquece.
+    Promessa: "A Clara é a memória da sua relação com a Claro."
+
+A escolha do nome não é o ponto. O ponto é cravar o POSICIONAMENTO:
+1. Não vendemos sistema: vendemos CONTINUIDADE de relação.
+2. Não juntamos squads: damos a elas memória comum.
+3. Não forçamos o cliente para o digital: nós o reconhecemos em
+   qualquer canal.
+4. O vencedor deste desafio não será o melhor chatbot — será quem
+   devolve à Claro a confiança de ser UMA.
+
+--------------------------------------------------------------------------------
+4. A HISTÓRIA CONTADA PARA A BANCA (o caso Carlos, do antes e depois)
+--------------------------------------------------------------------------------
+
+CARLOS — 38 MESES DE CLIENTE. PLANO: CLARO FIBRA 500MB.
+
+ANTES — a dor:
+A fatura veio R$ 30,00 acima do combinado. Carlos tenta resolver:
+- WhatsApp → o bot pergunta CPF, nome, plano e conta. Não resolveu.
+- Call center → o atendente pede de novo: CPF, nome, plano, conta.
+  Carlos conta tudo de novo.
+- App → um terceiro atendimento, a mesma história pela terceira vez.
+
+Resultado: ele não está bravo com R$ 30,00. Ele está decepcionado
+porque A CLARO NÃO O LEMBRA. E quando um cliente sente que a marca
+não lembra dele, ele desconfia — e desconfiança é o começo do
+cancelamento.
+
+DEPOIS — com a nossa promessa:
+1. Carlos escreve no WhatsApp: "minha fatura veio errada".
+2. A plataforma responde: "Entendi, Carlos. A fatura do seu plano
+   Fibra 500MB veio R$ 30,00 a mais. Vou encaminhar você para quem
+   cuida de fatura" — sem perguntar nada do que ele já é.
+3. Carlos é transferido. O atendente humano RECEBE O RESUMO DA
+   CONVERSA e abre dizendo: "Carlos, já vi sobre a fatura que você
+   relatou no WhatsApp. Vou corrigir."
+4. Carlos não repete nada. O ticket nasce com toda a história. A
+   oferta de retenção é sugerida no contexto certo.
+
+Carlos termina a conversa com a impressão de que a Claro MUDOU.
+Não foi a tecnologia que mudou. Foi a memória do relacionamento.
+
+O DEMO FALA POR NÓS:
+- Carlos envia mensagem no simulador de WhatsApp da tela.
+- O painel do operador mostra a jornada, o resumo, o ticket e as
+  sugestões — sem uma única pergunta repetida.
+- A retenção no contexto: a sugestão certa aparece na tela do agente.
+
+--------------------------------------------------------------------------------
+5. AS TRÊS DORES → TRÊS PROMESSAS (a tabela de ouro do pitch)
+--------------------------------------------------------------------------------
+
+| DOR (eles falaram)                       | PROMESSA (a plataforma cumpre)                  |
+|------------------------------------------|-------------------------------------------------|
+| 1. Fragmentação: "o cliente atravessa    | O cliente é reconhecido em qualquer canal: a    |
+|    várias claros"                         | conversa continua de onde parou.                |
+| 2. Três WhatsApps, cada um com a sua     | Uma voz conversacional e um histórico comum:    |
+|    inteligência                           | qualquer ponto de contato fala a mesma língua.  |
+| 3. Retrabalho interno: integrações       | Conecta-se UMA vez; cada iniciativa nova reuso, |
+|    idênticas nas squads                  | em vez de reconstruir.                          |
+
+COMO ABRIR CADA DOR NA APRESENTAÇÃO:
+- Dor 1 → abrir com ESFORÇO (CES): "quanto mais o cliente repete,
+  menos ele confia".
+- Dor 2 → abrir com RESOLUÇÃO: "canal errado não é o fim da linha:
+  é uma porta que precisa saber para onde levar".
+- Dor 3 → abrir com TEMPO E CUSTO: "cada integração duplicada é uma
+  squad esperando horas para explodir".
+
+--------------------------------------------------------------------------------
+6. POR QUE TODA ESSA DOR PRECISA DE NÓS (o motivo de existir)
+--------------------------------------------------------------------------------
+
+- Squads ótimas não resolvem: cada uma é ótima no próprio pedaço.
+- Um time central de IA não resolve: IA conversa, não lembra da
+  conversa do outro canal.
+- Um novo chatbot não resolve: seria o quarto "oficial".
+- Trocar de equipe não resolve: gente boa não é o problema.
+- Ninguém hoje é PAFO para ser o dono da jornada inteira do cliente.
+
+EXISTE OTIMIZAÇÃO DE CADA CANAL. EXISTE INTELIGÊNCIA DENTRO DE CADA
+CONVERSA. MAS NÃO EXISTE NINGUÉM CUIDANDO DA CONTINUIDADE DA RELAÇÃO.
+
+A ONECLARO nasce para assumir essa responsabilidade: ser a startup que
+cuida da JORNADA, não de um bot, não de um canal.
+
+CRITÉRIO DE VITÓRIA PARA NÓS:
+- O cliente não repete a história (zero repetição).
+- O atendimento humano chega com contexto de verdade.
+- O canal errado deixa de queimar tempo do cliente e da empresa.
+- As squads recuperam horas de retrabalho → que viram novas entregas.
+
+--------------------------------------------------------------------------------
+7. A RÉGUA DA DIRETORIA (como tudo vai ser medido)
+--------------------------------------------------------------------------------
+
+Nós não falamos de experiência: falamos de número.
+
+MÉTRICAS DE NEGÓCIO:
+- CES (esforço do cliente): cai quando a história não repete.
+- FCR (resolução no primeiro contato): sobe quando o canal sabe para
+  onde levar o cliente.
+- NPS: os promotores voltam quando "é uma Claro só".
+- Custo por contato: cai com menos transbordo para o call center.
+- TTM (tempo de entrega): cai quando as squads reutilizam em vez de
+  reconstruir.
+
+MÉTRICA DA PROMESSA (usada no piloto):
+    "ÍNDICE DE REPETIÇÃO" — toda vez que o cliente repete alguma
+    informação já dita, é uma falha de promessa. Meta: zero.
+
+NORTE INTOCÁVEL (o alerta do Booking):
+    Nunca otimizar um indicador cego, ignorando o cliente.
+    O valor PARA O CLIENTE vem primeiro. O resultado financeiro é
+    consequência, não objetivo.
+
+--------------------------------------------------------------------------------
+8. COMO ENTREGAMOS (caminho incremental, sem jargão de tecnologia)
+--------------------------------------------------------------------------------
+
+VELOCIDADE 1 — A PROVA (90 dias)
+- Piloto do caso Carlos: WhatsApp → atendimento humano → ticket.
+- Um fluxo de sofrimento real (fatura/retenção) em dois canais.
+- Métrica de vitória: ZERO repetição na da jornada piloto.
+- Investimento mínimo, risco mínimo: uma dor, uma prova.
+
+VELOCIDADE 2 — O PADRÃO (6 a 9 meses)
+- Expandir para três fluxos de negócio (atendimento, venda, suporte) e
+  três canais (site, app, WhatsApp).
+- Fórmula para as squads: "conectou uma vez, reutiliza para sempre".
+- Se uma integração precisar de mudança, muda uma vez só — não 20.
+
+VELOCIDADE 3 — O FUTURO (12 meses ou mais)
+- A Claro inteira conversando sobre uma memória: qualquer iniciativa
+  nova nasce já dentro da continuidade.
+- Previsão de risco: cliente próximo ao cancelamento recebe a oferta
+  certa no canal certo.
+- E o modelo se exporta: a mesma dor existe em todo o mercado de
+  serviços no Brasil.
+
+--------------------------------------------------------------------------------
+9. ROTEIRO DE APRESENTAÇÃO (10 minutos, formato renovado)
+--------------------------------------------------------------------------------
+
+0:00-1:30  PERGUNTA QUE GANHA: A ATENÇÃO
+   "Quantas vezes vocês já contaram a mesma história para a mesma
+   empresa?" Pausa. "O Carlos contou três vezes. Em cada vez, ele
+   sentiu que a Claro o via pela primeira vez. E quem repete a
+   história não confia."
+
+1:30-3:00  A DOR COM AS PALAVRAS DELES
+   Mostrar a tabela da seção 1: provamos que ouvimos. Não viemos
+   explicar o problema para a Claro: viemos responder o que eles
+   nos disseram.
+
+3:00-4:30  A PROMESSA
+   "Conta uma vez. A Claro não se esquece." Contar o Carlos ANTES
+   e DEPOIS (seção 3). Deixar claro: NÃO é chatbot. É continuidade.
+
+4:30-6:00  A PROVA — O DEMO
+   Carlos inicia no WhatsApp → handoff → o atendente vê a história,
+   o resumo, o ticket e a sugestão. Nenhuma pergunta repetida.
+   Fechar com: "a nossa régua é que o cliente não repete. O resto
+   é consequência."
+
+6:00-7:30  POR QUE NÓS (e não uma consultoria ou um novo app)
+   Porque escutamos a dor antes de propor a tecnologia. Porque
+   assumimos ser o DONO da jornada — não mais um canal. Porque a
+   nossa métrica de vitória é a promessa da Claro, não a nossa.
+
+7:30-9:00  O CAMINHO E A RÉGUA
+   90 dias → piloto (fatura/retenção, dois canais, zero repetição).
+   KPIs que a Claro já usa (NPS, CES, FCR, custo por contato).
+   E o alerta do Booking: indicador é consequência, cliente é objetivo.
+
+9:00-10:00 O PEDIDO
+   "Colabore com a gente em UM fluxo do projeto: devolver ao Carlos
+   a experiência de ser reconhecido. 90 dias, e a régua do piloto é
+   a promessa: ele não repete nada."
+
+--------------------------------------------------------------------------------
+10. PERGUNTAS QUE ESTAMOS FAZENDO (para a banca ver que pensamos primeiro)
+--------------------------------------------------------------------------------
+
+Mostrar que continuamos em modo de escuta também defende o projeto:
+- "Quando o cliente migra de canal hoje, qual informação é
+  confirmada novamente e qual simplesmente se perde?"
+- "Dos três WhatsApps 'oficiais', quantos têm memória do que o
+  cliente já disse naquele atendimento?"
+- "Qual é o custo real (em chamada, tempo e sistema) de duas squads
+  construírem a mesma integração duas vezes?"
+- "Qual é a taxa atual de resolução no primeiro contato em cada
+  canal — e como ela se comporta em uma jornada entre canais?"
+- "Quantos clientes por mês repetem a mesma solicitação em canais
+  diferentes?"
+- "O que define 'contexto' hoje na visão de vocês: o dado da conta
+  ou a conversa real da jornada?"
+
+Essas perguntas valem tanto quanto a resposta: mostram que nós
+ENQUADRAMOS o problema antes de empurrar qualquer solução.
+
+--------------------------------------------------------------------------------
+11. PERGUNTAS ADVERSAS DA BANCA (e as respostas certas)
+--------------------------------------------------------------------------------
+
+P: "Isso não é o mesmo que um chatbot com IA?"
+R: O chatbot resolve um canal. Nós resolvemos a TRANSFERÊNCIA entre
+   canais. No nosso demo, a mágica não é a conversa — é o atendente
+   humano que abre dizendo que já sabe o que aconteceu. Detalhe:
+   não vendemos um bot novo; entregamos a memória que amarra os
+   bot que já existem.
+
+P: "Como vocês garantem a autonomia das squads?"
+R: Garantimos. Não centralizamos: compartilhamos contexto. Cada
+   squad continua dona do seu funil e da própria inteligência; a
+   plataforma dá a TODOS a memória que nenhum deles tem hoje. E
+   nenhuma squad é obrigada a mudar de processo: elas escolhem
+   quando conectar.
+
+P: "E o cliente que não é digital?"
+R: A solução não substitui nada — ela conecta tudo. Quem liga recebe
+   o contexto de quem usou o chat; quem usa o chat herda o que já foi
+   dito ao telefone. O call center continua essencial e vira parte
+   inteligente da jornada.
+
+P: "Quanta infraestrutura vocês precisam?"
+R: O mínimo possível — e a prova disso é o piloto de 90 dias. A
+   solução funciona POR CIMA dos sistemas que a Claro já tem. Não
+   estamos substituindo o coração da operação: estamos dando uma
+   noção contínua para ele não refazer a mesma conta em cada canal.
+
+P: "Quanto custa e quando retorna?"
+R: No piloto, o investimento é uma pequena fração do que se perde em
+   repetição e transbordo hoje. ROI de caso: minutos economizados ×
+   custo do minuto + receita retida por retenção com contexto,
+   medidos contra a linha de base da própria Claro. E a métrica
+   humana: quantas histórias de Carlos viram histórias felizes.
+
+--------------------------------------------------------------------------------
+12. FRASES PARA GRAVAR (frases de efeito do pitch)
+--------------------------------------------------------------------------------
+
+- "Conta uma vez. A Claro não se esquece."
+- "Uma conversa. Uma só Claro."
+- "Não vendemos integração. Entregamos continuidade."
+- "Quem repete a história não confia. Quem é lembrado, fica."
+- "Nós encontramos o problema primeiro; a solução veio depois."
+- "Ninguém era dono da jornada — nós escolhemos ser esse dono."
+- "O nosso objetivo é o seu cliente — o resultado é consequência."
+- "A melhor interface conversacional do mundo é uma conversa que
+  começa de onde parou."
+
+--------------------------------------------------------------------------------
+13. AS REGRAS DE OURO DA STARTUP CAMPEÃ
+--------------------------------------------------------------------------------
+
+1. QUEM PRESTA ATENÇÃO NA DOR PRIMEIRO GANHA O DIREITO DE PROPOR A
+   SOLUÇÃO — A TECNOLOGIA É SEMPRE A ÚLTIMA PARTE DA RESPOSTA.
+2. NUNCA VENDER O QUE O CLIENTE NÃO CONSEGUE VER NO DEMO: O CARLOS
+   É O NOSSO DEMO, E A TECNOLOGIA SÓ APARECE NO FINAL DO PITCH.
+3. QUANDO O CONCORRENTE APRESENTAR CASOS TÉCNICOS, A GENTE APRESENTA
+   A CONTINUIDADE. E QUANDO FALAREM DE TECNOLOGIA, A GENTE FALA DE
+   EFEITO NO CLIENTE.
+4. MÉTRICA DE VITÓRIA: SE O CLIENTE NÃO REPETE, VENCEMOS.
+5. NUNCA FALAR MÉTRICA PELA MÉTRICA; SEMPRE LIGAR O NÚMERO À
+   DOR QUE ELES MESMOS DISSERAM.
+
+================================================================================
+FIM — PITCH NARRATIVO v2.0
+================================================================================

@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   db:
     image: timescale/timescaledb:latest-pg16
@@ -47,9 +45,10 @@ services:
     container_name: pceu-mock-support
     command: >
       mock -p 4010
-      --spec /specs/shadow-layer-openapi.yml
+      /specs/shadow-layer-openapi.yml
       --host 0.0.0.0
       --errors
+      --no-multiprocess
     ports:
       - "4010:4010"
     volumes:
@@ -65,15 +64,68 @@ services:
     container_name: pceu-mock-identity
     command: >
       mock -p 4011
-      --spec /specs/identity-api-openapi.yml
+      /specs/identity-api-openapi.yml
       --host 0.0.0.0
       --errors
+      --no-multiprocess
     ports:
       - "4011:4011"
     volumes:
       - ./specs:/specs:ro
     depends_on:
-      - mock-support-api
+      mock-support-api:
+        condition: service_started
+      db:
+        condition: service_healthy
+    networks:
+      - pceu-mesh
+
+  oneclaro-backend:
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    container_name: oneclaro-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://${POSTGRES_USER:-oneclaro}:${POSTGRES_PASSWORD:-oneclaro_dev}@db:5432/${POSTGRES_DB:-oneclaro}"
+      REDIS_URL: "redis://redis:6379/0"
+      LM_STUDIO_URL: "${LM_STUDIO_URL:-https://openrouter.ai/api}"
+      LM_STUDIO_API_KEY: "${LM_STUDIO_API_KEY:-}"
+      LM_STUDIO_MODEL: "${LM_STUDIO_MODEL:-google/gemma-3-4b-it}"
+      MOCK_SUPPORT_API_URL: "http://mock-support-api:4010"
+      MOCK_IDENTITY_API_URL: "http://mock-identity-api:4011"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - pceu-mesh
+
+  api-gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: oneclaro-gateway
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: "5000"
+      JWT_SECRET: "${JWT_SECRET:-pceu-jwt-secret-change-in-production}"
+      JWT_EXPIRES_IN: "24h"
+      FASTAPI_URL: "http://oneclaro-backend:8000"
+      DATABASE_URL: "postgresql://${POSTGRES_USER:-oneclaro}:${POSTGRES_PASSWORD:-oneclaro_dev}@db:5432/${POSTGRES_DB:-oneclaro}"
+      MOCK_SUPPORT_API_URL: "http://mock-support-api:4010"
+      MOCK_IDENTITY_API_URL: "http://mock-identity-api:4011"
+      NODE_ENV: "production"
+    depends_on:
+      oneclaro-backend:
+        condition: service_started
+      db:
+        condition: service_healthy
     networks:
       - pceu-mesh
 

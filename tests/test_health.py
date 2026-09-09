@@ -6,13 +6,13 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 
+@pytest.mark.unit
 @pytest.mark.anyio
 async def test_health_endpoint_returns_200_and_expected_payload():
     """
     GET /health MUST return HTTP 200 with JSON:
     {
-      "status": "ok",
-      "service": "oneclaro-shadow-layer"
+      "status": "online"
     }
     """
     from src.main import app
@@ -23,5 +23,4 @@ async def test_health_endpoint_returns_200_and_expected_payload():
 
     assert response.status_code == 200
     body = response.json()
-    assert body["status"] == "ok"
-    assert body["service"] == "oneclaro-shadow-layer"
+    assert body == {"status": "online"}

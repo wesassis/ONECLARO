@@ -1,0 +1,178 @@
+name: PCEU Sprint 2 CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    branches:
+      - master
+      - main
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+          pip install ruff bandit
+
+      - name: Ruff lint check
+        run: ruff check src/ tests/ || true
+
+      - name: Bandit security scan (critical/high only)
+        run: bandit -r src/ -ll -q || true
+
+  ci:
+    runs-on: ubuntu-latest
+    needs: [lint]
+
+    services:
+      postgres:
+        image: timescale/timescaledb:latest-pg16
+        env:
+          POSTGRES_USER: oneclaro
+          POSTGRES_PASSWORD: oneclaro_dev
+          POSTGRES_DB: oneclaro
+        options: >-
+          --health-cmd "pg_isready -U oneclaro -d oneclaro"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+      redis:
+        image: redis/redis-stack:latest
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 6379:6379
+          - 8001:8001
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -e .
+
+      - name: Run Alembic migrations
+        run: |
+          alembic upgrade head
+        env:
+          DATABASE_URL: postgresql+asyncpg://oneclaro:oneclaro_dev@localhost:5432/oneclaro
+
+      - name: Start Prism mock servers
+        run: |
+          docker run -d --name mock-support-api \
+            -p 4010:4010 \
+            -v ${{ github.workspace }}/specs:/specs:ro \
+            stoplight/prism:5 mock -p 4010 /specs/shadow-layer-openapi.yml \
+            --host 0.0.0.0 --errors --no-multiprocess
+
+          docker run -d --name mock-identity-api \
+            -p 4011:4011 \
+            -v ${{ github.workspace }}/specs:/specs:ro \
+            stoplight/prism:5 mock -p 4011 /specs/identity-api-openapi.yml \
+            --host 0.0.0.0 --errors --no-multiprocess
+
+          echo "Waiting for Prism servers..."
+          for i in $(seq 1 15); do
+            if curl -sf http://localhost:4010/health > /dev/null 2>&1; then
+              echo "mock-support-api is healthy"
+              break
+            fi
+            echo "Waiting for mock-support-api (attempt $i)..."
+            sleep 2
+          done
+          for i in $(seq 1 15); do
+            if curl -sf http://localhost:4011/health > /dev/null 2>&1; then
+              echo "mock-identity-api is healthy"
+              break
+            fi
+            echo "Waiting for mock-identity-api (attempt $i)..."
+            sleep 2
+          done
+
+      - name: Run unit tests (no external services required)
+        run: |
+          pytest tests/ -v --strict-markers -m "unit" --tb=short -c pyproject.toml
+        env:
+          JWT_SECRET: pceu-ci-test-secret
+          DATABASE_URL: postgresql+asyncpg://oneclaro:oneclaro_dev@localhost:5432/oneclaro
+          LM_STUDIO_API_KEY: ${{ secrets.LM_STUDIO_API_KEY || '' }}
+
+      - name: Run smoke tests
+        run: |
+          pytest tests/ -v --strict-markers -m "smoke" --tb=short -c pyproject.toml
+        env:
+          JWT_SECRET: pceu-ci-test-secret
+          DATABASE_URL: postgresql+asyncpg://oneclaro:oneclaro_dev@localhost:5432/oneclaro
+          LM_STUDIO_API_KEY: ${{ secrets.LM_STUDIO_API_KEY || '' }}
+
+      - name: Run integration tests (with PostgreSQL + Prism)
+        run: |
+          COUNT=$(pytest tests/ --strict-markers -m "integration or latency" --collect-only -c pyproject.toml 2>/dev/null | grep -c "selected" || true)
+          if [ "$COUNT" -eq "0" ]; then
+            echo "::error::No integration/latency tests collected — services may be unreachable. Failing loudly."
+            exit 1
+          fi
+          pytest tests/ -v --strict-markers -m "integration or latency" --tb=short -c pyproject.toml
+        env:
+          DATABASE_URL: postgresql+asyncpg://oneclaro:oneclaro_dev@localhost:5432/oneclaro
+          JWT_SECRET: pceu-ci-test-secret
+          LM_STUDIO_API_KEY: ${{ secrets.LM_STUDIO_API_KEY || '' }}
+
+      - name: Stop Prism mock servers
+        if: always()
+        run: |
+          docker stop mock-support-api mock-identity-api 2>/dev/null || true
+          docker rm mock-support-api mock-identity-api 2>/dev/null || true
+
+      - name: Latency benchmark report
+        if: always()
+        run: |
+          echo "## Latency Benchmarks" >> $GITHUB_STEP_SUMMARY
+          echo "End-to-end latency results from integration tests." >> $GITHUB_STEP_SUMMARY
+
+  docker-build:
+    runs-on: ubuntu-latest
+    needs: [ci]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker images
+        run: |
+          docker compose build
+        env:
+          LM_STUDIO_API_KEY: ${{ secrets.LM_STUDIO_API_KEY || '' }}

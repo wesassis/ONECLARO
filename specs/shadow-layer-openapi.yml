@@ -1,0 +1,297 @@
+openapi: "3.1.0"
+info:
+  title: "ONECLARO Shadow Layer"
+  version: "0.1.0"
+  description: "Orchestration layer for Claro business needs (Sales, Support, Finance). Contract validated by Prism mock server."
+
+servers:
+  - url: "http://localhost:8000"
+    description: "Local development server"
+
+paths:
+  /health:
+    get:
+      operationId: "healthCheck"
+      summary: "Liveness / readiness probe"
+      responses:
+        "200":
+          description: "Service is online"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: ["online"]
+                required:
+                  - status
+
+  /ingest:
+    post:
+      operationId: "ingestEvent"
+      summary: "Cross-channel context ingestion"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                user_id:
+                  type: string
+                  format: uuid
+                  description: "Unique customer identifier"
+                channel:
+                  type: string
+                  enum: ["whatsapp", "app", "web", "sms", "voice"]
+                  description: "Source channel of the event"
+                event:
+                  type: string
+                  description: "Event label (e.g. failed_payment, cart_abandoned)"
+                metadata:
+                  type: object
+                  description: "Arbitrary event metadata"
+              required:
+                - user_id
+                - channel
+                - event
+      responses:
+        "200":
+          description: "Event ingested successfully"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: ["accepted"]
+                  ingested_at:
+                    type: string
+                    format: date-time
+                required:
+                  - status
+                  - ingested_at
+        "400":
+          description: "Invalid request body"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "422":
+          description: "Validation error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /context/{user_id}:
+    get:
+      operationId: "getUserContext"
+      summary: "Retrieve full context shadow for a user"
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: "User context retrieved"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserContext"
+        "404":
+          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /next-best-action/{user_id}:
+    get:
+      operationId: "nextBestAction"
+      summary: "AI-driven next best action recommendation"
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: "Recommended action"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user_id:
+                    type: string
+                    format: uuid
+                  recommended_action:
+                    type: string
+                    description: "The NBA determined by the Neural Orchestrator"
+                  confidence:
+                    type: number
+                    format: float
+                    minimum: 0
+                    maximum: 1
+                  context_summary:
+                    type: string
+                required:
+                  - user_id
+                  - recommended_action
+                  - confidence
+              examples:
+                default:
+                  summary: "Demo NBA (billing retention)"
+                  value:
+                    user_id: "793f3803-0aab-45c8-b0ac-586d088866f4"
+                    recommended_action: "BILLING_RETENTION_DISCOUNT"
+                    confidence: 0.92
+                    context_summary: "Customer is disputing R$ 149.90 invoice (expected R$ 119.90). Offer 15% retention discount."
+        "404":
+          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /billing/statement/{user_id}:
+    get:
+      operationId: "getBillingStatement"
+      summary: "Open invoice / boleto statement for a customer (billing API)"
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: "Open billing statement"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BillingStatement"
+              examples:
+                default:
+                  summary: "Demo open invoice (Carlos)"
+                  value:
+                    user_id: "793f3803-0aab-45c8-b0ac-586d088866f4"
+                    open_invoice:
+                      value: 149.9
+                      due_date: "2026-05-25"
+                      status: "open"
+                      barcode: "34191.00123 45678.901234 56789.012345 1 12345678901234"
+        "404":
+          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /billing/statement/{user_id}/second-copy:
+    post:
+      operationId: "issueSecondCopy"
+      summary: "Issue the second copy of the open boleto (billing API)"
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: "Second copy issued"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    enum: ["issued"]
+                  protocol:
+                    type: string
+                  message:
+                    type: string
+                required:
+                  - status
+                  - protocol
+        "404":
+          description: "User not found"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        detail:
+          type: string
+        error_code:
+          type: string
+      required:
+        - detail
+
+    UserContext:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        last_channel:
+          type: string
+        current_intent:
+          type: string
+        context_metadata:
+          type: object
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - user_id
+        - last_channel
+        - current_intent
+        - updated_at
+
+    BillingStatement:
+      type: object
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        open_invoice:
+          type: object
+          properties:
+            value:
+              type: number
+              format: float
+            due_date:
+              type: string
+              format: date
+            status:
+              type: string
+              enum: ["open", "overdue", "paid"]
+            barcode:
+              type: string
+              description: "Digitable line (linha digitável) of the boleto"
+          required:
+            - value
+            - due_date
+            - status
+            - barcode
+      required:
+        - user_id
+        - open_invoice

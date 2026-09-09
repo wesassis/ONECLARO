@@ -1,0 +1,130 @@
+================================================================================
+CHECKLIST DE REPOSICIONAMENTO — ONECLARO
+Do mais importante para o menos importante — STATUS ATUALIZADO
+================================================================================
+
+LEGENDA:
+[V] FEITO (implementado e validado)
+[>] EM CURSO (implementado, falta validação)
+[ ] PENDENTE (a atacar)
+
+OBJETIVO: que toda a plataforma nasza da DOR, não da tecnologia.
+O que o cliente vê, o que a banca ouve e o que a equipe faa devem
+estar alinhados com a promesa: "CONTA UMA VEZ. A CLARO NÃO SE ESQUECE."
+
+================================================================================
+1. NARRATIVA DA PRESENTAÇÃO (a maior alavanca do pitch) — [V] FEITO
+================================================================================
+[V] Abrir com a PERGUNTA: "quantas vezes você contou a mesma
+    história para a mesma empresa?" — nunca abrir com arquitetura.
+[V] Contar o caso Carlos ANTES (a dor) e DEPOIS (a promesa) no
+    primeiro bloco — a solução só aparece depois.
+[V] Usar a tabea "a frase que eles disseram → a nossa resposta"
+    (frases literais do briefing) como credencial de escuta.
+[V] Fechar com a regra da promesa: "se o cliente não repete,
+    vencemos".
+[V] A tecnologia só aparece no final, como meio — nunca como
+    abertura ou título.
+
+    ENTREGADO: ROTEIRO_APRESENTACAO.txt (guion falado de 10 minutos).
+
+================================================================================
+2. NOME DA PLATAFORMA (identidade) — [>] PARCIAL
+================================================================================
+[V] Saudação "Clara" já visívo nas telas (nome da assistente).
+[ ] Eliminar "Shadow Layer / ONECLARO Shadow Layer Backend" do
+    discurso (main.py ainda usa esse nome).
+[ ] Adotar o nome que carrega a promesa: "CLARA" (o "UMA SÓ
+    CLARO" como marca da promesa).
+[ ] Fixar o slogan em todo o material: "UMA CONVERSA. UMA SÓ
+    CLARO."
+[ ] Usar "A CLARO QUE NÃO SE ESQUECE" como frase recorrente.
+
+================================================================================
+3. EXPERIENCIA DA CLIENTE (o que a banca ve na tela) — [V] CLIENTE OK
+================================================================================
+[V] A tea do assistente NÃO abre com "olá" genérico: mostra
+    MEMORIA (paino "Memória da Jornada" no topo).
+[V] A Clara FALA a continuação: saudação "memória restaurada" que
+    retoma o tema onde o cliente parou (primeiro assunto real).
+[V] Jargão técnico retirado da tea do cliente: "APIs consultadas",
+    "INTENÇÃO IDENTIFICADA" → "ASSUNTO DETECTADO".
+[ ] Paino do operador (AdminPanel): ainda mostra "PCEU Admin",
+    "handoffs", "tempo médio" — falta redireccionar à régua da dor.
+[ ] NINGUNA pergunta duplicada no fluxo completo (ver punto 5).
+
+================================================================================
+4. HISTÓRICO E CONTEXTO COMO PROTAGONISTA — [>] PARCIAL
+================================================================================
+[V] Histórico de mensagens visívo e tratado como memória no painel.
+[V] Canal de origem / canal por mensagem (cross-canal) visível.
+[V] Resumen (generate_summary) já se base na última intenção real.
+[ ] Falta o mapa da jornada (linha cronológica de canais e
+    intenções) como prova visual da convergência.
+
+================================================================================
+5. MÉTRICAS — a régua que a demo muestra — [>] PUNTO 2 EN CURSO
+================================================================================
+[V] ÍNDICE DE REPETICIÓN: motor de detecção (repetition.py) +
+    contador no contexto + resposta "você já me contou esto".
+[ ] Contador visívo no paino (JITDashboard) — falta validação
+    fim a fim (testes/rebuild).
+[ ] NPS, CES e FCR como efeito da continuidadee no Admin (hoy mostra
+    "tempo médio/handoffs").
+[ ] Cada número ligado à dor que a própria CLARO citó.
+[ ] NUNCA mostrar métrica com meta que no pase por o cliente
+    (alerta Booking já está no pitch).
+
+================================================================================
+6. A TRANSFERENCIA E O OPERADOR HUMANO COMO PROVA — [ ] PENDENTE
+================================================================================
+[ ] Paino do operador: mostrar PRIMERO a história/jornada (o
+    resumo e o ticket já existem; falta o linguagem da promesa).
+[ ] Sugestões do copiloto: conectar ao CONTEXTO da jornada (já
+    existem, falta reforçar a conexão visual).
+[ ] Fia distinguiendo "clientes nuevos" de "clientes en continuidadeee".
+
+================================================================================
+7. CANALES — a demo deve atravessá-los — [ ] PENDENTE (parcial)
+================================================================================
+[V] Banner de continuidadeee para WhatsApp (já existe).
+[ ] Simulador de WhatsApp inicia com contexto de factura (não "hola").
+[ ] Jornada completa no histórico com 3 canais distintos.
+[ ] Registrar o troca de canal como EVENTO de valor visível.
+
+================================================================================
+8. IDENTIDAD VISUAL DA DEMO — [>] PARCIAL
+================================================================================
+[V] Sin diagramas de arquitetura (a demo mostra jornada).
+[V] "CLARA" como nome da assistente (header do chat).
+[ ] Eliminar "PCEU Admin" / "PCEU Shadow" das telas
+    (AdminPano aún diz "PCEU Admin").
+[ ] Títulos y etiquetas do Admin em linguagem do cliente.
+
+================================================================================
+9. DOCUMENTACIÓN INTERNA — [ ] PENDENTE
+================================================================================
+[ ] README y configuración para a narrativa da promesa.
+[ ] Ajustar STACK.md y AGENT.md para a dor à frente.
+[ ] Vocabulario do equipe ("memória do relacionamiento", "jornada
+    continua", "zero repetição").
+[ ] Rega de oro en todos os documentos do projeto.
+
+================================================================================
+RESUMEN DE ESTADO — o que estamos atacando ahora
+================================================================================
+1. Narrativa da presentación ..... [V] FEITO
+2. Nome da plataforma ............ [>] PARCIAL
+3. Experiencia do cliente ........ [>] quase (falta Admin)
+4. Histórico e contexto ......... [>] quase (falta mapa)
+5. MÉTRICAS / CERO REPETICIÓN ... [>] EN CURSO (punto 2 técnico)
+6. Transferência / operador ..... [ ] pendente
+7. Canales ..................... [ ] pendente (parcial)
+8. Identidad visual ............ [ ] pendente
+9. Documentação interna ....... [ ] pendente
+
+================================================================================
+REGLA DE ORO: a tecnologia NÃO cambia — segue igual por dentro.
+Cambian o LINGUAJE, a DEMOSTRACIÓN e a MÉTRICA, para que falem do
+cliente: continuidadeee, memória, zero repetição.
+================================================================================

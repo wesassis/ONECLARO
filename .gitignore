@@ -1,5 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node / Frontend / Gateway
+node_modules/
+dist/
+.vite/
+*.log
+
+# Databases & local storage
+*.db
+*.sqlite
+*.sqlite3
+
 # PCEU Completo - logs and cache
 pceu-completo/__pycache__/
 pceu-completo/server_err.txt
 pceu-completo/server_out.txt
-*.pyc
+
+# Temp & Scratch files
+dy
+wsl
+
+# Secrets & Environment variables
+.env
+.env.*
+!.env.example

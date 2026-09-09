@@ -1,0 +1,107 @@
+================================================================================
+CHECKLIST DE REPOSICIONAMENTO — CLARA (ONECLARO)
+Do mais importante para o menos importante — STATUS ATUALIZADO
+================================================================================
+
+LEGENDA:
+[V] FEITO (implementado e validado)
+[>] EM CURSO (implementado, falta validar)
+[ ] PENDENTE (a atacar)
+
+OBJETIVO: a plataforma nasce da DOR do cliente, não da tecnologia.
+Promessa central: "CONTA UMA VEZ. A CLARO NÃO SE ESQUECE."
+
+================================================================================
+1. NARRATIVA DA APRESENTAÇÃO — [V] FEITO
+================================================================================
+[V] ROTEIRO_APRESENTACAO.txt (script falado de 10 minutos):
+    - abre com a pergunta e conta o caso Carlos antes/depois;
+    - usa frases literais do briefing como credencial de escuta;
+    - fecha com a regra "se o cliente não repete, vencemos";
+    - a tecnologia só aparece no final, como meio.
+
+================================================================================
+2. NOME DA PLATAFORMA — [V] FEITO
+================================================================================
+[V] "Clara" em toda a UI (logo, header do chat, slogan "Uma conversa.
+    Uma só Claro." na tela do cliente).
+[V] Título e descrição da API atualizados para "Clara — Memória do
+    Relacionamento Claro" (main.py).
+
+================================================================================
+3. EXPERIÊNCIA DO CLIENTE — [V] VISTA CLIENTE
+================================================================================
+[V] Switch Cliente/Demo (abre em Cliente por padrão).
+[V] Vista Cliente limpa: conversa + saudação de memória + input.
+[V] Vista Demo mostra a prova: memória, índice de repetição, cards.
+[V] Operador (AdminPanel) redirecionado: "Painel do Operador ·
+    Clara", "Jornadas em continuidade", "novo/continuidade",
+    resumo da jornada, FCR/CES, índice de repetição.
+
+================================================================================
+4. HISTÓRICO E CONTEXTO COMO PROTAGONISTA — [ ] PENDENTE
+================================================================================
+[ ] Mapa da jornada do cliente (linha cronológica de canais e
+    intenções) como prova visual da convergência.
+[ ] Resumo de jornada contínua (início num canal, continuação
+    noutro) no painel do operador.
+
+================================================================================
+5. ZERO REPETIÇÃO — [V] COMPLETO
+================================================================================
+[V] Motor repetition.py + contador no contexto + resposta "você já
+    me contou isso antes".
+[V] Detecta tópico repetido, valor de fatura, CPF, telefone.
+[V] Badge "Índice de repetição" no painel Memória.
+[V] Validado fim a fim (26 testes, e2e com repetição real).
+
+================================================================================
+6. ADMIN / OPERADOR COMO PROVA — [V] FEITO (ver item 3)
+================================================================================
+[V] Painel do operador com a história da jornada em primeiro plano.
+[V] Sugestões do copiloto conectadas ao contexto.
+[V] Fila distingue "novo" de "continuidade".
+
+================================================================================
+7. CANAIS — [ ] PENDENTE (parcial)
+================================================================================
+[V] Banner de continuidade para WhatsApp (já existe).
+[ ] Simulador de WhatsApp iniciar com contexto de fatura.
+[ ] Jornada completa no histórico com 3 canais distintos.
+[ ] Troca de canal como evento de valor visível.
+
+================================================================================
+8. IDENTIDADE VISUAL — [>] PARCIAL
+================================================================================
+[V] Vista Cliente limpa, logo CLARO | Clara, slogan no header.
+[ ] Buscar e remover qualquer resto de "PCEU Admin"/"PCEU Shadow"
+    nas telas restantes.
+[ ] Títulos e etiquetas do Admin em linguagem do cliente.
+
+================================================================================
+9. DOCUMENTAÇÃO INTERNA — [ ] PENDENTE
+================================================================================
+[ ] README com a narrativa da promessa.
+[ ] STACK.md e AGENT.md com a dor à frente.
+[ ] Vocabulário da equipe ("memória do relacionamento", "jornada
+    contínua", "zero repetição").
+[ ] Regra de ouro nos novos documentos.
+
+================================================================================
+RESUMO DE ESTADO
+================================================================================
+1. Narrativa .............. [V] FEITO
+2. Nome da plataforma ..... [V] FEITO
+3. Vista Cliente ......... [V] FEITO
+4. Histórico/contexto .... [ ] pendente (mapa)
+5. Zero repetição ........ [V] FEITO
+6. Operador humano ....... [V] FEITO
+7. Canais ................ [ ] pendente (parcial)
+8. Identidade visual ..... [>] parcial
+9. Documentação .......... [ ] pendente
+
+================================================================================
+REGRA DE ORO: a tecnologia não muda; muda a linguagem, a
+demonstração e a métrica para falarem do cliente: continuidade,
+memória, zero repetição.
+================================================================================

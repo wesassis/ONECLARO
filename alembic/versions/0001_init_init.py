@@ -26,7 +26,6 @@ def upgrade() -> None:
         sa.Column('user_id', sa.UUID(), primary_key=True, server_default=sa.text('gen_random_uuid()')),
         sa.Column('last_channel', sa.Text(), nullable=False),
         sa.Column('current_intent', sa.Text(), nullable=False),
-        sa.Column('emotional_score', sa.SmallInteger(), sa.CheckConstraint('emotional_score BETWEEN 0 AND 100')),
         sa.Column('context_metadata', pg.JSONB(), nullable=False, server_default=sa.text("'{}'::jsonb")),
         sa.Column('updated_at', sa.DateTime(timezone=True), nullable=False, server_default=sa.text('NOW()')),
     )

@@ -20,7 +20,9 @@ class LLMIntentOutput(BaseModel):
     intent: Literal[
         "support_technical",
         "billing_dispute",
+        "plan_change",
         "cross_channel_handoff",
+        "out_of_scope",
         "general_inquiry",
     ]
     confidence: float = Field(ge=0.0, le=1.0)
@@ -128,6 +130,7 @@ class SessionDetailResponse(BaseModel):
     journey_start: datetime
     last_activity: datetime
     active_ticket: Optional[ActiveTicket] = None
+    ai_summary: Optional[str] = None
 
 
 class JourneyShadowRecord(BaseModel):
@@ -163,4 +166,7 @@ class KPIMetricsResponse(BaseModel):
     ces: KPIMetric
     fcr: KPIMetric
     consistency_score: KPIMetric
+    nps: KPIMetric
+    cost_per_contact: KPIMetric
+    ttm: KPIMetric
 

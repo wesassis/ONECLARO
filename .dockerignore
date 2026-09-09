@@ -1,0 +1,13 @@
+.git/
+.venv/
+__pycache__/
+*.pyc
+.env.local
+.pytest_cache/
+.claude/
+node_modules/
+frontend/
+gateway/node_modules/
+scratch/
+paperclip/
+instructionsBundle/

@@ -1,0 +1,186 @@
+================================================================================
+ROTEIRO DE APRESENTAÇÃO — ONECLARO (10 MINUTOS)
+Item 1 do checklist: Narrativa da apresentação
+================================================================================
+
+PRINCÍPIOS DESTE ROTEIRO
+1. Abre-se pela DOR (a pergunta), nunca por arquitetura.
+2. O caso Carlos vem ANTES (a dor) e DEPOIS (a promessa) no primeiro
+   bloco — a solução só aparece depois.
+3. Usam-se frases LITERAIS do briefing como credencial de escuta.
+4. Fecha-se com a regra da promessa: "se o cliente não repete,
+   vencemos".
+5. Tecnologia aparece no final, como meio — nunca como abertura.
+
+As falas entre [colchetes] são instruções de cena. As falas entre
+aspas são para serem ditas pelo apresentador.
+
+--------------------------------------------------------------------------------
+[0:00–1:30] ABERTURA — A PERGUNTA E O CARLOS (a dor)
+
+"Boa noite. Antes de qualquer coisa, quero fazer uma pergunta para
+vocês: quantas vezes vocês já contaram a mesma história para a mesma
+empresa? O CPF, o nome, o problema, de novo e de novo, em três
+telefones, três atendentes, três conversas?"
+
+"Vou apresentar o Carlos. Carlos é cliente da Claro há 38 meses.
+Plano Claro Fibra 500MB. A fatura dele veio 30 reais mais cara do
+que o contratado. Um problema simples."
+
+"O Carlos abre o WhatsApp da Claro e escreve: minha fatura veio
+errada. O atendimento pergunta CPF, nome, plano, número da conta.
+Ele responde. O problema não é resolvido ali, e ele é orientado a
+falar com o atendimento humano."
+
+"Carlos liga. O atendente pede de novo: CPF, nome, plano, fatura.
+Carlos conta tudo de novo. O atendente não sabe que ele já tinha
+contado no WhatsApp."
+
+"Carlos entra no aplicativo. A mesma história, pela terceira vez."
+
+"Reparem: o Carlos não está bravo com os trinta reais. Ele está
+decepcionado, porque a Claro não o reconhece. E quando um cliente
+sente que a marca não lembra dele, ele começa a desconfiar — e a
+desconfiança é o começo do cancelamento."
+
+"O nosso projeto inteiro nasce dessa história. E o que eu vou
+mostrar agora é como essa história pode terminar diferente."
+
+--------------------------------------------------------------------------------
+[1:30–3:00] A DOR COM AS PALAVRAS DELES (credencial de escuta)
+
+"Antes de apresentar a nossa solução, quero provar que nós ouvimos a
+Claro. Não viemos explicar o problema para vocês — viemos responder
+o que vocês nos disseram. Estas frases são de vocês, do briefing:"
+
+[Diga as frases abaixo — são literais do briefing, uma a uma.]
+
+"Para o cliente, é uma Claro só — não são 25 Claros."
+"Repetição de informações entre os canais."
+"Três WhatsApps, cada um com a sua inteligência."
+"Será que eu estou na Claro mesmo? Será que não é golpe?"
+"Se não resolve no digital, ele liga para o call center."
+"Três squads iam fazer três integrações idênticas."
+"Não é qualidade, é integração. Ótimos diferentes."
+"Não é um desafio que só com IA se resolve."
+"Se não teve vergonha de lançar, é porque demorou demais."
+
+"Cada uma dessas frases é uma dor. E cada dor tem um dono dentro da
+nossa solução. Nenhuma delas fica sem resposta."
+
+--------------------------------------------------------------------------------
+[3:00–4:30] A PROMESSA — O CARLOS DEPOIS
+
+"A nossa promessa é simples, e é a promessa da Claro: o cliente
+conta uma vez. A Claro não se esquece."
+
+"Voltando ao Carlos. Agora, com o nosso projeto:"
+
+"1. Carlos escreve no WhatsApp: minha fatura veio errada."
+"2. A plataforma responde: 'Entendi, Carlos. A fatura do seu plano
+   Fibra 500MB veio 30 reais a mais. Vou levar você a quem cuida de
+   faturas.' Sem perguntar CPF, sem perguntar nome, sem perguntar o
+   que ele já tinha dito."
+"3. Carlos é transferido. O atendente humano recebe o resumo da
+   conversa e abre dizendo: 'Carlos, já vi aqui a fatura que você
+   mencionou no WhatsApp. Vou corrigir.'"
+"4. Carlos não repete nada. O ticket nasce com toda a história. A
+   oferta de retenção é sugerida no contexto certo."
+
+"Carlos termina a conversa sentindo que a Claro mudou. Não foi a
+tecnologia que mudou. Foi a memória do relacionamento. A Claro
+lembrou dele."
+
+--------------------------------------------------------------------------------
+[4:30–6:00] A PROVA — O DEMO
+
+"Vou mostrar isso acontecendo agora, ao vivo."
+
+[Rodar o demo: Carlos inicia no WhatsApp (simulador) → handoff →
+painel do operador com a jornada, o resumo, o ticket e as sugestões.
+Destacar em voz alta o que acontece em cada passo.]
+
+"Reparem no que aconteceu: nada foi perguntado duas vezes. O
+atendente humano já sabia a história antes de atender. E a sugestão
+de retenção apareceu no contexto certo."
+
+"Uma observação importante: o que você viu aqui não é um novo
+chatbot. Os chatbots existem. A novidade é que o cliente não repete
+a história quando muda de canal. É essa a nossa régua."
+
+--------------------------------------------------------------------------------
+[6:00–7:30] POR QUE NÓS
+
+"Por que essa solução, e por que nós?"
+
+"Primeiro, porque não se resolve de dentro de um canal. Cada squad
+da Claro é excelente no seu pedaço — e foi por isso que chamamos o
+cenário de 'ótimos diferentes'. A solução não é fazer outro ótimo.
+É dar a todos eles a mesma memória."
+
+"Segundo, porque o cliente não quer outro aplicativo. Ele quer ser
+reconhecido onde ele já está: no WhatsApp, no site, no telefone."
+
+"Terceiro, porque ninguém hoje é dono da jornada inteira. Cada
+canal tem dono. A jornada inteira não tem. Nós escolhemos ser esse
+dono."
+
+"E uma palavra sobre tecnologia: a tecnologia existe e funciona.
+Mas ela é o meio, não a resposta. A resposta é o cliente que não
+repete."
+
+--------------------------------------------------------------------------------
+[7:30–9:00] O CAMINHO E A RÉGUA
+
+"Como vamos entregar isso? De forma incremental, como vocês
+pediram — porque o alvo muda de lugar."
+
+"Fase um, em 90 dias: um fluxo real, o fluxo de fatura e retenção,
+em dois canais — WhatsApp e atendimento humano. A meta é uma só: o
+Carlos não repete nada."
+
+"Fase dois, em seis a nove meses: três fluxos — atendimento, venda,
+suporte — em três canais — site, aplicativo e WhatsApp. Cada squad
+conecta uma vez e reutiliza para sempre."
+
+"Fase três: a Claro inteira conversando sobre uma memória, e o
+modelo pronto para ser levado para outras empresas com a mesma dor."
+
+"E a régua que vamos usar é a que a Claro já usa: NPS, CES, FCR e
+custo por contato. Mais uma métrica nossa, que resume a promessa: o
+índice de repetição. Toda vez que o cliente repete algo já dito, é
+uma falha nossa. A meta é zero."
+
+"Uma última palavra sobre métrica: quando o objetivo vira o próprio
+indicador, a gente fica cego — foi o que aconteceu com a Booking e
+as pousadas. O nosso norte não é a métrica. O norte é o cliente. O
+resultado é consequência."
+
+--------------------------------------------------------------------------------
+[9:00–10:00] O PEDIDO
+
+"O que a gente pede hoje é simples: uma chance de mostrar isso num
+fluxo real, em 90 dias, na régua de vocês."
+
+"Um fluxo de sofrimento real, o da fatura. Dois canais, WhatsApp e
+atendimento humano. E a régua do piloto é a promessa: o Carlos não
+repete nada."
+
+"Se em 90 dias o Carlos contar a história uma vez só, vencemos. Se
+ele tiver que contar de novo, o projeto não tem valor."
+
+"Obrigado. [Fim — e abrir para perguntas]"
+
+--------------------------------------------------------------------------------
+NOTAS DE APOIO PARA QUEM VAI APRESENTAR
+- Fale devagar na história do Carlos. É o momento de maior peso.
+- Ao dizer as frases literais, faça uma pausa depois de cada uma —
+  elas carregam credibilidade.
+- No demo, fale o que está acontecendo enquanto a tela muda. Não
+  deixe a tela falar sozinha.
+- Se perguntarem sobre tecnologia antes da hora, responda: "a
+  tecnologia existe, o que falta é a continuidade — vamos mostrar
+  agora como ela se comporta."
+- Se o demo falhar ao vivo, não desculpe o sistema: narre a
+  história e siga. A história é o produto.
+================================================================================

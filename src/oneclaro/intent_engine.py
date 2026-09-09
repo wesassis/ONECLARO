@@ -6,24 +6,82 @@ logger = logging.getLogger(__name__)
 INTENT_MAP: dict[str, list[str]] = {
     "greeting": ["olá", "oi", "bom dia", "boa tarde", "hello", "hey"],
     "farewell": ["tchau", "até logo", "adeus", "bye", "obrigado"],
-    "support": ["ajuda", "suporte", "problema", "erro", "help", "bug"],
+    "support": ["ajuda", "suporte", "problema", "erro", "help", "bug", "caiu", "caindo", "internet", "sinal", "lenta", "lento", "roteador", "wifi", "conexão", "conexao", "queda", "instável", "instavel"],
     "status": ["status", "andamento", "onde está", "progresso"],
     "billing": ["fatura", "pagamento", "boleto", "cobrança", "preço"],
     "info": ["informação", "como funciona", "o que é", "detalhes"],
+    "plan_change": [
+        "mudar de plano",
+        "trocar de plano",
+        "quero outro plano",
+        "novo plano",
+        "melhor plano",
+        "recomenda um plano",
+        "recomende um plano",
+        "qual você me recomenda",
+        "qual voce me recomenda",
+        "quais são os planos",
+        "quais sao os planos",
+        "opções de plano",
+        "opcoes de plano",
+        "mais velocidade",
+    ],
+    "out_of_scope": [
+        "dor de barriga",
+        "dor de cabeça",
+        "receita de",
+        "curso de",
+        "contabilidade",
+        "medicamento",
+        "doença",
+        "doenca",
+        "comida",
+        "receita",
+        "viagem",
+        "imposto de renda",
+        "consulta médica",
+        "consulta medica",
+        "médico",
+        "medico",
+        "advogado",
+        "psicólogo",
+        "psicologo",
+    ],
+    "cross_channel": [
+        "falei no whatsapp",
+        "falei pelo whatsapp",
+        "falei no telefone",
+        "falei pelo telefone",
+        "conversei no whatsapp",
+        "conversei pelo whatsapp",
+        "conversei no telefone",
+        "conversei pelo telefone",
+        "mandei mensagem no whatsapp",
+        "mandei mensagem pelo whatsapp",
+        "liguei antes",
+        "liguei para",
+        "liguei pra",
+        "liguei na claro",
+        "liguei no 106",
+    ],
 }
 
 PCEU_INTENT_MAP: dict[str, str] = {
-    "support_technical": "support",
-    "billing_dispute": "billing",
-    "cross_channel_handoff": "support",
-    "general_inquiry": "info",
+    "support": "support_technical",
+    "billing": "billing_dispute",
+    "info": "general_inquiry",
+    "plan_change": "plan_change",
+    "out_of_scope": "out_of_scope",
+    "cross_channel": "cross_channel_handoff",
 }
 
 REPLY_MAP: dict[str, str] = {
     "support_technical": "Identifiquei um problema técnico. Vou acionar nossa equipe de suporte para ajudar com o reparo.",
     "billing_dispute": "Recebi sua solicitação sobre faturamento. Vou verificar os detalhes e encaminhar ao setor financeiro.",
     "cross_channel_handoff": "Vi que você já conversou conosco em outro canal. Deixe-me recuperar seu histórico para dar continuidade.",
-    "general_inquiry": "Claro! Como posso ajudar você hoje?",
+    "general_inquiry": "Com certeza! Vou buscar essa informação para você e já retorno.",
+    "plan_change": "Posso te ajudar a encontrar o plano ideal! Deixa eu ver as opções disponíveis para o seu perfil.",
+    "out_of_scope": "Isso foge do que eu cuido por aqui, mas posso te ajudar com planos, fatura ou suporte técnico da Claro. Quer seguir por um desses?",
     "greeting": "Olá! Como posso ajudar você hoje?",
     "farewell": "Obrigado pelo contato. Até logo!",
     "support": "Vou transferir seu caso para nossa equipe de suporte.",
@@ -33,8 +91,8 @@ REPLY_MAP: dict[str, str] = {
     "unknown": "Não entendi completamente. Pode reformular?",
 }
 
-PCEU_INTENTS = {"support_technical", "billing_dispute", "cross_channel_handoff", "general_inquiry"}
-HANDOFF_INTENTS = {"support", "billing", "support_technical", "billing_dispute"}
+PCEU_INTENTS = {"support_technical", "billing_dispute", "cross_channel_handoff", "general_inquiry", "plan_change", "out_of_scope"}
+HANDOFF_INTENTS = {"support", "support_technical"}
 
 
 class IntentEngine:

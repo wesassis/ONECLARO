@@ -18,6 +18,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 
 def load_yaml(path: Path) -> dict:
     """Minimal YAML loader sufficient for our compose file."""
@@ -90,16 +92,24 @@ def load_yaml(path: Path) -> dict:
     return root
 
 
+@pytest.mark.unit
 def test_compose_yaml_syntax():
     compose_path = Path(__file__).resolve().parent.parent / "docker-compose.yml"
     assert compose_path.exists(), f"docker-compose.yml not found at {compose_path}"
     data = load_yaml(compose_path)
     assert "services" in data, "Missing 'services' key"
-    return data
 
 
-def test_postgres_service(data: dict):
-    services = data["services"]
+@pytest.fixture(scope="session")
+def compose_data() -> dict:
+    compose_path = Path(__file__).resolve().parent.parent / "docker-compose.yml"
+    assert compose_path.exists(), f"docker-compose.yml not found at {compose_path}"
+    return load_yaml(compose_path)
+
+
+@pytest.mark.unit
+def test_postgres_service(compose_data: dict):
+    services = compose_data["services"]
     assert "db" in services, "Missing 'db' service"
     db = services["db"]
     assert db.get("image") == "timescale/timescaledb:latest-pg16", \
@@ -109,11 +119,20 @@ def test_postgres_service(data: dict):
     assert "healthcheck" in db, "DB healthcheck required for Temporal resilience"
     hc = db["healthcheck"]
     assert hc.get("test") is not None, "DB healthcheck test must be defined"
-    return db
+    env = db.get("environment", {})
+    assert env.get("POSTGRES_DB") == "${POSTGRES_DB:-oneclaro}", \
+        f"POSTGRES_DB default must be 'oneclaro', got: {env.get('POSTGRES_DB')}"
+    assert env.get("POSTGRES_USER") == "${POSTGRES_USER:-oneclaro}", \
+        f"POSTGRES_USER default must be 'oneclaro', got: {env.get('POSTGRES_USER')}"
+    hc = db.get("healthcheck", {})
+    hc_test = " ".join(hc.get("test", [])) if isinstance(hc.get("test"), list) else str(hc.get("test", ""))
+    assert "-d oneclaro" in hc_test or "-d ${POSTGRES_DB:-oneclaro}" in hc_test, \
+        f"Healthcheck must target DB 'oneclaro', got test: {hc_test}"
 
 
-def test_redis_service(data: dict):
-    services = data["services"]
+@pytest.mark.unit
+def test_redis_service(compose_data: dict):
+    services = compose_data["services"]
     assert "redis" in services, "Missing 'redis' service"
     redis = services["redis"]
     assert redis.get("image") == "redis/redis-stack:latest", \
@@ -122,33 +141,78 @@ def test_redis_service(data: dict):
     assert any("6379" in str(p) for p in ports), "Redis must expose port 6379"
     assert any("8001" in str(p) for p in ports), "Redis Stack must expose port 8001 (RedisInsight UI)"
     assert "healthcheck" in redis, "Redis healthcheck required"
-    return redis
 
 
-def test_shared_network(data: dict):
-    services = data["services"]
+@pytest.mark.unit
+def test_shared_network(compose_data: dict):
+    services = compose_data["services"]
     db_net = services["db"].get("networks", [])
     redis_net = services["redis"].get("networks", [])
     assert any(n in redis_net for n in db_net), "db and redis must share at least one network"
-    networks = data.get("networks", {})
+    networks = compose_data.get("networks", {})
     shared = next((n for n in db_net if n in networks), None)
     assert shared is not None, "Shared network must be defined in networks"
     assert networks[shared].get("driver") == "bridge", "Network must use bridge driver"
 
 
-def test_volumes(data: dict):
-    vols = data.get("volumes", {})
+@pytest.mark.unit
+def test_volumes(compose_data: dict):
+    vols = compose_data.get("volumes", {})
     assert "postgres_data" in vols, "Missing postgres_data volume"
     assert "redis_data" in vols, "Missing redis_data volume"
     assert vols["postgres_data"].get("driver") == "local", "postgres_data must be local driver"
     assert vols["redis_data"].get("driver") == "local", "redis_data must be local driver"
 
 
+@pytest.mark.unit
+def test_network_name_pceu_mesh(compose_data: dict):
+    networks = compose_data.get("networks", {})
+    assert "pceu-mesh" in networks, "Network must be named 'pceu-mesh'"
+    assert networks["pceu-mesh"].get("driver") == "bridge", "pceu-mesh must use bridge driver"
+
+
+@pytest.mark.unit
+def test_mock_support_api_service(compose_data: dict):
+    services = compose_data["services"]
+    assert "mock-support-api" in services, "Missing 'mock-support-api' service"
+    svc = services["mock-support-api"]
+    assert svc.get("image") == "stoplight/prism:5", \
+        f"Unexpected mock-support-api image: {svc.get('image')}"
+    ports = svc.get("ports", [])
+    assert any("4010" in str(p) for p in ports), "mock-support-api must expose port 4010"
+    networks = svc.get("networks", [])
+    assert "pceu-mesh" in networks, "mock-support-api must be on pceu-mesh network"
+
+
+@pytest.mark.unit
+def test_mock_identity_api_service(compose_data: dict):
+    services = compose_data["services"]
+    assert "mock-identity-api" in services, "Missing 'mock-identity-api' service"
+    svc = services["mock-identity-api"]
+    assert svc.get("image") == "stoplight/prism:5", \
+        f"Unexpected mock-identity-api image: {svc.get('image')}"
+    ports = svc.get("ports", [])
+    assert any("4011" in str(p) for p in ports), "mock-identity-api must expose port 4011"
+    networks = svc.get("networks", [])
+    assert "pceu-mesh" in networks, "mock-identity-api must be on pceu-mesh network"
+
+
+@pytest.mark.unit
+def test_all_services_on_pceu_mesh(compose_data: dict):
+    services = compose_data["services"]
+    for name, svc in services.items():
+        nets = svc.get("networks", [])
+        assert "pceu-mesh" in nets, f"Service '{name}' must be on pceu-mesh network"
+
+
+@pytest.mark.unit
 def test_init_script_exists():
     init_path = Path(__file__).resolve().parent.parent / "init-scripts" / "01_init_shadow_layer.sh"
     assert init_path.exists(), "Shadow layer init script must exist"
     content = init_path.read_text()
     assert "CREATE SCHEMA" in content or "create schema" in content, "Init script must create schema"
+    assert "customer_journey_shadow" not in content, \
+        "Init script must NOT define customer_journey_shadow; Alembic owns the table"
 
 
 def main():
@@ -156,6 +220,10 @@ def main():
     test_postgres_service(data)
     test_redis_service(data)
     test_shared_network(data)
+    test_network_name_pceu_mesh(data)
+    test_mock_support_api_service(data)
+    test_mock_identity_api_service(data)
+    test_all_services_on_pceu_mesh(data)
     test_volumes(data)
     test_init_script_exists()
     print("All docker-compose tests passed.")

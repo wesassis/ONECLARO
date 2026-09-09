@@ -54,6 +54,7 @@ def _db_available() -> bool:
     return _probe_result
 
 
+@pytest.mark.integration
 def test_select_one():
     """SELECT 1 must return 1."""
     if not _db_available():
@@ -69,6 +70,7 @@ def test_select_one():
     asyncio.run(_inner())
 
 
+@pytest.mark.integration
 def test_customer_journey_shadow_table_exists():
     """The customer_journey_shadow table must exist after migration."""
     if not _db_available():
