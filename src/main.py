@@ -609,6 +609,17 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
 
     response = IntentEngine().generate_response(routed, model=model)
 
+    ai_reply = None
+    if model == "openrouter":
+        ai_reply = await OpenRouterClient().generate_reply(
+            message.content,
+            history=ctx_history,
+            context=session_record.context,
+            intent=intent,
+        )
+        if ai_reply:
+            response.reply = ai_reply
+
     if model == "guardrail_rejected":
         response.reply = AIFallbackHandler.resolve_fallback(
             "out_of_scope",
@@ -617,17 +628,13 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
             reason="Tentativa de injeção de prompt ou violação de segurança detectada."
         )
 
-    content_lower = message.content.lower()
-    ctx_history = []
-    if session_record.context and isinstance(session_record.context, dict):
-        ctx_history = session_record.context.get("history", [])
-
-    # Memory-aware replies: prove the platform remembers the customer (pitch §4).
-    contextual = build_contextual_reply(
-        intent, session_record.context, message.content, ctx_history, message.channel
-    )
-    if contextual:
-        response.reply = contextual
+    # Memory-aware replies: fallback if real AI is unavailable
+    if not ai_reply and model != "guardrail_rejected":
+        contextual = build_contextual_reply(
+            intent, session_record.context, message.content, ctx_history, message.channel
+        )
+        if contextual:
+            response.reply = contextual
 
     # Billing: query the (mocked) billing API and bring the boleto to the CLIENT
     # in the chat, not only to the operator panel (JIT context on the client side).
@@ -729,10 +736,19 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
 
     live_demo = build_live_demo_reply(message.content, message.channel, session_record.context or {})
     if live_demo:
-        response.reply, demo_stage = live_demo
+        demo_reply, demo_stage = live_demo
         demo_context = dict(session_record.context or {})
         demo_context["demo_stage"] = demo_stage
         session_record.context = demo_context
+        if not ai_reply:
+            response.reply = demo_reply
+
+    if any(k in content_lower for k in ["li e aceito", "aceito os termos", "aceito o novo plano"]):
+        ctx = dict(session_record.context or {})
+        ctx["plan"] = "Claro Fibra 1GB"
+        ctx["journeyStatus"] = "completed_plan_change"
+        ctx["demo_stage"] = 6
+        session_record.context = ctx
 
     entry = {
         "id": f"msg-{message.session_id}-{datetime.now(timezone.utc).timestamp()}",

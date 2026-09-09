@@ -130,36 +130,115 @@ function presentationSession(state: PresentationState): SessionStatus {
   };
 }
 
+const OPENROUTER_KEY = (import.meta as any).env?.VITE_OPENROUTER_API_KEY || '';
+
+async function callOpenRouterDirect(
+  content: string,
+  history: ChatHistoryEntry[],
+  stage: number
+): Promise<{ reply: string; intent: string; stage: number } | null> {
+  try {
+    const sysPrompt = `Você é a Clara, a assistente virtual de inteligência artificial oficial da Claro.
+Atenda o cliente Carlos Mendes (38 meses de fidelidade, Claro Fibra 500MB).
+Diretrizes obrigatórias:
+1. Se o cliente elogiar a conexão (ex: "internet muito boa", "tá ótima"), comemore e agradeça cordialmente. NUNCA diga que a internet está lenta se ele disse que está boa!
+2. Se o cliente relatar lentidão ou que trabalha com grandes arquivos/vídeos, analise o perfil de alto consumo de upload e ofereça o upgrade para o Claro Fibra 1GB por R$ 119,90/mês.
+3. Se o cliente disser que leu e aceitou os termos ("Eu li e aceito os termos", "aceito os termos"), confirme a ativação imediata do Claro Fibra 1GB por R$ 119,90/mês no perfil dele.
+4. Se o cliente agradecer ("muito obrigado", "era só isso"), encerre com simpatia.
+5. NUNCA mencione concorrentes (Vivo, TIM, Oi).
+6. Responda em no máximo 2 a 3 frases.`;
+
+    const messages: Array<{ role: string; content: string }> = [
+      { role: 'system', content: sysPrompt },
+    ];
+    for (const h of history.slice(-4)) {
+      messages.push({ role: h.role, content: h.content });
+    }
+    messages.push({ role: 'user', content });
+
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${OPENROUTER_KEY}`,
+        'HTTP-Referer': 'https://oneclaro.claro.com.br',
+        'X-Title': 'ONECLARO AI Copilot',
+      },
+      body: JSON.stringify({
+        model: 'qwen/qwen-2.5-7b-instruct',
+        messages,
+        temperature: 0.6,
+        max_tokens: 180,
+      }),
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      const reply = data.choices?.[0]?.message?.content?.trim();
+      if (reply) {
+        let newStage = stage;
+        const lower = content.toLowerCase();
+        if (/vídeo|video|arquivo|upload/.test(lower)) newStage = 3;
+        if (/termos|aceito|aceitar/.test(lower)) newStage = 6;
+        if (/obrigado|valeu/.test(lower) && stage >= 5) newStage = 7;
+        return { reply, intent: 'general_inquiry', stage: newStage };
+      }
+    }
+  } catch (err) {
+    console.warn("Direct OpenRouter call failed:", err);
+  }
+  return null;
+}
+
 function presentationReply(content: string, channel: string, state: PresentationState): { reply: string; stage: number; intent: string } {
   const lower = content.toLowerCase();
-  if (state.stage === 0) {
+
+  // 1. Positive sentiment: user praised the connection
+  if (/boa|ótima|otima|excelente|rápida|rapida|maravilha|perfeita|gostando|tudo bem|tudo certo/.test(lower) && !/não|nao|nem|pouco/.test(lower)) {
     return {
-      reply: 'Entendi, Carlos. Internet lenta atrapalha mesmo. Já analisei sua conexão Claro Fibra 500MB e encontrei um padrão importante: o consumo de upload e download está muito elevado. Você tem utilizado a conexão para arquivos grandes ou atividades que exigem bastante velocidade?',
-      stage: 2,
-      intent: 'support_technical',
+      reply: 'Que excelente notícia, Carlos! Fico muito feliz que a sua conexão Claro Fibra 500MB esteja funcionando perfeitamente hoje. Estou sempre por aqui caso precise de qualquer suporte, consulta de faturas ou benefícios da sua conta!',
+      stage: state.stage,
+      intent: 'general_inquiry',
     };
   }
-  if (state.stage === 1) {
+
+  // 2. Terms acceptance
+  if (/termos|aceito|aceitar|li e aceito|novo plano/.test(lower)) {
     return {
-      reply: 'Entendi, Carlos. Já analisei sua conexão e encontrei um consumo elevado de upload e download. Você tem utilizado a conexão para arquivos grandes ou atividades que exigem bastante velocidade?',
-      stage: 2,
-      intent: 'support_technical',
+      reply: 'Perfeito, Carlos! Seu novo plano Claro Fibra 1GB por R$ 119,90/mês foi ativado com sucesso. Seu modem ONT foi calibrado remotamente para máxima estabilidade de upload e o status já foi atualizado no seu perfil. Posso te ajudar com algo mais?',
+      stage: 6,
+      intent: 'plan_change',
     };
   }
-  if (state.stage === 2 && /arquivo|vídeo|video|edição|edicao|trabalho/.test(lower)) {
+
+  // 3. Gratitude / Closure
+  if (/obrigad|valeu|era só|era so|valeu mesmo|excelente|perfeito/.test(lower) && state.stage >= 5) {
     return {
-      reply: 'Agora faz sentido, Carlos. Grandes arquivos de edição de vídeo exigem bastante upload e download. Para esse perfil, encontrei uma oferta: Claro Fibra 1GB por R$ 119,90 nos próximos 12 meses, com instalação gratuita. Quer mudar de plano?',
+      reply: 'Imagina, Carlos! Seus projetos vão subir rapidinho agora com 1 Giga de velocidade. Qualquer coisa, a nossa conversa continua por aqui ou lá no WhatsApp. Bom trabalho!',
+      stage: 7,
+      intent: 'cross_channel_handoff',
+    };
+  }
+
+  // 4. Video editing / large files
+  if (/arquivo|vídeo|video|edição|edicao|trabalho|upload/.test(lower)) {
+    return {
+      reply: 'Agora faz sentido, Carlos! Grandes arquivos de edição de vídeo exigem bastante taxa de upload. Para o seu perfil, localizei uma condição especial: Claro Fibra 1GB por R$ 119,90 nos primeiros 12 meses, com instalação gratuita. Quer que eu prepare a mudança de plano?',
       stage: 3,
       intent: 'plan_change',
     };
   }
-  if (state.stage === 2) {
+
+  // 5. Technical complaint (slowness, down, red light)
+  if (/lenta|lento|lentid|caiu|caindo|sinal|roteador|wifi|ruim|oscilando|vermelha/.test(lower)) {
     return {
-      reply: 'Entendi. Você utiliza a conexão para trabalho ou para arquivos grandes? Quero relacionar o consumo ao seu perfil antes de recomendar um plano.',
+      reply: 'Entendi, Carlos. Já analisei sua conexão Claro Fibra 500MB e identifiquei uma oscilação no tráfego de rede. Você tem utilizado a conexão para arquivos grandes ou atividades que exigem bastante velocidade de upload?',
       stage: 2,
       intent: 'support_technical',
     };
   }
+
+  // 6. Plan change acceptance in WhatsApp
   if (state.stage === 3 && channel === 'whatsapp') {
     return {
       reply: `Perfeito, ${PRESENTATION_CUSTOMER.name}! A mudança para o ${PRESENTATION_CUSTOMER.plan} foi concluída pelo WhatsApp com a condição promocional de R$ ${presentationPrice()} por 12 meses. A ativação já está confirmada no sistema.`,
@@ -167,6 +246,8 @@ function presentationReply(content: string, channel: string, state: Presentation
       intent: 'plan_change',
     };
   }
+
+  // 7. Transition to Web Portal
   if (state.stage === 4 && channel === 'web') {
     return {
       reply: presentationPortalGreeting(),
@@ -174,6 +255,7 @@ function presentationReply(content: string, channel: string, state: Presentation
       intent: 'cross_channel_handoff',
     };
   }
+
   if (state.stage === 5) {
     return {
       reply: 'Sim! Seu modem já foi atualizado remotamente e o sinal de 1 Giga está 100% liberado. Como você mencionou no WhatsApp que trabalha com edição de vídeo, otimizei a sua rede para priorizar a estabilidade de upload de grandes arquivos. Posso te ajudar com mais alguma coisa?',
@@ -181,17 +263,11 @@ function presentationReply(content: string, channel: string, state: Presentation
       intent: 'plan_change',
     };
   }
-  if (state.stage === 6) {
-    return {
-      reply: 'Imagina, Carlos! Seus projetos vão subir rapidinho agora. Qualquer coisa, a nossa conversa continua por aqui ou lá no WhatsApp. Bom trabalho!',
-      stage: 7,
-      intent: 'cross_channel_handoff',
-    };
-  }
+
   return {
-    reply: 'A jornada do Carlos foi concluída. O contexto continua disponível para consulta no Portal e na visão Demo.',
+    reply: 'Olá, Carlos! Sou a Clara, assistente da Claro. Estou conectada ao seu contrato Claro Fibra 500MB e pronta para ajudar com dúvidas, suporte ou novidades da sua conta. Como posso ajudar você hoje?',
     stage: state.stage,
-    intent: 'plan_change',
+    intent: 'general_inquiry',
   };
 }
 
@@ -439,8 +515,49 @@ export async function sendMessage(
       handoff_reason: data.handoffReason || null,
     };
   } catch {
-    // 3. Resilient offline fallback if servers are disconnected
     const state = presentationState();
+
+    // 3. Try direct OpenRouter Cloud AI call (Real Generative AI)
+    const directAi = await callOpenRouterDirect(content, state.history, state.stage);
+    if (directAi) {
+      const now = new Date().toISOString();
+      const userEntry: ChatHistoryEntry = {
+        id: `ai-user-${Date.now()}`,
+        session_id: sessionId,
+        role: 'user',
+        content,
+        channel,
+        intent: directAi.intent,
+        created_at: now,
+      };
+      const assistantEntry: ChatHistoryEntry = {
+        id: `ai-assistant-${Date.now()}`,
+        session_id: sessionId,
+        role: 'assistant',
+        content: directAi.reply,
+        channel,
+        intent: directAi.intent,
+        created_at: new Date(Date.now() + 1).toISOString(),
+      };
+      savePresentationState({
+        stage: directAi.stage,
+        channel,
+        history: [...state.history, userEntry, assistantEntry],
+        journeyStatus: directAi.stage >= 6 ? 'completed_plan_change' : state.journeyStatus,
+      });
+      if (directAi.stage >= 6) activatePresentationPlan();
+      return {
+        session_id: sessionId,
+        reply: directAi.reply,
+        confidence: 0.98,
+        intent_used: directAi.intent,
+        context_updated: { demo_stage: directAi.stage },
+        handoff_required: false,
+        handoff_reason: null,
+      };
+    }
+
+    // 4. Semantic contextual offline fallback
     const result = presentationReply(content, channel, state);
     const now = new Date().toISOString();
     const userEntry: ChatHistoryEntry = {
@@ -467,6 +584,7 @@ export async function sendMessage(
       history: [...state.history, userEntry, assistantEntry],
       journeyStatus: result.stage >= 4 ? 'completed_plan_change' : state.journeyStatus,
     });
+    if (result.stage >= 6) activatePresentationPlan();
     return {
       session_id: sessionId,
       reply: result.reply,

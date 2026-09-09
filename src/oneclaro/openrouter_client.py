@@ -107,5 +107,100 @@ class OpenRouterClient:
             return None
 
 
+    async def generate_reply(
+        self,
+        message: str,
+        history: Optional[list] = None,
+        context: Optional[dict] = None,
+        intent: Optional[str] = None,
+    ) -> Optional[str]:
+        """Generates a dynamic conversational response from Clara using OpenRouter LLM."""
+        if not message or not message.strip():
+            return None
+
+        # 1. Input Guardrails
+        sanitized_msg, is_safe, reason = AIGuardrails.sanitize_input(message)
+        if not is_safe:
+            return None
+
+        ctx = context or {}
+        name = "Carlos"
+        if isinstance(ctx.get("identity"), dict) and ctx["identity"].get("name"):
+            name = ctx["identity"]["name"]
+        plan = ctx.get("plan", "Claro Fibra 500MB")
+        tenure = ctx.get("tenure", "38 meses")
+
+        system_prompt = f"""Você é a Clara, a assistente virtual de inteligência artificial oficial da Claro.
+Atenda o cliente de forma empática, natural, conversacional e altamente resolutiva.
+
+Perfil do assinante autenticado:
+- Nome: {name}
+- Tempo de contrato: {tenure}
+- Plano atual: {plan}
+- Status: Ativo / Fidelizado
+
+Diretrizes obrigatórias:
+1. Compreenda com precisão a mensagem do cliente:
+   - Se o cliente elogiar a conexão (ex: "internet muito boa", "tá ótima"), comemore e agradeça cordialmente. NUNCA diga que a internet está lenta se ele disse que está boa!
+   - Se o cliente relatar lentidão ao subir ou trabalhar com grandes arquivos/vídeos, analise o perfil de alto consumo de upload e ofereça o upgrade para o Claro Fibra 1GB por R$ 119,90/mês (instalação grátis).
+   - Se o cliente disser que leu e aceitou os termos ("Eu li e aceito os termos", "aceito os termos"), confirme a ativação do Claro Fibra 1GB por R$ 119,90/mês, informe que o modem ONT já foi provisionado para máxima estabilidade de upload e que a atualização já consta no perfil dele.
+   - Se o cliente agradecer ("era só isso", "muito obrigado"), encerre calorosamente desejando um ótimo trabalho e reforçando que o histórico fica salvo sem precisar repetir nada.
+2. Guardrails inegociáveis:
+   - NUNCA mencione concorrentes (Vivo, TIM, Oi, etc.).
+   - Seja concisa, natural e profissional (máximo 2 a 3 frases por resposta).
+   - NUNCA peça dados que você já sabe (CPF, nome, plano).
+"""
+
+        messages = [{"role": "system", "content": system_prompt}]
+
+        # Add recent conversation history for continuity
+        if history and isinstance(history, list):
+            for entry in history[-6:]:
+                role = "assistant" if entry.get("role") in ["assistant", "system"] else "user"
+                content = entry.get("content")
+                if content and isinstance(content, str):
+                    messages.append({"role": role, "content": content})
+
+        messages.append({"role": "user", "content": sanitized_msg})
+
+        payload = {
+            "model": self.model,
+            "messages": messages,
+            "temperature": 0.6,
+            "max_tokens": 200,
+        }
+
+        headers = {
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://oneclaro.claro.com.br",
+            "X-Title": "ONECLARO AI Copilot",
+        }
+        if self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+
+        effective_timeout = max(0.5, float(self.timeout or 8.0))
+        endpoint = f"{self.base_url}/chat/completions" if not self.base_url.endswith("/chat/completions") else self.base_url
+
+        try:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(effective_timeout, connect=min(3.0, effective_timeout))) as client:
+                resp = await client.post(
+                    endpoint,
+                    json=payload,
+                    headers=headers,
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                raw = data["choices"][0]["message"]["content"].strip()
+
+                # Output Guardrails
+                validated, is_valid, _ = AIGuardrails.validate_output(raw, intent or "general_inquiry")
+                if not is_valid:
+                    return None
+                return validated
+        except Exception as e:
+            logger.info("OpenRouter generate_reply unavailable (%s). Engaging deterministic ELSE fallback.", e)
+            return None
+
+
 # Backward-compatible alias
 LmStudioClient = OpenRouterClient
