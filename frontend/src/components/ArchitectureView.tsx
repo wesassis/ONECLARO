@@ -4,6 +4,7 @@ interface NodeDetail {
   id: string
   label: string
   sublabel: string
+  c4Type: string
   category: 'ingress' | 'edge' | 'runtime' | 'storage' | 'upstream'
   dockerService: string
   image: string
@@ -21,10 +22,11 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
   'client-ingress': {
     id: 'client-ingress',
     label: 'Client Ingress Gate',
-    sublabel: 'Meta Webhook & Web SPA',
+    sublabel: 'Meta Webhooks & Minha Claro SPA',
+    c4Type: '[External Touchpoints / TLS Termination]',
     category: 'ingress',
     dockerService: 'external-ingress',
-    image: 'nginx:1.25-alpine (Edge Ingress)',
+    image: 'nginx:1.25-alpine',
     ports: ['80:80', '443:443'],
     network: 'public-wan',
     protocol: 'HTTPS / TLS 1.3 / HTTP/2',
@@ -47,15 +49,16 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
   },
   'api-gateway': {
     id: 'api-gateway',
-    label: 'Express API Gateway',
-    sublabel: 'Reverse Proxy & PRISM Normalizer',
+    label: 'api-gateway',
+    sublabel: 'Express Reverse Proxy & Normalizer',
+    c4Type: '[Container: Node.js 20 / Express / TypeScript]',
     category: 'edge',
     dockerService: 'api-gateway',
-    image: 'node:20-alpine (custom build)',
+    image: 'node:20-alpine (gateway/Dockerfile)',
     ports: ['5000:5000'],
     network: 'pceu-mesh',
     protocol: 'HTTP/1.1 REST, JWT HS256',
-    concurrencyModel: 'Node.js Single Thread Libuv Event Loop',
+    concurrencyModel: 'Single-thread Libuv Event Loop',
     memoryLimit: '512 MB',
     envVars: {
       PORT: '5000',
@@ -64,29 +67,31 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
       FASTAPI_URL: 'http://oneclaro-backend:8000',
       DATABASE_URL: 'postgresql://oneclaro:***@db:5432/oneclaro',
       MOCK_SUPPORT_API_URL: 'http://mock-support-api:4010',
-      MOCK_IDENTITY_API_URL: 'http://mock-identity-api:4011'
+      MOCK_IDENTITY_API_URL: 'http://mock-identity-api:4011',
+      NODE_ENV: 'production'
     },
     routesOrEndpoints: [
-      'GET /health',
-      'POST /api/v1/auth/login',
-      'POST /api/v1/chat/message',
-      'GET /api/v1/journey/session/:id',
-      'POST /api/v1/admin/handoff/resolve',
-      'GET /api/v1/analytics/kpis'
+      'GET /health -> { status: "healthy", services: [...] }',
+      'POST /api/v1/auth/login -> JWT issuance',
+      'POST /api/v1/chat/message -> Proxy to FastAPI',
+      'GET /api/v1/journey/session/:id -> Session state',
+      'POST /api/v1/admin/handoff/resolve -> Handoff resolution',
+      'GET /api/v1/analytics/kpis -> Analytics stream'
     ],
     dataContracts: [
-      'Identity PRISM Schema (OpenAPI 3.0)',
-      'Gateway Bearer Auth Header (Authorization: Bearer <jwt>)',
-      'Context Normalization Envelope { session_id, payload, origin }'
+      'Auth Envelope: Authorization: Bearer <jwt_token>',
+      'Normalization Envelope: { session_id, payload, channel, timestamp }',
+      'Identity PRISM Contract: /specs/identity-api-openapi.yml'
     ]
   },
   'oneclaro-backend': {
     id: 'oneclaro-backend',
-    label: 'ONECLARO Core API',
-    sublabel: 'FastAPI Python 3.13 Engine',
+    label: 'oneclaro-backend',
+    sublabel: 'PCEU Core Orchestrator API',
+    c4Type: '[Container: Python 3.13 / FastAPI / AsyncIO]',
     category: 'runtime',
     dockerService: 'oneclaro-backend',
-    image: 'python:3.13-slim (uvicorn worker)',
+    image: 'python:3.13-slim (Dockerfile)',
     ports: ['8000:8000'],
     network: 'pceu-mesh',
     protocol: 'ASGI HTTP/2, AsyncPG Wire, RESP3',
@@ -95,8 +100,8 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
     envVars: {
       DATABASE_URL: 'postgresql+asyncpg://oneclaro:***@db:5432/oneclaro',
       REDIS_URL: 'redis://redis:6379/0',
-      LM_STUDIO_URL: 'https://openrouter.ai/api or http://host.docker.internal:1234/v1',
-      LM_STUDIO_MODEL: 'google/gemma-3-4b-it or qwen2.5-7b-instruct',
+      LM_STUDIO_URL: '${LM_STUDIO_URL:-https://openrouter.ai/api}',
+      LM_STUDIO_MODEL: '${LM_STUDIO_MODEL:-google/gemma-3-4b-it}',
       MOCK_SUPPORT_API_URL: 'http://mock-support-api:4010',
       MOCK_IDENTITY_API_URL: 'http://mock-identity-api:4011',
       DUCKDB_ENABLED: 'true'
@@ -117,38 +122,40 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
   },
   'intent-engine': {
     id: 'intent-engine',
-    label: 'Intent & Zero-Repetition Subsystem',
-    sublabel: 'PCEU Intent Engine + Fact Hasher',
+    label: 'Intent & Zero-Repetition Engine',
+    sublabel: 'PCEU Intent Classifier + Fact Graph',
+    c4Type: '[Component: In-Process Module (src.oneclaro)]',
     category: 'runtime',
-    dockerService: 'internal (oneclaro-backend)',
-    image: 'in-process module (src.oneclaro.intent_engine)',
-    ports: ['Internal IPC'],
-    network: 'in-memory',
-    protocol: 'Direct Python C-API Memory Call',
-    concurrencyModel: 'Native synchronous / threadpool execution',
-    memoryLimit: 'Embedded in Core',
+    dockerService: 'in-process (oneclaro-backend)',
+    image: 'embedded in oneclaro-backend',
+    ports: ['In-Memory C-API'],
+    network: 'local process space',
+    protocol: 'Native Python Memory Call (Zero Overhead)',
+    concurrencyModel: 'GIL thread-safe coroutine',
+    memoryLimit: 'Shared with backend',
     envVars: {
-      INTENT_CONFIDENCE_THRESHOLD: '0.65',
-      FACT_HASH_ALGORITHM: 'SHA-256 tripla (subject, predicate, object)',
-      WINDOW_DEDUPLICATION_HOURS: '48'
+      PCEU_INTENTS: 'plan_change, support_technical, billing_inquiry, retention_risk, general',
+      CONFIDENCE_FLOOR: '0.65',
+      FACT_HASH_ALGO: 'SHA-256 (entity, predicate, value)'
     },
     routesOrEndpoints: [
-      'IntentEngine.classify_intent(text: str) -> (intent: str, confidence: float)',
+      'IntentEngine.classify(text: str) -> (intent: str, score: float)',
       'RepetitionEngine.extract_facts(history: list) -> Set[FactTuple]',
-      'RepetitionEngine.filter_redundant_queries(prompt: str, known_facts: Set) -> str'
+      'RepetitionEngine.filter_redundancy(prompt: str, known: Set) -> str'
     ],
     dataContracts: [
-      'PCEU_INTENTS: [plan_change, support_technical, billing_inquiry, retention_risk, general]',
-      'FactTuple: (entity_id: str, field: str, value: str, verified_at: timestamp)'
+      'IntentClassTuple: ("support_technical", 0.942)',
+      'FactTuple: (customer_cpf, "upload_saturated", "true", timestamp)'
     ]
   },
   'lm-studio': {
     id: 'lm-studio',
-    label: 'Inference Engine (SLM / LLM)',
-    sublabel: 'Qwen 2.5 7B / Gemma 3 Local Server',
+    label: 'LM Studio / Local Inference',
+    sublabel: 'Qwen 2.5 7B / Gemma-3-4B Daemon',
+    c4Type: '[External Host Service / vLLM Socket]',
     category: 'upstream',
-    dockerService: 'lm-studio / host runner',
-    image: 'llama.cpp runtime / vLLM server',
+    dockerService: 'host.docker.internal:1234',
+    image: 'llama.cpp runtime / vLLM engine',
     ports: ['1234:1234'],
     network: 'host-gateway (host.docker.internal)',
     protocol: 'HTTP/1.1 OpenAI-compatible completions API',
@@ -167,42 +174,44 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
       'GET /health'
     ],
     dataContracts: [
-      'OpenAI ChatCompletionRequest { model, messages, temperature, max_tokens }',
-      'OpenAI ChatCompletionResponse { id, choices: [{ message: { content, role } }] }'
+      'OpenAI ChatCompletionRequest { model, messages, temperature }',
+      'OpenAI ChatCompletionResponse { id, choices: [{ message: { content } }] }'
     ]
   },
   'redis-stack': {
     id: 'redis-stack',
-    label: 'Redis State Synapse',
-    sublabel: 'In-Memory Context & Lock Manager',
+    label: 'oneclaro-redis',
+    sublabel: 'Redis Stack 7.2 (Context Memory)',
+    c4Type: '[Database / In-Memory Cache: RESP3 LRU]',
     category: 'storage',
     dockerService: 'oneclaro-redis',
     image: 'redis/redis-stack:latest',
-    ports: ['6379:6379', '8001:8001 (RedisInsight)'],
+    ports: ['6379:6379', '8001:8001 (Insight UI)'],
     network: 'pceu-mesh',
-    protocol: 'RESP3 (Redis Serialization Protocol)',
-    concurrencyModel: 'Single-threaded I/O Multiplexing (Reactor pattern)',
-    memoryLimit: '512 MB (allkeys-lru eviction)',
+    protocol: 'RESP3 (Redis Serialization Protocol v3)',
+    concurrencyModel: 'Single-threaded I/O Multiplexing (Reactor)',
+    memoryLimit: '512 MB (allkeys-lru)',
     envVars: {
       REDIS_ARGS: '--maxmemory 512mb --maxmemory-policy allkeys-lru',
       DATA_VOLUME: '/data'
     },
     routesOrEndpoints: [
-      'HGETALL session:<session_id>:context',
-      'SETEX handoff:<token> 86400 <session_json>',
-      'LPUSH session:<session_id>:events <event_blob>',
-      'EXPIRE session:<session_id>:cache 3600'
+      'HGETALL session:<id>:context',
+      'SETEX handoff:<token> 86400 <json>',
+      'LPUSH session:<id>:events <blob>',
+      'EXPIRE session:<id>:cache 3600'
     ],
     dataContracts: [
-      'Key: session:{id}:context -> Hash { plan, tenure, facts, intent, stage }',
-      'Key: handoff:tok_{hash} -> String JSON with full cross-channel snapshot',
-      'Key: lock:{session_id} -> Redlock distributed mutex (TTL 5000ms)'
+      'Key: session:{id}:context -> Hash { plan, tenure, facts, intent }',
+      'Key: handoff:tok_{uuid} -> String JSON snapshot for cross-channel',
+      'Key: lock:{session_id} -> Redlock distributed mutex'
     ]
   },
   'postgres-db': {
     id: 'postgres-db',
-    label: 'PostgreSQL 16 / TimescaleDB',
-    sublabel: 'Persistent Ledger & Event Log',
+    label: 'oneclaro-postgres',
+    sublabel: 'TimescaleDB / PostgreSQL 16',
+    c4Type: '[Database / Relational Timeseries: SQL Wire 3.0]',
     category: 'storage',
     dockerService: 'oneclaro-postgres',
     image: 'timescale/timescaledb:latest-pg16',
@@ -212,55 +221,58 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
     concurrencyModel: 'Process-per-connection with AsyncPG Pool (min: 5, max: 20)',
     memoryLimit: '1024 MB',
     envVars: {
-      POSTGRES_USER: 'oneclaro',
-      POSTGRES_PASSWORD: 'oneclaro_dev',
-      POSTGRES_DB: 'oneclaro',
+      POSTGRES_USER: '${POSTGRES_USER:-oneclaro}',
+      POSTGRES_PASSWORD: '${POSTGRES_PASSWORD:-oneclaro_dev}',
+      POSTGRES_DB: '${POSTGRES_DB:-oneclaro}',
       TZ: 'America/Sao_Paulo',
-      ALEMBIC_VERSION: '0004_cross_channel_retention_trigger'
+      ALEMBIC_HEAD: '0004_cross_channel_retention_trigger'
     },
     routesOrEndpoints: [
       'SELECT * FROM customer_profiles WHERE cpf = $1',
-      'INSERT INTO session_ledger (session_id, channel, payload, created_at) VALUES (...)',
-      'UPDATE journey_state SET status = $1, updated_at = NOW() WHERE id = $2',
-      'SELECT hypertable_summary FROM timescale_events'
+      'INSERT INTO session_ledger (session_id, channel, facts, event_type)',
+      'UPDATE journey_state SET status = $1 WHERE id = $2',
+      'SELECT version_num FROM alembic_version'
     ],
     dataContracts: [
-      'Table: customer_profiles (id UUID PK, cpf VARCHAR(14) UNIQUE, plan VARCHAR, created_at TIMESTAMPTZ)',
-      'Table: session_ledger (id BIGSERIAL PK, session_id VARCHAR, event_type VARCHAR, data JSONB)',
-      'Table: alembic_version (version_num VARCHAR(32) PRIMARY KEY)'
+      'Table: customer_profiles (id UUID, cpf VARCHAR(14), plan_code VARCHAR)',
+      'Table: session_ledger (id BIGSERIAL, session_id VARCHAR, context_snapshot JSONB)',
+      'Alembic Migrations: 0001_init, 0002_sprint2, 0003_profiles, 0004_retention'
     ]
   },
   'duckdb-analytics': {
     id: 'duckdb-analytics',
-    label: 'DuckDB OLAP Analytics',
-    sublabel: 'Columnar Vectorized Engine',
+    label: 'DuckDB Engine',
+    sublabel: 'In-Process OLAP Vector Engine',
+    c4Type: '[Component / Columnar Analytics: Apache Arrow]',
     category: 'storage',
-    dockerService: 'in-process (FastAPI state)',
+    dockerService: 'in-process (FastAPI app.state)',
     image: 'duckdb C++ lib binding via python duckdb>=1.0.0',
-    ports: ['In-Process Memory Pointer'],
-    network: 'host memory bus',
-    protocol: 'Apache Arrow IPC / Direct C Data Interface',
+    ports: ['In-Memory RAM Pointer'],
+    network: 'internal memory bus',
+    protocol: 'Apache Arrow C-Data Interface',
     concurrencyModel: 'Multi-threaded vectorized chunk scanner',
     memoryLimit: '256 MB RAM',
     envVars: {
+      DUCKDB_ENABLED: 'true',
       DUCKDB_MEMORY_LIMIT: '256MB',
       DUCKDB_THREADS: '4'
     },
     routesOrEndpoints: [
       'AnalyticsEngine.initialize() -> Attach Postgres connection',
-      'AnalyticsEngine.compute_fcr(window_days: int = 7) -> float',
-      'AnalyticsEngine.compute_ces(sample_size: int = 500) -> float',
+      'AnalyticsEngine.compute_fcr(window_days=7) -> float',
+      'AnalyticsEngine.compute_ces(sample_size=500) -> float',
       'AnalyticsEngine.get_kpi_matrix() -> KPIMetricsResponse'
     ],
     dataContracts: [
-      'Arrow Table: session_aggregates (session_id STRING, duration_sec INT, channel_hops INT, resolved_first BOOL)',
-      'Output Struct: { fcr: float, ces: float, tmo_sec: float, timestamp: str }'
+      'Arrow Table: session_aggregates (session_id, duration_sec, resolved_first)',
+      'Struct: { fcr: float, ces: float, tmo_sec: float, timestamp: str }'
     ]
   },
-  'prism-support': {
-    id: 'prism-support',
-    label: 'Stoplight Prism (Support & Telemetry)',
-    sublabel: 'Shadow Layer Mock Server',
+  'mock-support-api': {
+    id: 'mock-support-api',
+    label: 'mock-support-api',
+    sublabel: 'Stoplight Prism v5 (Shadow Layer)',
+    c4Type: '[Mock Server / Contract Adapter: OpenAPI 3.1]',
     category: 'upstream',
     dockerService: 'pceu-mock-support',
     image: 'stoplight/prism:5',
@@ -270,24 +282,27 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
     concurrencyModel: 'Node.js event loop',
     memoryLimit: '256 MB',
     envVars: {
-      PORT: '4010',
+      COMMAND: 'mock -p 4010 /specs/shadow-layer-openapi.yml --host 0.0.0.0 --errors',
       SPEC_FILE: '/specs/shadow-layer-openapi.yml',
-      OPTIONS: '--host 0.0.0.0 --errors --no-multiprocess'
+      CONTAINER_NAME: 'pceu-mock-support'
     },
     routesOrEndpoints: [
-      'GET /api/v1/network/gpon/diagnostico-ont?mac={mac}',
-      'GET /api/v1/billing/faturas?contrato={id}',
-      'GET /health'
+      'GET /health -> { status: "online" }',
+      'POST /ingest -> Cross-channel context ingestion',
+      'POST /chat/message -> Contract validated message handler',
+      'POST /session/history -> Historical conversation ledger',
+      'GET /analytics/kpis -> Mocked operational KPI matrix'
     ],
     dataContracts: [
-      'Spec: /specs/shadow-layer-openapi.yml',
-      'DiagnosticONT { mac: string, attenuation_dbm: float, saturated_upload: bool }'
+      'Spec: /specs/shadow-layer-openapi.yml (OpenAPI 3.1.0)',
+      'Schemas: IngestRequest, UserMessage, AIResponse, KPIMetricsResponse'
     ]
   },
-  'prism-identity': {
-    id: 'prism-identity',
-    label: 'Stoplight Prism (Identity & CRM)',
-    sublabel: 'Shadow Layer Mock Server',
+  'mock-identity-api': {
+    id: 'mock-identity-api',
+    label: 'mock-identity-api',
+    sublabel: 'Stoplight Prism v5 (Identity & CRM)',
+    c4Type: '[Mock Server / Contract Adapter: OpenAPI 3.1]',
     category: 'upstream',
     dockerService: 'pceu-mock-identity',
     image: 'stoplight/prism:5',
@@ -297,27 +312,28 @@ const NODES_REGISTRY: Record<string, NodeDetail> = {
     concurrencyModel: 'Node.js event loop',
     memoryLimit: '256 MB',
     envVars: {
-      PORT: '4011',
+      COMMAND: 'mock -p 4011 /specs/identity-api-openapi.yml --host 0.0.0.0 --errors',
       SPEC_FILE: '/specs/identity-api-openapi.yml',
-      OPTIONS: '--host 0.0.0.0 --errors --no-multiprocess'
+      CONTAINER_NAME: 'pceu-mock-identity'
     },
     routesOrEndpoints: [
-      'GET /api/v2/crm/assinante?cpf={cpf}',
-      'GET /api/v3/offers/recomendacao?contrato={id}',
-      'GET /health'
+      'GET /health -> { status: "online", service: "mock-identity-api" }',
+      'POST /auth/token -> Issue stateless JWT for authenticated sessions',
+      'POST /users/register -> Register mock subscriber identity',
+      'GET /users/profile -> Query customer contract & profile by JWT',
+      'POST /users/verify -> Multi-factor validation probe'
     ],
     dataContracts: [
-      'Spec: /specs/identity-api-openapi.yml',
-      'SubscriberRecord { cpf: string, contrato_id: string, plano_ativo: string, fidelidade_meses: int }'
+      'Spec: /specs/identity-api-openapi.yml (OpenAPI 3.1.0)',
+      'Schemas: TokenResponse { access_token, token_type: "bearer", expires_in }',
+      'Schemas: UserProfile { id, username, email, active_contracts }'
     ]
   }
 }
 
-type TabType = 'topology' | 'trace' | 'contracts' | 'network'
-
 export default function ArchitectureView() {
   const [selectedNodeId, setSelectedNodeId] = useState<string>('oneclaro-backend')
-  const [activeTab, setActiveTab] = useState<TabType>('topology')
+  const [activeTab, setActiveTab] = useState<'topology' | 'trace' | 'contracts' | 'network'>('topology')
   const [selectedTraceStep, setSelectedTraceStep] = useState<number>(0)
 
   const activeNode = NODES_REGISTRY[selectedNodeId] || NODES_REGISTRY['oneclaro-backend']
@@ -354,10 +370,10 @@ export default function ArchitectureView() {
       seq: 3,
       timestamp: '+28.100 ms',
       source: 'oneclaro-backend',
-      target: 'prism-support',
-      protocol: 'REST GET /api/v1/network/gpon/diagnostico-ont',
+      target: 'mock-support-api',
+      protocol: 'REST POST /chat/message',
       payload: '{"mac": "48:EE:0C:8A:2B:10", "power_dbm": -19.4, "upload_saturation_pct": 94}',
-      action: 'Consulta assíncrona ao contrato de telemetria de rede GPON para extração de métricas de atenuação.'
+      action: 'Consulta ao Prism (:4010) validando contrato shadow-layer-openapi.yml para telemetria de rede GPON.'
     },
     {
       seq: 4,
@@ -365,7 +381,7 @@ export default function ArchitectureView() {
       source: 'oneclaro-backend',
       target: 'intent-engine',
       protocol: 'In-Process IPC: classify_intent()',
-      payload: 'PCEU_INTENTS.classify -> intent: "support_technical", confidence: 0.94, saturated: true',
+      payload: 'PCEU_INTENTS.classify -> intent: "support_technical", confidence: 0.942, saturated: true',
       action: 'Classificação de intenção e extração de fatos via grafo de deduplicação (Zero-Repetition).'
     },
     {
@@ -398,33 +414,33 @@ export default function ArchitectureView() {
   ]
 
   return (
-    <div className="min-h-screen bg-[#090D16] text-[#E6EDF3] font-mono p-4 sm:p-6 lg:p-8 -mt-5 -mx-4 sm:-mx-6 selection:bg-[#E30613] selection:text-white">
+    <div className="min-h-screen bg-[#070A10] text-[#E6EDF3] font-mono p-4 sm:p-6 lg:p-8 -mt-5 -mx-4 sm:-mx-6 selection:bg-[#E30613] selection:text-white">
       {/* Top Engineering Command Header */}
-      <header className="border-b border-[#21262D] pb-5 mb-6">
+      <header className="border-b border-[#1E2530] pb-5 mb-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="flex items-center gap-3">
-              <span className="inline-block w-2.5 h-2.5 rounded-sm bg-[#E30613]"></span>
+              <span className="inline-block w-2.5 h-2.5 rounded-xs bg-[#E30613]"></span>
               <span className="text-[11px] font-bold text-[#8B949E] tracking-wider uppercase">
-                SYSTEM TOPOLOGY & ARCHITECTURAL SCHEMATIC
+                C4 MODEL CONTAINER SCHEMATIC · DOCKER COMPOSE TOPOLOGY
               </span>
-              <span className="text-[10px] bg-[#161B22] text-[#58A6FF] border border-[#30363D] px-2 py-0.5 rounded">
-                DOCKER NETWORK: pceu-mesh
+              <span className="text-[10px] bg-[#111620] text-[#58A6FF] border border-[#2A3444] px-2 py-0.5 rounded">
+                NETWORK: pceu-mesh (bridge)
               </span>
-              <span className="text-[10px] bg-[#161B22] text-[#3FB950] border border-[#30363D] px-2 py-0.5 rounded">
-                STATUS: 9/9 DAEMONS OPERATIONAL
+              <span className="text-[10px] bg-[#111620] text-[#3FB950] border border-[#2A3444] px-2 py-0.5 rounded">
+                PRISM MOCKS: :4010 & :4011
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F0F6FC]">
-              ONECLARO Engine Architecture Specification
+              ONECLARO Systems Architecture & Runtime Specification
             </h1>
             <p className="text-xs text-[#8B949E] max-w-4xl font-sans">
-              Diagrama técnico de blocos, protocolos de barramento, topologia de rede isolada e especificações de runtime para os serviços do ecossistema PCEU.
+              Topologia de contêineres desacoplados, barramento de dados inter-processo e especificação exata das portas, contratos OpenAPI e bancos da suíte.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="flex border border-[#30363D] rounded bg-[#161B22] p-0.5 text-xs">
+            <div className="flex border border-[#2A3444] rounded bg-[#0F141D] p-0.5 text-xs">
               <button
                 onClick={() => setActiveTab('topology')}
                 className={`px-3 py-1.5 rounded transition-all ${
@@ -433,7 +449,7 @@ export default function ArchitectureView() {
                     : 'text-[#8B949E] hover:text-[#F0F6FC]'
                 }`}
               >
-                Topologia de Nós
+                Topologia de Nós (C4)
               </button>
               <button
                 onClick={() => setActiveTab('trace')}
@@ -453,7 +469,7 @@ export default function ArchitectureView() {
                     : 'text-[#8B949E] hover:text-[#F0F6FC]'
                 }`}
               >
-                Schemas & Contratos
+                Mocks & OpenAPI Specs
               </button>
               <button
                 onClick={() => setActiveTab('network')}
@@ -470,28 +486,28 @@ export default function ArchitectureView() {
         </div>
       </header>
 
-      {/* Main Technical View */}
+      {/* Main Tab: Clean C4 Diagram */}
       {activeTab === 'topology' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* Schematic SVG Topology Canvas (7 Cols) */}
-          <div className="xl:col-span-7 bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-[#21262D] pb-3 text-xs">
+          <div className="xl:col-span-7 bg-[#0C1017] border border-[#212A38] rounded-lg p-5 space-y-4">
+            <div className="flex items-center justify-between border-b border-[#1E2530] pb-3 text-xs">
               <div className="flex items-center gap-2">
-                <span className="text-[#8B949E]">DIAGRAM VIEW:</span>
-                <span className="text-[#F0F6FC] font-bold">Inter-Container Wire Bus (Docker Compose Mesh)</span>
+                <span className="text-[#8B949E]">ARQUITETURA DE REDE:</span>
+                <span className="text-[#F0F6FC] font-bold">Fluxo Direcional Top-Down (Sem Sobreposição)</span>
               </div>
-              <span className="text-[#8B949E] text-[11px]">Clique em qualquer nó para inspecionar</span>
+              <span className="text-[#8B949E] text-[11px]">Clique em qualquer nó para abrir telemetria</span>
             </div>
 
-            {/* SVG Engineering Diagram */}
+            {/* SVG Engineering Diagram: Refactored with 880x560 viewport and ZERO overlaps */}
             <div className="relative overflow-x-auto">
               <svg
-                viewBox="0 0 740 520"
-                className="w-full h-auto min-w-[700px] select-none"
-                style={{ background: 'radial-gradient(#161B22 1px, transparent 1px)', backgroundSize: '16px 16px' }}
+                viewBox="0 0 860 550"
+                className="w-full h-auto min-w-[780px] select-none"
+                style={{ background: 'radial-gradient(#1A2230 1px, transparent 1px)', backgroundSize: '18px 18px' }}
               >
                 <defs>
-                  <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 8 5 L 0 9 z" fill="#58A6FF" />
                   </marker>
                   <marker id="arrow-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -500,295 +516,299 @@ export default function ArchitectureView() {
                   <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M 0 1 L 8 5 L 0 9 z" fill="#3FB950" />
                   </marker>
+                  <marker id="arrow-purple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#A371F7" />
+                  </marker>
+                  <marker id="arrow-yellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="#F1E05A" />
+                  </marker>
                 </defs>
 
-                {/* Layer Boundary Labels */}
-                <rect x="15" y="15" width="710" height="75" rx="4" fill="#161B22" fillOpacity="0.4" stroke="#30363D" strokeDasharray="3 3" />
-                <text x="25" y="32" fill="#8B949E" fontSize="9" fontWeight="bold" letterSpacing="1">ZONE A: INGRESS & EDGE (REVERSE PROXY / NORMALIZER)</text>
+                {/* ZONE A: Ingress & Edge */}
+                <rect x="20" y="15" width="820" height="90" rx="6" fill="#111622" fillOpacity="0.5" stroke="#2A3444" strokeDasharray="4 3" />
+                <text x="35" y="32" fill="#8B949E" fontSize="10" fontWeight="bold" letterSpacing="1">ZONE A · INGRESS & EDGE (REVERSE PROXY & AUTHENTICATION)</text>
 
-                <rect x="15" y="115" width="710" height="155" rx="4" fill="#161B22" fillOpacity="0.4" stroke="#30363D" strokeDasharray="3 3" />
-                <text x="25" y="132" fill="#8B949E" fontSize="9" fontWeight="bold" letterSpacing="1">ZONE B: ASYNCHRONOUS COGNITIVE RUNTIME (FASTAPI + SLM INFERENCE)</text>
+                {/* ZONE B: Runtime Core */}
+                <rect x="20" y="130" width="820" height="185" rx="6" fill="#111622" fillOpacity="0.5" stroke="#2A3444" strokeDasharray="4 3" />
+                <text x="35" y="147" fill="#8B949E" fontSize="10" fontWeight="bold" letterSpacing="1">ZONE B · ASYNCHRONOUS COGNITIVE RUNTIME (FASTAPI ENGINE + SLM INFERENCE)</text>
 
-                <rect x="15" y="295" width="710" height="210" rx="4" fill="#161B22" fillOpacity="0.4" stroke="#30363D" strokeDasharray="3 3" />
-                <text x="25" y="312" fill="#8B949E" fontSize="9" fontWeight="bold" letterSpacing="1">ZONE C: PERSISTENCE, MEMORY SYNAPSE & SHADOW LAYER ADAPTERS</text>
+                {/* ZONE C: Storage & Shadow Mocks */}
+                <rect x="20" y="340" width="820" height="195" rx="6" fill="#111622" fillOpacity="0.5" stroke="#2A3444" strokeDasharray="4 3" />
+                <text x="35" y="357" fill="#8B949E" fontSize="10" fontWeight="bold" letterSpacing="1">ZONE C · PERSISTENCE SYNAPSE, ANALYTICS & SHADOW LAYER MOCK SERVERS</text>
 
-                {/* Wires & Data Buses */}
-                {/* Ingress -> Gateway */}
-                <path d="M 180 60 L 320 60" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
-                <text x="215" y="52" fill="#58A6FF" fontSize="9">HTTP/2 TLS</text>
+                {/* ================= DATA BUSES (WIRES) ================= */}
 
-                {/* Gateway -> FastAPI Core */}
-                <path d="M 420 60 L 520 60 L 520 150 L 370 150" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
-                <text x="440" y="80" fill="#58A6FF" fontSize="9">REST :8000</text>
+                {/* Wire 1: Client Ingress -> API Gateway (Horizontal) */}
+                <path d="M 210 65 L 340 65" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow-blue)" />
+                <rect x="225" y="52" width="100" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="232" y="64" fill="#58A6FF" fontSize="9" fontWeight="bold">HTTPS / TLS 1.3</text>
 
-                {/* Core -> Intent Engine */}
-                <path d="M 230 180 L 150 180" stroke="#E30613" strokeWidth="2" fill="none" markerEnd="url(#arrow-red)" />
-                <text x="160" y="172" fill="#E30613" fontSize="9">IPC Direct</text>
+                {/* Wire 2: API Gateway -> Backend Core (Clean Top-Down Vertical) */}
+                <path d="M 450 92 L 450 165" stroke="#58A6FF" strokeWidth="2.5" fill="none" markerEnd="url(#arrow-blue)" />
+                <rect x="460" y="118" width="130" height="18" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="466" y="131" fill="#79C0FF" fontSize="9" fontWeight="bold">REST :8000 [JWT Proxy]</text>
 
-                {/* Core -> LM Studio */}
-                <path d="M 370 190 L 550 190" stroke="#3FB950" strokeWidth="2" fill="none" markerEnd="url(#arrow-green)" />
-                <text x="430" y="182" fill="#3FB950" fontSize="9">OpenAI API :1234</text>
+                {/* Wire 3: Backend Core -> Intent Engine (Horizontal Left) */}
+                <path d="M 330 215 L 235 215" stroke="#E30613" strokeWidth="2" fill="none" markerEnd="url(#arrow-red)" />
+                <rect x="245" y="204" width="80" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="250" y="216" fill="#E30613" fontSize="9" fontWeight="bold">In-Process IPC</text>
 
-                {/* Core -> Redis */}
-                <path d="M 270 215 L 270 340 L 120 340 L 120 360" stroke="#E30613" strokeWidth="2" fill="none" markerEnd="url(#arrow-red)" />
-                <text x="130" y="330" fill="#E30613" fontSize="9">RESP3 :6379</text>
+                {/* Wire 4: Backend Core -> LM Studio (Horizontal Right) */}
+                <path d="M 570 215 L 635 215" stroke="#3FB950" strokeWidth="2" fill="none" markerEnd="url(#arrow-green)" />
+                <rect x="575" y="204" width="55" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="580" y="216" fill="#3FB950" fontSize="9" fontWeight="bold">:1234 REST</text>
 
-                {/* Core -> Postgres */}
-                <path d="M 300 215 L 300 360" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
-                <text x="308" y="330" fill="#58A6FF" fontSize="9">AsyncPG :5432</text>
+                {/* Wire 5: Backend -> Redis (Down to Left Store) */}
+                <path d="M 370 260 L 370 320 L 130 320 L 130 405" stroke="#E30613" strokeWidth="2" fill="none" markerEnd="url(#arrow-red)" />
+                <rect x="150" y="312" width="95" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="156" y="324" fill="#E30613" fontSize="9" fontWeight="bold">RESP3 :6379 (LRU)</text>
 
-                {/* Core -> DuckDB */}
-                <path d="M 330 215 L 330 340 L 460 340 L 460 360" stroke="#F1E05A" strokeWidth="2" fill="none" markerEnd="url(#arrow)" />
-                <text x="360" y="330" fill="#F1E05A" fontSize="9">Arrow C-API</text>
+                {/* Wire 6: Backend -> Postgres (Direct Down to Center Database) */}
+                <path d="M 430 260 L 430 370 L 335 370 L 335 405" stroke="#58A6FF" strokeWidth="2" fill="none" markerEnd="url(#arrow-blue)" />
+                <rect x="345" y="362" width="95" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="352" y="374" fill="#58A6FF" fontSize="9" fontWeight="bold">AsyncPG :5432</text>
 
-                {/* Core -> Shadow APIs (Prism) */}
-                <path d="M 370 205 L 630 205 L 630 360" stroke="#8B949E" strokeWidth="1.5" strokeDasharray="4 3" fill="none" markerEnd="url(#arrow)" />
-                <text x="560" y="270" fill="#8B949E" fontSize="9">OpenAPI Mocks :4010/:4011</text>
+                {/* Wire 7: Backend -> DuckDB (Down to Vector Engine) */}
+                <path d="M 480 260 L 480 370 L 535 370 L 535 405" stroke="#F1E05A" strokeWidth="2" fill="none" markerEnd="url(#arrow-yellow)" />
+                <rect x="490" y="362" width="75" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="496" y="374" fill="#F1E05A" fontSize="9" fontWeight="bold">Arrow C-API</text>
+
+                {/* Wire 8: Backend -> Shadow Layer Mocks (Clean Right Pathway, NEVER crosses LM Studio!) */}
+                <path d="M 530 260 L 530 320 L 735 320 L 735 405" stroke="#A371F7" strokeWidth="2" strokeDasharray="4 3" fill="none" markerEnd="url(#arrow-purple)" />
+                <rect x="580" y="312" width="135" height="16" rx="3" fill="#0C1017" stroke="#2A3444" />
+                <text x="586" y="324" fill="#A371F7" fontSize="9" fontWeight="bold">Prism Mocks :4010/:4011</text>
+
+                {/* ================= NODES ================= */}
 
                 {/* NODE 1: Client Ingress */}
-                <g
-                  onClick={() => setSelectedNodeId('client-ingress')}
-                  className="cursor-pointer group"
-                >
+                <g onClick={() => setSelectedNodeId('client-ingress')} className="cursor-pointer">
                   <rect
                     x="40"
-                    y="40"
-                    width="140"
-                    height="42"
-                    rx="3"
-                    fill={selectedNodeId === 'client-ingress' ? '#1C2128' : '#161B22'}
-                    stroke={selectedNodeId === 'client-ingress' ? '#58A6FF' : '#30363D'}
+                    y="42"
+                    width="170"
+                    height="50"
+                    rx="4"
+                    fill={selectedNodeId === 'client-ingress' ? '#1A2333' : '#111622'}
+                    stroke={selectedNodeId === 'client-ingress' ? '#58A6FF' : '#2A3444'}
                     strokeWidth={selectedNodeId === 'client-ingress' ? '2' : '1'}
                   />
-                  <text x="50" y="56" fill="#F0F6FC" fontSize="11" fontWeight="bold">Client Ingress</text>
-                  <text x="50" y="72" fill="#8B949E" fontSize="9">WA / Web :443</text>
+                  <text x="52" y="58" fill="#8B949E" fontSize="8" fontWeight="bold">[Edge Gateway]</text>
+                  <text x="52" y="73" fill="#F0F6FC" fontSize="11" fontWeight="bold">Client Ingress Gate</text>
+                  <text x="52" y="86" fill="#79C0FF" fontSize="9">Meta WA / Web :443</text>
                 </g>
 
-                {/* NODE 2: Express API Gateway */}
-                <g
-                  onClick={() => setSelectedNodeId('api-gateway')}
-                  className="cursor-pointer group"
-                >
+                {/* NODE 2: API Gateway */}
+                <g onClick={() => setSelectedNodeId('api-gateway')} className="cursor-pointer">
                   <rect
-                    x="320"
+                    x="340"
                     y="40"
-                    width="150"
-                    height="42"
-                    rx="3"
-                    fill={selectedNodeId === 'api-gateway' ? '#1C2128' : '#161B22'}
-                    stroke={selectedNodeId === 'api-gateway' ? '#58A6FF' : '#30363D'}
+                    width="220"
+                    height="52"
+                    rx="4"
+                    fill={selectedNodeId === 'api-gateway' ? '#1A2333' : '#111622'}
+                    stroke={selectedNodeId === 'api-gateway' ? '#58A6FF' : '#2A3444'}
                     strokeWidth={selectedNodeId === 'api-gateway' ? '2' : '1'}
                   />
-                  <text x="330" y="56" fill="#F0F6FC" fontSize="11" fontWeight="bold">api-gateway (Node)</text>
-                  <text x="330" y="72" fill="#8B949E" fontSize="9">Port :5000 | JWT / PRISM</text>
+                  <text x="352" y="56" fill="#8B949E" fontSize="8" fontWeight="bold">[Container: Node.js 20 / Express]</text>
+                  <text x="352" y="72" fill="#F0F6FC" fontSize="12" fontWeight="bold">api-gateway</text>
+                  <text x="352" y="85" fill="#58A6FF" fontSize="9">Port :5000 · JWT & Normalizer</text>
                 </g>
 
-                {/* NODE 3: ONECLARO Backend Core */}
-                <g
-                  onClick={() => setSelectedNodeId('oneclaro-backend')}
-                  className="cursor-pointer group"
-                >
+                {/* NODE 3: ONECLARO Backend (FastAPI Core) */}
+                <g onClick={() => setSelectedNodeId('oneclaro-backend')} className="cursor-pointer">
                   <rect
-                    x="230"
-                    y="145"
-                    width="140"
-                    height="70"
-                    rx="3"
-                    fill={selectedNodeId === 'oneclaro-backend' ? '#2A1215' : '#161B22'}
-                    stroke={selectedNodeId === 'oneclaro-backend' ? '#E30613' : '#30363D'}
-                    strokeWidth={selectedNodeId === 'oneclaro-backend' ? '2' : '1'}
+                    x="330"
+                    y="165"
+                    width="240"
+                    height="95"
+                    rx="4"
+                    fill={selectedNodeId === 'oneclaro-backend' ? '#271216' : '#111622'}
+                    stroke={selectedNodeId === 'oneclaro-backend' ? '#E30613' : '#3D1E22'}
+                    strokeWidth="2"
                   />
-                  <text x="242" y="166" fill="#F0F6FC" fontSize="12" fontWeight="bold">oneclaro-backend</text>
-                  <text x="242" y="182" fill="#E30613" fontSize="10" fontWeight="bold">FastAPI Python 3.13</text>
-                  <text x="242" y="198" fill="#8B949E" fontSize="9">Port :8000 (AsyncIO)</text>
+                  <text x="345" y="186" fill="#E30613" fontSize="9" fontWeight="bold">[Container: Python 3.13 / FastAPI]</text>
+                  <text x="345" y="206" fill="#F0F6FC" fontSize="14" fontWeight="bold">oneclaro-backend</text>
+                  <text x="345" y="224" fill="#79C0FF" fontSize="10">PCEU Core Orchestrator API</text>
+                  <text x="345" y="242" fill="#8B949E" fontSize="9">Port :8000 (AsyncIO / uvloop worker)</text>
                 </g>
 
-                {/* NODE 4: Intent Engine */}
-                <g
-                  onClick={() => setSelectedNodeId('intent-engine')}
-                  className="cursor-pointer group"
-                >
-                  <rect
-                    x="30"
-                    y="155"
-                    width="120"
-                    height="50"
-                    rx="3"
-                    fill={selectedNodeId === 'intent-engine' ? '#1C2128' : '#161B22'}
-                    stroke={selectedNodeId === 'intent-engine' ? '#E30613' : '#30363D'}
-                    strokeWidth={selectedNodeId === 'intent-engine' ? '2' : '1'}
-                  />
-                  <text x="40" y="174" fill="#F0F6FC" fontSize="10" fontWeight="bold">Intent Engine</text>
-                  <text x="40" y="190" fill="#8B949E" fontSize="9">PCEU Zero-Repeat</text>
-                </g>
-
-                {/* NODE 5: LM Studio Local Inference */}
-                <g
-                  onClick={() => setSelectedNodeId('lm-studio')}
-                  className="cursor-pointer group"
-                >
-                  <rect
-                    x="550"
-                    y="160"
-                    width="150"
-                    height="55"
-                    rx="3"
-                    fill={selectedNodeId === 'lm-studio' ? '#13231B' : '#161B22'}
-                    stroke={selectedNodeId === 'lm-studio' ? '#3FB950' : '#30363D'}
-                    strokeWidth={selectedNodeId === 'lm-studio' ? '2' : '1'}
-                  />
-                  <text x="562" y="180" fill="#F0F6FC" fontSize="11" fontWeight="bold">LM Studio / Qwen 2.5</text>
-                  <text x="562" y="196" fill="#3FB950" fontSize="9">Port :1234 (Local SLM)</text>
-                </g>
-
-                {/* NODE 6: Redis Stack */}
-                <g
-                  onClick={() => setSelectedNodeId('redis-stack')}
-                  className="cursor-pointer group"
-                >
+                {/* NODE 4: Intent Engine (In-process component) */}
+                <g onClick={() => setSelectedNodeId('intent-engine')} className="cursor-pointer">
                   <rect
                     x="40"
-                    y="360"
-                    width="150"
-                    height="60"
-                    rx="3"
-                    fill={selectedNodeId === 'redis-stack' ? '#2A1215' : '#161B22'}
-                    stroke={selectedNodeId === 'redis-stack' ? '#E30613' : '#30363D'}
-                    strokeWidth={selectedNodeId === 'redis-stack' ? '2' : '1'}
+                    y="180"
+                    width="195"
+                    height="70"
+                    rx="4"
+                    fill={selectedNodeId === 'intent-engine' ? '#1F1826' : '#111622'}
+                    stroke={selectedNodeId === 'intent-engine' ? '#E30613' : '#2A3444'}
+                    strokeDasharray="3 2"
+                    strokeWidth={selectedNodeId === 'intent-engine' ? '2' : '1'}
                   />
-                  <text x="50" y="382" fill="#F0F6FC" fontSize="11" fontWeight="bold">oneclaro-redis</text>
-                  <text x="50" y="398" fill="#E30613" fontSize="9">Port :6379 (LRU Cache)</text>
-                  <text x="50" y="412" fill="#8B949E" fontSize="8">Session Handoff Tokens</text>
+                  <text x="52" y="198" fill="#8B949E" fontSize="8" fontWeight="bold">[Component: In-Process Module]</text>
+                  <text x="52" y="215" fill="#F0F6FC" fontSize="11" fontWeight="bold">Intent Engine + Fact Graph</text>
+                  <text x="52" y="230" fill="#E30613" fontSize="9">Zero-Repetition Hasher</text>
+                  <text x="52" y="242" fill="#8B949E" fontSize="8">Shared Memory / C-API</text>
                 </g>
 
-                {/* NODE 7: Postgres / TimescaleDB */}
-                <g
-                  onClick={() => setSelectedNodeId('postgres-db')}
-                  className="cursor-pointer group"
-                >
+                {/* NODE 5: LM Studio (Inference Daemon) */}
+                <g onClick={() => setSelectedNodeId('lm-studio')} className="cursor-pointer">
                   <rect
-                    x="220"
-                    y="360"
-                    width="160"
-                    height="60"
-                    rx="3"
-                    fill={selectedNodeId === 'postgres-db' ? '#1C2128' : '#161B22'}
-                    stroke={selectedNodeId === 'postgres-db' ? '#58A6FF' : '#30363D'}
+                    x="635"
+                    y="180"
+                    width="195"
+                    height="70"
+                    rx="4"
+                    fill={selectedNodeId === 'lm-studio' ? '#112217' : '#111622'}
+                    stroke={selectedNodeId === 'lm-studio' ? '#3FB950' : '#2A3444'}
+                    strokeWidth={selectedNodeId === 'lm-studio' ? '2' : '1'}
+                  />
+                  <text x="647" y="198" fill="#8B949E" fontSize="8" fontWeight="bold">[External: vLLM / llama.cpp]</text>
+                  <text x="647" y="215" fill="#F0F6FC" fontSize="11" fontWeight="bold">LM Studio / Qwen 2.5</text>
+                  <text x="647" y="230" fill="#3FB950" fontSize="9">Port :1234 (Local SLM)</text>
+                  <text x="647" y="242" fill="#8B949E" fontSize="8">Socket: host.docker.internal</text>
+                </g>
+
+                {/* NODE 6: Redis Stack (Database cylinder style) */}
+                <g onClick={() => setSelectedNodeId('redis-stack')} className="cursor-pointer">
+                  <rect
+                    x="40"
+                    y="405"
+                    width="180"
+                    height="78"
+                    rx="4"
+                    fill={selectedNodeId === 'redis-stack' ? '#271216' : '#111622'}
+                    stroke={selectedNodeId === 'redis-stack' ? '#E30613' : '#2A3444'}
+                    strokeWidth={selectedNodeId === 'redis-stack' ? '2' : '1'}
+                  />
+                  <text x="52" y="423" fill="#8B949E" fontSize="8" fontWeight="bold">[In-Memory: Redis Stack 7.2]</text>
+                  <text x="52" y="440" fill="#F0F6FC" fontSize="11" fontWeight="bold">oneclaro-redis</text>
+                  <text x="52" y="455" fill="#E30613" fontSize="9">Port :6379 / :8001 UI</text>
+                  <text x="52" y="469" fill="#8B949E" fontSize="8">Session Handoff Tokens (LRU)</text>
+                </g>
+
+                {/* NODE 7: Postgres TimescaleDB */}
+                <g onClick={() => setSelectedNodeId('postgres-db')} className="cursor-pointer">
+                  <rect
+                    x="245"
+                    y="405"
+                    width="180"
+                    height="78"
+                    rx="4"
+                    fill={selectedNodeId === 'postgres-db' ? '#1A2333' : '#111622'}
+                    stroke={selectedNodeId === 'postgres-db' ? '#58A6FF' : '#2A3444'}
                     strokeWidth={selectedNodeId === 'postgres-db' ? '2' : '1'}
                   />
-                  <text x="230" y="382" fill="#F0F6FC" fontSize="11" fontWeight="bold">oneclaro-postgres</text>
-                  <text x="230" y="398" fill="#58A6FF" fontSize="9">Port :5432 (TimescaleDB)</text>
-                  <text x="230" y="412" fill="#8B949E" fontSize="8">Alembic 0001-0004 Ledger</text>
+                  <text x="257" y="423" fill="#8B949E" fontSize="8" fontWeight="bold">[Database: TimescaleDB PG16]</text>
+                  <text x="257" y="440" fill="#F0F6FC" fontSize="11" fontWeight="bold">oneclaro-postgres</text>
+                  <text x="257" y="455" fill="#58A6FF" fontSize="9">Port :5432 (AsyncPG)</text>
+                  <text x="257" y="469" fill="#8B949E" fontSize="8">Alembic 0001-0004 Ledger</text>
                 </g>
 
                 {/* NODE 8: DuckDB Analytics */}
-                <g
-                  onClick={() => setSelectedNodeId('duckdb-analytics')}
-                  className="cursor-pointer group"
-                >
+                <g onClick={() => setSelectedNodeId('duckdb-analytics')} className="cursor-pointer">
                   <rect
-                    x="410"
-                    y="360"
-                    width="140"
-                    height="60"
-                    rx="3"
-                    fill={selectedNodeId === 'duckdb-analytics' ? '#272314' : '#161B22'}
-                    stroke={selectedNodeId === 'duckdb-analytics' ? '#F1E05A' : '#30363D'}
+                    x="450"
+                    y="405"
+                    width="170"
+                    height="78"
+                    rx="4"
+                    fill={selectedNodeId === 'duckdb-analytics' ? '#252115' : '#111622'}
+                    stroke={selectedNodeId === 'duckdb-analytics' ? '#F1E05A' : '#2A3444'}
                     strokeWidth={selectedNodeId === 'duckdb-analytics' ? '2' : '1'}
                   />
-                  <text x="420" y="382" fill="#F0F6FC" fontSize="11" fontWeight="bold">DuckDB Engine</text>
-                  <text x="420" y="398" fill="#F1E05A" fontSize="9">Embedded Columnar</text>
-                  <text x="420" y="412" fill="#8B949E" fontSize="8">Vectorized Analytics</text>
+                  <text x="462" y="423" fill="#8B949E" fontSize="8" fontWeight="bold">[Component: Columnar OLAP]</text>
+                  <text x="462" y="440" fill="#F0F6FC" fontSize="11" fontWeight="bold">DuckDB Engine</text>
+                  <text x="462" y="455" fill="#F1E05A" fontSize="9">Arrow Vectorized C++</text>
+                  <text x="462" y="469" fill="#8B949E" fontSize="8">In-Memory KPI Aggregator</text>
                 </g>
 
-                {/* NODE 9: Prism Shadow Layer */}
-                <g
-                  onClick={() => setSelectedNodeId('prism-support')}
-                  className="cursor-pointer group"
-                >
+                {/* NODE 9: Shadow Layer Mocks (Prism :4010 & :4011) */}
+                <g onClick={() => setSelectedNodeId('mock-support-api')} className="cursor-pointer">
                   <rect
-                    x="580"
-                    y="360"
-                    width="135"
-                    height="60"
-                    rx="3"
-                    fill={selectedNodeId === 'prism-support' || selectedNodeId === 'prism-identity' ? '#1C2128' : '#161B22'}
-                    stroke={selectedNodeId === 'prism-support' || selectedNodeId === 'prism-identity' ? '#A371F7' : '#30363D'}
-                    strokeWidth="1"
+                    x="645"
+                    y="405"
+                    width="185"
+                    height="78"
+                    rx="4"
+                    fill={selectedNodeId === 'mock-support-api' || selectedNodeId === 'mock-identity-api' ? '#1E1929' : '#111622'}
+                    stroke={selectedNodeId === 'mock-support-api' || selectedNodeId === 'mock-identity-api' ? '#A371F7' : '#2A3444'}
+                    strokeWidth="1.5"
                   />
-                  <text x="590" y="380" fill="#F0F6FC" fontSize="10" fontWeight="bold">Shadow Layer Mocks</text>
-                  <text x="590" y="396" fill="#A371F7" fontSize="9">Prism :4010 & :4011</text>
-                  <text x="590" y="410" fill="#8B949E" fontSize="8">Amdocs CRM / Net BSS</text>
+                  <text x="657" y="423" fill="#8B949E" fontSize="8" fontWeight="bold">[Mock Servers: Stoplight Prism v5]</text>
+                  <text x="657" y="440" fill="#F0F6FC" fontSize="11" fontWeight="bold">Shadow Layer Mocks</text>
+                  <text x="657" y="455" fill="#A371F7" fontSize="9">:4010 (Support) · :4011 (Identity)</text>
+                  <text x="657" y="469" fill="#8B949E" fontSize="8">OpenAPI 3.1 Contracts Spec</text>
                 </g>
 
-                {/* Legend bar */}
-                <g transform="translate(30, 485)">
+                {/* SVG Footer Bar */}
+                <g transform="translate(30, 518)">
                   <circle cx="0" cy="5" r="4" fill="#58A6FF" />
-                  <text x="8" y="8" fill="#8B949E" fontSize="9">REST / HTTP/2</text>
+                  <text x="10" y="9" fill="#8B949E" fontSize="9">REST / HTTP/2 Edge</text>
 
-                  <circle cx="100" cy="5" r="4" fill="#E30613" />
-                  <text x="108" y="8" fill="#8B949E" fontSize="9">Fast-Path Core & Redis</text>
+                  <circle cx="150" cy="5" r="4" fill="#E30613" />
+                  <text x="160" y="9" fill="#8B949E" fontSize="9">Fast-Path Core & Redis</text>
 
-                  <circle cx="240" cy="5" r="4" fill="#3FB950" />
-                  <text x="248" y="8" fill="#8B949E" fontSize="9">Inference Socket</text>
+                  <circle cx="310" cy="5" r="4" fill="#3FB950" />
+                  <text x="320" y="9" fill="#8B949E" fontSize="9">Inference Local Socket</text>
 
-                  <circle cx="360" cy="5" r="4" fill="#F1E05A" />
-                  <text x="368" y="8" fill="#8B949E" fontSize="9">Arrow Vector Bus</text>
+                  <circle cx="470" cy="5" r="4" fill="#F1E05A" />
+                  <text x="480" y="9" fill="#8B949E" fontSize="9">Vectorized Arrow Bus</text>
 
-                  <circle cx="490" cy="5" r="4" fill="#A371F7" />
-                  <text x="498" y="8" fill="#8B949E" fontSize="9">OpenAPI Shadow Layer</text>
+                  <circle cx="630" cy="5" r="4" fill="#A371F7" />
+                  <text x="640" y="9" fill="#8B949E" fontSize="9">Prism OpenAPI Mocks (:4010/:4011)</text>
                 </g>
               </svg>
             </div>
           </div>
 
           {/* Detailed Node Inspector (5 Cols) */}
-          <div className="xl:col-span-5 bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-5">
-            <div className="flex items-start justify-between border-b border-[#21262D] pb-3">
+          <div className="xl:col-span-5 bg-[#0C1017] border border-[#212A38] rounded-lg p-5 space-y-5">
+            <div className="flex items-start justify-between border-b border-[#1E2530] pb-3">
               <div>
-                <span className="text-[10px] text-[#8B949E] uppercase tracking-wider block font-bold">NODE TELEMETRY & SPECIFICATION</span>
-                <h3 className="text-base font-bold text-[#F0F6FC]">{activeNode.label}</h3>
+                <span className="text-[9px] font-bold text-[#8B949E] tracking-wider uppercase block">{activeNode.c4Type}</span>
+                <h3 className="text-lg font-bold text-[#F0F6FC]">{activeNode.label}</h3>
                 <span className="text-xs text-[#58A6FF]">{activeNode.sublabel}</span>
               </div>
-              <span className="px-2 py-0.5 rounded text-[10px] bg-[#161B22] text-[#3FB950] border border-[#30363D] font-mono">
-                UP (healthy)
+              <span className="px-2 py-0.5 rounded text-[10px] bg-[#111620] text-[#3FB950] border border-[#2A3444] font-mono">
+                HEALTHY
               </span>
             </div>
 
-            {/* Container Details */}
+            {/* Docker Runtime Profile */}
             <div className="space-y-1.5 text-xs">
-              <div className="flex justify-between py-1 border-b border-[#21262D]">
-                <span className="text-[#8B949E]">Service Name:</span>
-                <span className="text-[#F0F6FC] font-mono">{activeNode.dockerService}</span>
+              <div className="flex justify-between py-1 border-b border-[#1E2530]">
+                <span className="text-[#8B949E]">Compose Service:</span>
+                <span className="text-[#F0F6FC] font-mono font-bold">{activeNode.dockerService}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#21262D]">
+              <div className="flex justify-between py-1 border-b border-[#1E2530]">
                 <span className="text-[#8B949E]">Base Image:</span>
                 <span className="text-[#F0F6FC] font-mono">{activeNode.image}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#21262D]">
+              <div className="flex justify-between py-1 border-b border-[#1E2530]">
                 <span className="text-[#8B949E]">Exposed Ports:</span>
-                <span className="text-[#58A6FF] font-mono">{activeNode.ports.join(', ')}</span>
+                <span className="text-[#58A6FF] font-mono font-bold">{activeNode.ports.join(', ')}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#21262D]">
+              <div className="flex justify-between py-1 border-b border-[#1E2530]">
                 <span className="text-[#8B949E]">Protocol & Wire:</span>
                 <span className="text-[#F0F6FC] font-mono">{activeNode.protocol}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#21262D]">
-                <span className="text-[#8B949E]">Concurrency Model:</span>
+              <div className="flex justify-between py-1 border-b border-[#1E2530]">
+                <span className="text-[#8B949E]">Concurrency:</span>
                 <span className="text-[#F0F6FC]">{activeNode.concurrencyModel}</span>
               </div>
-              <div className="flex justify-between py-1 border-b border-[#21262D]">
-                <span className="text-[#8B949E]">Memory Footprint Ceiling:</span>
+              <div className="flex justify-between py-1 border-b border-[#1E2530]">
+                <span className="text-[#8B949E]">Memory Ceiling:</span>
                 <span className="text-[#3FB950] font-mono">{activeNode.memoryLimit}</span>
               </div>
             </div>
 
             {/* Environment Variables */}
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
-                Environment & Config Variables
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                Docker Environment Bindings
               </span>
-              <div className="bg-[#161B22] border border-[#30363D] rounded p-2.5 space-y-1 text-[11px] font-mono overflow-x-auto max-h-36 scrollbar-thin">
+              <div className="bg-[#111620] border border-[#212A38] rounded p-2.5 space-y-1 text-[11px] font-mono overflow-x-auto max-h-36 scrollbar-thin">
                 {Object.entries(activeNode.envVars).map(([k, v]) => (
                   <div key={k} className="text-[#C9D1D9]">
                     <span className="text-[#79C0FF]">{k}</span>=<span className="text-[#A5D6FF]">{v}</span>
@@ -797,12 +817,12 @@ export default function ArchitectureView() {
               </div>
             </div>
 
-            {/* Routes / Endpoints Signature */}
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
-                API Handlers & Interface Methods
+            {/* Endpoints & Methods */}
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                Exposed Endpoints / Internal Handlers
               </span>
-              <div className="bg-[#161B22] border border-[#30363D] rounded p-2.5 space-y-1.5 text-[11px] font-mono max-h-36 overflow-y-auto scrollbar-thin">
+              <div className="bg-[#111620] border border-[#212A38] rounded p-2.5 space-y-1 text-[11px] font-mono max-h-36 overflow-y-auto scrollbar-thin">
                 {activeNode.routesOrEndpoints.map((r, idx) => (
                   <div key={idx} className="text-[#7EE787]">
                     $ {r}
@@ -811,12 +831,12 @@ export default function ArchitectureView() {
               </div>
             </div>
 
-            {/* Data Contracts */}
-            <div className="space-y-2">
-              <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
-                Data Contracts & Serialization Schemas
+            {/* Contracts & Schemas */}
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                Data Contracts & Schemas
               </span>
-              <div className="bg-[#161B22] border border-[#30363D] rounded p-2.5 space-y-1 text-[11px] font-mono text-[#D2A8FF]">
+              <div className="bg-[#111620] border border-[#212A38] rounded p-2.5 space-y-1 text-[11px] font-mono text-[#D2A8FF]">
                 {activeNode.dataContracts.map((c, idx) => (
                   <div key={idx}>• {c}</div>
                 ))}
@@ -828,8 +848,8 @@ export default function ArchitectureView() {
 
       {/* Trace Tab: End-to-End Packet Trace */}
       {activeTab === 'trace' && (
-        <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#21262D] pb-4">
+        <div className="bg-[#0C1017] border border-[#212A38] rounded-lg p-5 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E2530] pb-4">
             <div>
               <span className="text-[10px] text-[#8B949E] uppercase tracking-wider font-bold">TRANSACTION SEQUENCE LOG</span>
               <h2 className="text-base font-bold text-[#F0F6FC]">
@@ -852,8 +872,8 @@ export default function ArchitectureView() {
                     onClick={() => setSelectedTraceStep(step.seq)}
                     className={`p-3 rounded border text-xs cursor-pointer transition-all ${
                       isSelected
-                        ? 'border-[#E30613] bg-[#161B22] ring-1 ring-[#E30613]'
-                        : 'border-[#30363D] bg-[#0D1117] hover:border-[#8B949E]'
+                        ? 'border-[#E30613] bg-[#111622] ring-1 ring-[#E30613]'
+                        : 'border-[#212A38] bg-[#0C1017] hover:border-[#8B949E]'
                     }`}
                   >
                     <div className="flex items-center justify-between font-mono mb-1">
@@ -868,41 +888,41 @@ export default function ArchitectureView() {
             </div>
 
             {/* Packet Inspector (6 Cols) */}
-            <div className="lg:col-span-6 bg-[#161B22] border border-[#30363D] rounded-lg p-5 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#30363D] pb-3 text-xs">
+            <div className="lg:col-span-6 bg-[#111620] border border-[#212A38] rounded-lg p-5 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#212A38] pb-3 text-xs">
                 <span className="text-[#8B949E] font-bold">PACKET PAYLOAD DISSECTOR</span>
-                <span className="text-[#79C0FF] font-mono">Sequence Frame #{selectedTraceStep}</span>
+                <span className="text-[#79C0FF] font-mono">Frame #{selectedTraceStep}</span>
               </div>
 
               <div className="space-y-1.5 text-xs font-mono">
-                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <div className="flex justify-between py-1 border-b border-[#1E2530]">
                   <span className="text-[#8B949E]">Sender (Src):</span>
                   <span className="text-[#F0F6FC]">{traceSteps[selectedTraceStep].source}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <div className="flex justify-between py-1 border-b border-[#1E2530]">
                   <span className="text-[#8B949E]">Receiver (Dst):</span>
                   <span className="text-[#F0F6FC]">{traceSteps[selectedTraceStep].target}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <div className="flex justify-between py-1 border-b border-[#1E2530]">
                   <span className="text-[#8B949E]">Protocol & URI:</span>
                   <span className="text-[#7EE787]">{traceSteps[selectedTraceStep].protocol}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#21262D]">
+                <div className="flex justify-between py-1 border-b border-[#1E2530]">
                   <span className="text-[#8B949E]">Timestamp Offset:</span>
                   <span className="text-[#58A6FF]">{traceSteps[selectedTraceStep].timestamp}</span>
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[11px] font-bold text-[#8B949E] uppercase tracking-wider block">
+                <span className="text-[10px] font-bold text-[#8B949E] uppercase tracking-wider block">
                   Raw Body Dump (JSON / IPC buffer)
                 </span>
-                <pre className="bg-[#0D1117] border border-[#30363D] p-3 rounded text-[11px] font-mono text-[#F0F6FC] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                <pre className="bg-[#0C1017] border border-[#212A38] p-3 rounded text-[11px] font-mono text-[#F0F6FC] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                   {traceSteps[selectedTraceStep].payload}
                 </pre>
               </div>
 
-              <div className="text-[11px] text-[#8B949E] font-sans border-t border-[#30363D] pt-3">
+              <div className="text-[11px] text-[#8B949E] font-sans border-t border-[#212A38] pt-3">
                 <strong>Análise Técnica do Gateway:</strong> A cadeia acima demonstra o desacoplamento de canais via hash de idempotência no Redis e persistência com garantia ACID no PostgreSQL. O tempo total decorrido manteve-se 40% abaixo do limite P95 estipulado no SLO (600ms).
               </div>
             </div>
@@ -910,99 +930,123 @@ export default function ArchitectureView() {
         </div>
       )}
 
-      {/* Contracts Tab: Schemas & Database Structure */}
+      {/* Contracts Tab: Mocks & OpenAPI Specs */}
       {activeTab === 'contracts' && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          {/* Schema 1: PostgreSQL DDL */}
-          <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-xs">
-              <span className="font-bold text-[#58A6FF]">PostgreSQL Schema (DDL)</span>
-              <span className="text-[10px] text-[#8B949E]">Alembic 0004</span>
+          {/* Spec 1: Shadow Layer OpenAPI (Port 4010) */}
+          <div className="bg-[#0C1017] border border-[#212A38] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#1E2530] pb-2 text-xs">
+              <div>
+                <span className="font-bold text-[#A371F7] block">mock-support-api</span>
+                <span className="text-[10px] text-[#8B949E]">/specs/shadow-layer-openapi.yml (:4010)</span>
+              </div>
+              <span className="text-[9px] bg-[#111620] text-[#A371F7] border border-[#2A3444] px-1.5 py-0.5 rounded">Prism v5</span>
             </div>
-            <pre className="bg-[#161B22] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
-{`CREATE TABLE customer_profiles (
-  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  cpf VARCHAR(14) UNIQUE NOT NULL,
-  full_name VARCHAR(255) NOT NULL,
-  plan_code VARCHAR(50) NOT NULL,
-  tenure_months INT DEFAULT 0,
-  created_at TIMESTAMPTZ DEFAULT NOW(),
-  updated_at TIMESTAMPTZ DEFAULT NOW()
-);
+            <pre className="bg-[#111620] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
+{`openapi: "3.1.0"
+info:
+  title: "ONECLARO Shadow Layer"
+  version: "0.1.0"
+servers:
+  - url: "http://localhost:4010"
+paths:
+  /health:
+    get:
+      summary: "Liveness probe"
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: { status: "online" }
+  /ingest:
+    post:
+      summary: "Cross-channel context ingestion"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                user_id: { type: string, format: uuid }
+                channel: { enum: ["whatsapp", "app", "web"] }
+                event: { type: string }
+  /chat/message:
+    post:
+      summary: "Validated message endpoint"`}
+            </pre>
+          </div>
 
+          {/* Spec 2: Identity API OpenAPI (Port 4011) */}
+          <div className="bg-[#0C1017] border border-[#212A38] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#1E2530] pb-2 text-xs">
+              <div>
+                <span className="font-bold text-[#A371F7] block">mock-identity-api</span>
+                <span className="text-[10px] text-[#8B949E]">/specs/identity-api-openapi.yml (:4011)</span>
+              </div>
+              <span className="text-[9px] bg-[#111620] text-[#A371F7] border border-[#2A3444] px-1.5 py-0.5 rounded">Prism v5</span>
+            </div>
+            <pre className="bg-[#111620] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
+{`openapi: "3.1.0"
+info:
+  title: "PCEU Identity API (Mock)"
+  version: "0.1.0"
+servers:
+  - url: "http://localhost:4011"
+paths:
+  /health:
+    get:
+      summary: "Liveness probe"
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                properties:
+                  status: { enum: ["online"] }
+                  service: { enum: ["mock-identity-api"] }
+  /auth/token:
+    post:
+      summary: "Issue stateless JWT"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              properties:
+                client_id: { type: string }
+                client_secret: { type: string }
+                grant_type: { enum: ["client_credentials", "password"] }`}
+            </pre>
+          </div>
+
+          {/* Schema 3: PostgreSQL DDL & Redis Topologies */}
+          <div className="bg-[#0C1017] border border-[#212A38] rounded-lg p-4 space-y-3">
+            <div className="flex items-center justify-between border-b border-[#1E2530] pb-2 text-xs">
+              <div>
+                <span className="font-bold text-[#58A6FF] block">oneclaro-postgres & Redis</span>
+                <span className="text-[10px] text-[#8B949E]">Alembic 0004 & RESP3 Key Schema</span>
+              </div>
+              <span className="text-[9px] bg-[#111620] text-[#58A6FF] border border-[#2A3444] px-1.5 py-0.5 rounded">TimescaleDB</span>
+            </div>
+            <pre className="bg-[#111620] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
+{`-- Alembic 0004: Cross-Channel Retention
 CREATE TABLE session_ledger (
   id BIGSERIAL PRIMARY KEY,
   session_id VARCHAR(128) NOT NULL,
   channel VARCHAR(32) NOT NULL,
   intent_used VARCHAR(64),
   context_snapshot JSONB NOT NULL,
-  facts_extracted JSONB DEFAULT '[]',
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
-CREATE INDEX idx_session_id ON session_ledger (session_id);
-CREATE INDEX idx_created_at ON session_ledger (created_at DESC);`}
-            </pre>
-          </div>
+-- Redis Handoff & State Keyspace:
+# Handoff Token (24h TTL):
+handoff:tok_{uuid} -> JSON blob
 
-          {/* Schema 2: Redis Key Topology */}
-          <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-xs">
-              <span className="font-bold text-[#E30613]">Redis Cache Keyspace</span>
-              <span className="text-[10px] text-[#8B949E]">RESP3 LRU</span>
-            </div>
-            <pre className="bg-[#161B22] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
-{`# 1. Active Session Context (Hash)
-Key: session:{session_id}:context
-Fields:
-  - customer_id: UUID
-  - current_channel: "web" | "whatsapp"
-  - facts_hash: SHA256 string
-  - last_intent: "support_technical"
-  - demo_stage: 3
-TTL: 86400s (24h)
-
-# 2. Cross-Channel Handoff Token (String)
-Key: handoff:tok_{token_uuid}
-Value: JSON serialized state
-TTL: 86400s (24h)
-
-# 3. Distributed Lock (Mutex)
-Key: lock:{session_id}
-Value: worker_id
-TTL: 5000ms (PEXPIRE)`}
-            </pre>
-          </div>
-
-          {/* Schema 3: OpenAPI PRISM Envelope */}
-          <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-4 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#21262D] pb-2 text-xs">
-              <span className="font-bold text-[#3FB950]">Shadow Layer OpenAPI</span>
-              <span className="text-[10px] text-[#8B949E]">specs/*.yml</span>
-            </div>
-            <pre className="bg-[#161B22] p-3 rounded text-[11px] font-mono text-[#C9D1D9] overflow-x-auto max-h-96 scrollbar-thin">
-{`openapi: 3.0.3
-info:
-  title: Shadow Layer Legacy Adapter
-  version: 0.2.0
-paths:
-  /api/v1/network/gpon/diagnostico-ont:
-    get:
-      parameters:
-        - name: mac
-          in: query
-          required: true
-          schema: { type: string }
-      responses:
-        '200':
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  mac: { type: string }
-                  attenuation_dbm: { type: number }
-                  upload_saturation: { type: boolean }`}
+# Active Context (Hash):
+session:{session_id}:context -> {
+  plan: "Claro Fibra 1GB",
+  tenure: "38 meses",
+  facts_hash: "SHA256"
+}`}
             </pre>
           </div>
         </div>
@@ -1010,8 +1054,8 @@ paths:
 
       {/* Network Tab: Port Bindings & Docker Compose Mesh */}
       {activeTab === 'network' && (
-        <div className="bg-[#0D1117] border border-[#30363D] rounded-lg p-5 space-y-5">
-          <div className="border-b border-[#21262D] pb-3">
+        <div className="bg-[#0C1017] border border-[#212A38] rounded-lg p-5 space-y-5">
+          <div className="border-b border-[#1E2530] pb-3">
             <span className="text-[10px] text-[#8B949E] uppercase tracking-wider font-bold">PORT ASSIGNMENT & SOCKET MATRIX</span>
             <h2 className="text-base font-bold text-[#F0F6FC]">
               Docker Network: pceu-mesh (Bridge Driver, MTU 1500)
@@ -1021,17 +1065,17 @@ paths:
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono border-collapse">
               <thead>
-                <tr className="border-b border-[#30363D] text-[#8B949E]">
-                  <th className="py-2.5 px-3">Service</th>
+                <tr className="border-b border-[#2A3444] text-[#8B949E]">
+                  <th className="py-2.5 px-3">Service Name</th>
                   <th className="py-2.5 px-3">Host Port</th>
                   <th className="py-2.5 px-3">Container Port</th>
                   <th className="py-2.5 px-3">Protocol</th>
                   <th className="py-2.5 px-3">Transport</th>
-                  <th className="py-2.5 px-3">Upstream Target</th>
+                  <th className="py-2.5 px-3">Upstream Target / Spec</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#21262D]">
-                <tr className="hover:bg-[#161B22]">
+              <tbody className="divide-y divide-[#1E2530]">
+                <tr className="hover:bg-[#111620]">
                   <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">api-gateway</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">5000</td>
                   <td className="py-2.5 px-3">5000</td>
@@ -1039,7 +1083,7 @@ paths:
                   <td className="py-2.5 px-3">TCP</td>
                   <td className="py-2.5 px-3 text-[#8B949E]">oneclaro-backend:8000</td>
                 </tr>
-                <tr className="hover:bg-[#161B22]">
+                <tr className="hover:bg-[#111620]">
                   <td className="py-2.5 px-3 font-bold text-[#E30613]">oneclaro-backend</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">8000</td>
                   <td className="py-2.5 px-3">8000</td>
@@ -1047,45 +1091,45 @@ paths:
                   <td className="py-2.5 px-3">TCP</td>
                   <td className="py-2.5 px-3 text-[#8B949E]">db:5432, redis:6379, lm:1234</td>
                 </tr>
-                <tr className="hover:bg-[#161B22]">
+                <tr className="hover:bg-[#111620]">
                   <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">oneclaro-postgres</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">5432</td>
                   <td className="py-2.5 px-3">5432</td>
                   <td className="py-2.5 px-3 text-[#7EE787]">PostgreSQL 3.0</td>
-                  <td className="py-2.5 px-3">TCP (SSL Optional)</td>
-                  <td className="py-2.5 px-3 text-[#8B949E]">Local storage volume</td>
+                  <td className="py-2.5 px-3">TCP</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">Volume: postgres_data</td>
                 </tr>
-                <tr className="hover:bg-[#161B22]">
+                <tr className="hover:bg-[#111620]">
                   <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">oneclaro-redis</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">6379 / 8001</td>
                   <td className="py-2.5 px-3">6379 / 8001</td>
                   <td className="py-2.5 px-3 text-[#7EE787]">RESP3 / HTTP</td>
                   <td className="py-2.5 px-3">TCP</td>
-                  <td className="py-2.5 px-3 text-[#8B949E]">RAM cache LRU</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">Volume: redis_data (LRU)</td>
                 </tr>
-                <tr className="hover:bg-[#161B22]">
-                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">mock-support-api</td>
+                <tr className="hover:bg-[#111620]">
+                  <td className="py-2.5 px-3 font-bold text-[#A371F7]">mock-support-api</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">4010</td>
                   <td className="py-2.5 px-3">4010</td>
                   <td className="py-2.5 px-3 text-[#7EE787]">HTTP/1.1</td>
                   <td className="py-2.5 px-3">TCP</td>
-                  <td className="py-2.5 px-3 text-[#8B949E]">Prism OpenAPI Mock</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">/specs/shadow-layer-openapi.yml</td>
                 </tr>
-                <tr className="hover:bg-[#161B22]">
-                  <td className="py-2.5 px-3 font-bold text-[#F0F6FC]">mock-identity-api</td>
+                <tr className="hover:bg-[#111620]">
+                  <td className="py-2.5 px-3 font-bold text-[#A371F7]">mock-identity-api</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">4011</td>
                   <td className="py-2.5 px-3">4011</td>
                   <td className="py-2.5 px-3 text-[#7EE787]">HTTP/1.1</td>
                   <td className="py-2.5 px-3">TCP</td>
-                  <td className="py-2.5 px-3 text-[#8B949E]">Prism OpenAPI Mock</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">/specs/identity-api-openapi.yml</td>
                 </tr>
-                <tr className="hover:bg-[#161B22]">
+                <tr className="hover:bg-[#111620]">
                   <td className="py-2.5 px-3 font-bold text-[#3FB950]">host.docker.internal</td>
                   <td className="py-2.5 px-3 text-[#58A6FF]">1234</td>
                   <td className="py-2.5 px-3">1234</td>
                   <td className="py-2.5 px-3 text-[#7EE787]">OpenAI REST</td>
                   <td className="py-2.5 px-3">TCP Socket</td>
-                  <td className="py-2.5 px-3 text-[#8B949E]">LM Studio / Qwen 2.5 Runtime</td>
+                  <td className="py-2.5 px-3 text-[#8B949E]">LM Studio / Qwen 2.5 Daemon</td>
                 </tr>
               </tbody>
             </table>
