@@ -9,8 +9,8 @@ import re
 
 TOPIC_KEYWORDS: dict[str, list[str]] = {
     "support_technical": [
-        "internet", "sinal", "lenta", "caindo", "caiu", "roteador",
-        "wifi", "conexão", "conexao", "quedas", "instável", "instavel",
+        "lenta", "lento", "lentidão", "lentidao", "caindo", "caiu", "roteador",
+        "quedas", "instável", "instavel", "sem sinal", "não funciona", "nao funciona",
     ],
     "billing_dispute": [
         "fatura", "boleto", "cobrança", "cobranca", "pagamento",
@@ -40,7 +40,10 @@ def extract_facts(text: str) -> set:
     if m:
         facts.add("telefone:" + m.group(0))
 
+    is_positive = any(p in lower for p in ["boa", "ótima", "otima", "excelente", "rápida", "rapida", "maravilha", "perfeita", "satisfeito"])
     for intent, keywords in TOPIC_KEYWORDS.items():
+        if intent == "support_technical" and is_positive:
+            continue
         if any(k in lower for k in keywords):
             facts.add("topico:" + intent)
 

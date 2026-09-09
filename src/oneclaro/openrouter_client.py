@@ -95,7 +95,18 @@ class OpenRouterClient:
                 
                 # Normalize intent using canonical PCEU map, defaulting to general_inquiry
                 raw_intent = str(parsed.get("intent", "general_inquiry")).lower().strip()
-                canonical_intent = PCEU_INTENT_MAP.get(raw_intent, raw_intent)
+                if "billing" in raw_intent or "fatura" in raw_intent or "pagamento" in raw_intent:
+                    canonical_intent = "billing_dispute"
+                elif "support" in raw_intent or "tecnic" in raw_intent or "técnic" in raw_intent:
+                    canonical_intent = "support_technical"
+                elif "plan" in raw_intent or "plano" in raw_intent:
+                    canonical_intent = "plan_change"
+                elif "handoff" in raw_intent or "canal" in raw_intent:
+                    canonical_intent = "cross_channel_handoff"
+                elif "scope" in raw_intent:
+                    canonical_intent = "out_of_scope"
+                else:
+                    canonical_intent = PCEU_INTENT_MAP.get(raw_intent, "general_inquiry")
                 if canonical_intent not in PCEU_INTENTS:
                     canonical_intent = "general_inquiry"
                 parsed["intent"] = canonical_intent

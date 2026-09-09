@@ -770,10 +770,11 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
     repeated, reasons = RepetitionEngine.detect_repetition(message.content, previous_user_entries)
     if repeated:
         repetition_detected = True
-        response.reply = (
-            "Você já me contou isso antes — eu guardei a sua história aqui. "
-            "Não precisa repetir nada! Já registrei os detalhes e a equipe já possui o seu contexto."
-        )
+        if not ai_reply:
+            response.reply = (
+                "Você já me contou isso antes — eu guardei a sua história aqui. "
+                "Não precisa repetir nada! Já registrei os detalhes e a equipe já possui o seu contexto."
+            )
 
     await session_store.append_history(message.session_id, entry)
 
