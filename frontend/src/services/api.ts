@@ -378,12 +378,73 @@ export async function sendMessage(
   content: string,
   metadata?: Record<string, unknown>,
 ): Promise<ChatMessage> {
-  if (sessionId === PRESENTATION_SESSION) {
+  interface BackendChatResponse {
+    session_id?: string;
+    sessionId?: string;
+    reply: string;
+    confidence: number;
+    intent_used?: string;
+    intent?: string;
+    context_updated?: Record<string, unknown>;
+    handoff_required?: boolean;
+    handoffRequired?: boolean;
+    handoff_reason?: string | null;
+    handoffReason?: string | null;
+  }
+
+  // 1. Send to real FastAPI Backend (Postgres + Guardrails + Qwen/OpenRouter + ELSE fallback)
+  try {
+    const res = await fetch(`${BACKEND_BASE}/v1/chat/message`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session_id: sessionId, channel, content, metadata: metadata || {} }),
+    });
+    if (res.ok) {
+      const data = (await res.json()) as BackendChatResponse;
+      return {
+        session_id: data.session_id || data.sessionId || sessionId,
+        reply: data.reply,
+        confidence: data.confidence,
+        intent_used: data.intent_used || data.intent || 'general_inquiry',
+        context_updated: data.context_updated || {},
+        handoff_required: Boolean(data.handoff_required ?? data.handoffRequired),
+        handoff_reason: data.handoff_reason || data.handoffReason || null,
+      };
+    }
+  } catch (err) {
+    console.warn("Backend chat unavailable, attempting gateway request:", err);
+  }
+
+  // 2. Gateway API Fallback
+  try {
+    interface GatewayMessageResponse {
+      sessionId: string;
+      reply: string;
+      confidence: number;
+      intent: string;
+      handoffRequired: boolean;
+      handoffReason?: string | null;
+    }
+    const data = await request<GatewayMessageResponse>('/chat/message', {
+      method: 'POST',
+      body: JSON.stringify({ session_id: sessionId, channel, content, metadata }),
+    });
+    return {
+      session_id: data.sessionId,
+      reply: data.reply,
+      confidence: data.confidence,
+      intent_used: data.intent,
+      context_updated: {},
+      handoff_required: data.handoffRequired,
+      handoff_reason: data.handoffReason || null,
+    };
+  } catch {
+    // 3. Resilient offline fallback if servers are disconnected
     const state = presentationState();
     const result = presentationReply(content, channel, state);
     const now = new Date().toISOString();
     const userEntry: ChatHistoryEntry = {
-      id: `presentation-user-${Date.now()}`,
+      id: `fallback-user-${Date.now()}`,
       session_id: sessionId,
       role: 'user',
       content,
@@ -392,7 +453,7 @@ export async function sendMessage(
       created_at: now,
     };
     const assistantEntry: ChatHistoryEntry = {
-      id: `presentation-assistant-${Date.now()}`,
+      id: `fallback-assistant-${Date.now()}`,
       session_id: sessionId,
       role: 'assistant',
       content: result.reply,
@@ -406,7 +467,6 @@ export async function sendMessage(
       history: [...state.history, userEntry, assistantEntry],
       journeyStatus: result.stage >= 4 ? 'completed_plan_change' : state.journeyStatus,
     });
-    if (result.stage >= 4) activatePresentationPlan();
     return {
       session_id: sessionId,
       reply: result.reply,
@@ -417,27 +477,6 @@ export async function sendMessage(
       handoff_reason: null,
     };
   }
-  interface GatewayMessageResponse {
-    sessionId: string;
-    reply: string;
-    confidence: number;
-    intent: string;
-    handoffRequired: boolean;
-    handoffReason?: string | null;
-  }
-  const data = await request<GatewayMessageResponse>('/chat/message', {
-    method: 'POST',
-    body: JSON.stringify({ session_id: sessionId, channel, content, metadata }),
-  });
-  return {
-    session_id: data.sessionId,
-    reply: data.reply,
-    confidence: data.confidence,
-    intent_used: data.intent,
-    context_updated: {},
-    handoff_required: data.handoffRequired,
-    handoff_reason: data.handoffReason || null,
-  };
 }
 
 export async function getKPIs(): Promise<KPIData> {
@@ -505,21 +544,28 @@ interface HandoffQueueResponse {
 }
 
 export async function getHistory(sessionId: string): Promise<ChatHistoryResponse> {
-  if (sessionId === PRESENTATION_SESSION) {
-    const state = presentationState();
-    return { sessionId, entries: state.history, total: state.history.length };
-  }
+  // 1. Try real FastAPI Backend first
   try {
-    return await request<ChatHistoryResponse>(`/chat/history?sessionId=${encodeURIComponent(sessionId)}`);
-  } catch {
     const res = await fetch(`${BACKEND_BASE}/v1/chat/history`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ session_id: sessionId, limit: 50 }),
     });
-    if (!res.ok) throw new Error(`Backend error ${res.status}`);
-    const data = await res.json();
-    return { sessionId: data.session_id, entries: data.entries, total: data.total };
+    if (res.ok) {
+      const data = await res.json();
+      return { sessionId: data.session_id, entries: data.entries, total: data.total };
+    }
+  } catch (err) {
+    console.warn("Backend getHistory unavailable, attempting gateway:", err);
+  }
+
+  // 2. Try Gateway
+  try {
+    return await request<ChatHistoryResponse>(`/chat/history?sessionId=${encodeURIComponent(sessionId)}`);
+  } catch {
+    // 3. Resilient fallback
+    const state = presentationState();
+    return { sessionId, entries: state.history, total: state.history.length };
   }
 }
 

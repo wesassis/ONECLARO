@@ -14,6 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.oneclaro.db import get_session
 from src.oneclaro.intent_engine import IntentEngine, PCEU_INTENTS, PCEU_INTENT_MAP, REPLY_MAP
 from src.oneclaro.lm_studio import LmStudioClient
+from src.oneclaro.guardrails import AIGuardrails, AIFallbackHandler
 from src.oneclaro.session_store import SessionStore
 from src.oneclaro.journey_store import JourneyStore
 from src.oneclaro.repetition import RepetitionEngine, extract_facts
@@ -172,6 +173,13 @@ async def next_best_action(user_id: str, db: AsyncSession = Depends(get_session)
 
 
 async def _resolve_intent(message: UserMessage) -> tuple[str, float, str]:
+    # 1. Input Guardrails: PII masking and prompt injection detection
+    sanitized_msg, is_safe, reason = AIGuardrails.sanitize_input(message.content)
+    message.content = sanitized_msg
+    if not is_safe:
+        logger.warning("AI Input Guardrail triggered: %s", reason)
+        return "out_of_scope", 1.0, "guardrail_rejected"
+
     lm_client = LmStudioClient()
     llm_result = await lm_client.classify_intent(message.content)
     if llm_result is not None and llm_result.intent in PCEU_INTENTS:
@@ -601,6 +609,14 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
 
     response = IntentEngine().generate_response(routed, model=model)
 
+    if model == "guardrail_rejected":
+        response.reply = AIFallbackHandler.resolve_fallback(
+            "out_of_scope",
+            message.content,
+            session_record.context,
+            reason="Tentativa de injeção de prompt ou violação de segurança detectada."
+        )
+
     content_lower = message.content.lower()
     ctx_history = []
     if session_record.context and isinstance(session_record.context, dict):
@@ -739,6 +755,17 @@ async def process_message(message: UserMessage, db: AsyncSession = Depends(get_s
         )
 
     await session_store.append_history(message.session_id, entry)
+
+    # Output Guardrails: Guarantee brand safety, competitor exclusion & content compliance
+    validated_reply, is_valid, violation = AIGuardrails.validate_output(response.reply, intent)
+    if not is_valid:
+        logger.warning("AI Output Guardrail violation (%s). Replacing with resilient ELSE telecom fallback.", violation)
+        response.reply = AIFallbackHandler.resolve_fallback(
+            intent,
+            message.content,
+            session_record.context,
+            reason=violation
+        )
 
     reply_entry = {
         "id": f"msg-{message.session_id}-reply-{datetime.now(timezone.utc).timestamp()}",

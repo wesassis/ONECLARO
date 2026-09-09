@@ -32,7 +32,7 @@ interface ToolExecution {
   latency: string
 }
 
-const OPERATOR_PRESENTATION_MODE = true
+const OPERATOR_PRESENTATION_MODE = false
 const MOCK_TIME = '2026-09-04T15:00:00.000Z'
 
 const CLARA_TOOLS_BY_MESSAGE: Record<string, ToolExecution[]> = {
@@ -303,10 +303,6 @@ export default function AdminPanel() {
   }
 
   const fetchSessions = async () => {
-    if (OPERATOR_PRESENTATION_MODE) {
-      setSessions(MOCK_ACTIVE_SESSIONS)
-      return
-    }
     try {
       const res = await getAdminSessions()
       if (res && res.sessions && res.sessions.length > 0) {
@@ -317,12 +313,13 @@ export default function AdminPanel() {
           handoff_pending: s.handoff_pending,
           channel: s.channel,
         }))
-        setSessions(active.some((session) => session.session_id === 'session-live') ? active : [...MOCK_ACTIVE_SESSIONS, ...active])
+        setSessions(active)
         return
       }
     } catch (err) {
-      console.error("Failed to fetch admin sessions", err)
+      console.warn("Backend admin sessions unreachable, using fallback list:", err)
     }
+    setSessions(MOCK_ACTIVE_SESSIONS)
   }
 
   useEffect(() => {
@@ -352,17 +349,6 @@ export default function AdminPanel() {
       setCopilotSuggestions([])
       setAgentInput('')
 
-      if (selectedSessionId === 'session-live') {
-        setSelectedSession(MOCK_SESSION)
-        setHistoryEntries(MOCK_HISTORY)
-        setCopilotSuggestions([
-          'Confirmar estabilidade de sinal e upload otimizado.',
-          'Encerrar atendimento com condição promocional (R$ 119,90).',
-        ])
-        setLoadingDetails(false)
-        return
-      }
-
       try {
         const details = await getSession(selectedSessionId)
         setSelectedSession(details)
@@ -373,7 +359,15 @@ export default function AdminPanel() {
           setCopilotSuggestions(suggRes.suggestions || [])
         }
       } catch (err) {
-        console.error("Error fetching session details or history:", err)
+        console.warn("Live session fetch failed, falling back gracefully:", err)
+        if (selectedSessionId === 'session-live') {
+          setSelectedSession(MOCK_SESSION)
+          setHistoryEntries(MOCK_HISTORY)
+          setCopilotSuggestions([
+            'Confirmar estabilidade de sinal e upload otimizado.',
+            'Encerrar atendimento com condição promocional (R$ 119,90).',
+          ])
+        }
       } finally {
         setLoadingDetails(false)
       }
